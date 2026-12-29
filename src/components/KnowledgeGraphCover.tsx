@@ -106,7 +106,7 @@ export default function KnowledgeGraphCover() {
           const y = 104 + i * 76;
           return (
             <g key={stage}>
-              <circle cx="266" cy={y} r="15" fill={i === 3 ? TEAL : INK} />
+              <circle cx="266" cy={y} r="15" fill={INK} />
               <text x="266" y={y + 4.5} textAnchor="middle" fill="#FFFFFF" fontSize="12" fontWeight="700">{i + 1}</text>
               <text x="288" y={y + 4.5} fill={INK} fontSize="12.5" fontWeight="700">{stage}</text>
             </g>
@@ -153,7 +153,7 @@ export default function KnowledgeGraphCover() {
       <g className="font-sans">
         {nodes.map((n) => (
           <g key={n.id}>
-            <rect x={n.x - n.w / 2} y={n.y - 22} width={n.w} height="44" rx="12" fill="#FFFFFF" stroke={n.tone} strokeWidth="1.8" />
+            <rect x={n.x - n.w / 2} y={n.y - 22} width={n.w} height="44" rx="12" fill="#FFFFFF" stroke={INK} strokeWidth="1.6" />
             <rect x={n.x - n.w / 2} y={n.y - 22} width="5" height="44" rx="2.5" fill={n.tone} />
             <text x={n.x + 2} y={n.y - 3} textAnchor="middle" fill={INK} fontSize="12" fontWeight="700">{n.label}</text>
             <text x={n.x + 2} y={n.y + 12} textAnchor="middle" fill={n.tone} fontSize="9" fontWeight="600" className="font-mono">{n.type}</text>
