@@ -8,7 +8,7 @@ type PortfolioProject = Project | ArchiveEntry;
 
 export function PlaceholderArt({ title }: { title: string }) {
   return (
-    <div className="relative flex h-full w-full items-center justify-center overflow-hidden bg-paper-50 p-5 sm:p-8">
+    <div className="relative flex h-full w-full items-center justify-center overflow-hidden bg-white p-5 sm:p-8">
       <div aria-hidden className="absolute -right-10 -top-14 h-40 w-40 rounded-full bg-paper-50/80 blur-2xl" />
       <div aria-hidden className="absolute -bottom-20 -left-8 h-44 w-44 rounded-full bg-accent-400/20 blur-2xl" />
       <div className="relative w-full max-w-sm rounded-3xl border border-paper-200 bg-paper-100/80 p-4 shadow-lg shadow-ink-900/10 backdrop-blur-sm sm:p-5">
@@ -38,7 +38,7 @@ export function TextToGraphPreview() {
     <div
       role="img"
       aria-label="News article text flowing into an extracted knowledge graph"
-      className="grid h-full min-h-0 grid-cols-[minmax(0,0.9fr)_auto_minmax(0,1.2fr)] grid-rows-[minmax(0,1fr)] items-center gap-2 overflow-hidden bg-paper-50 p-3 sm:gap-4 sm:p-5"
+      className="grid h-full min-h-0 grid-cols-[minmax(0,0.9fr)_auto_minmax(0,1.2fr)] grid-rows-[minmax(0,1fr)] items-center gap-2 overflow-hidden bg-white p-3 sm:gap-4 sm:p-5"
     >
       <div className="flex h-[84%] min-h-0 min-w-0 flex-col justify-start overflow-hidden rounded-2xl border border-paper-200 bg-paper-100/95 p-2 shadow-md sm:p-4">
         <span className="text-[9px] font-bold uppercase tracking-[0.16em] text-accent-700 sm:text-[10px]">
@@ -102,7 +102,7 @@ export function BirdClassificationPreview({ image }: { image: string }) {
     <div
       role="img"
       aria-label="Three visually similar sparrow species identified by a vision model"
-      className="h-full w-full overflow-hidden bg-paper-50"
+      className="h-full w-full overflow-hidden bg-white"
     >
       <div className="flex h-full flex-col gap-2.5 p-3 sm:gap-3 sm:p-4">
         <div className="flex shrink-0 items-center justify-between gap-2">
@@ -147,7 +147,7 @@ function ProjectCard({ item }: { item: PortfolioProject }) {
     'card group flex flex-col overflow-hidden rounded-sm border-ink-900/30 transition duration-300 hover:-translate-y-1 hover:border-contrast-500 hover:shadow-[5px_5px_0_rgba(162,174,157,0.45)] focus:outline-none focus-visible:ring-2 focus-visible:ring-contrast-500';
   const content = (
     <>
-      <div className="relative aspect-[1.65] w-full overflow-hidden bg-paper-50">
+      <div className="relative aspect-[1.65] w-full overflow-hidden bg-white">
         {isTextToGraph ? (
           <TextToGraphPreview />
         ) : isBirdClassification && image ? (

@@ -49,7 +49,7 @@ export default function ProjectPage() {
         </div>
 
         {/* Hero visual */}
-        <div className="relative mt-8 aspect-video w-full overflow-hidden rounded-3xl border border-paper-200 bg-gradient-to-br from-paper-200/65 via-paper-100 to-sage/30 shadow-md">
+        <div className="relative mt-8 aspect-video w-full overflow-hidden rounded-3xl border border-paper-200 bg-white shadow-md">
           {isTextToGraph ? (
             <TextToGraphPreview />
           ) : isBirdClassification && project.image ? (
