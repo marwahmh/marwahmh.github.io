@@ -13,8 +13,10 @@
  *                 shown as one line under the summary. No team size, place or dates.
  *  - highlights:  Only the numbers that matter most, shown at the top of the page.
  *                 Leave empty ([]) when no figure stands out.
- *  - sections:    Each has a heading plus any of: content (text), bullets, table.
- *                 In a table, highlightRow is the index of the row to emphasise.
+ *  - sections:    Each has a heading plus any of: content (text), bullets, table, demo.
+ *                 In a table, highlightRow is the index of the row to emphasise. Tables
+ *                 whose values are plain numbers also get a bar chart view.
+ *                 demo turns the bullets ("Label: text") into an interactive walk-through.
  *  - image:       Path under public/, e.g. "images/projects/my-diagram.png".
  *  - visualization: Optional built-in figure drawn in code, used instead of image.
  *  - detailImage: Optional second figure, shown after the sections.
@@ -24,7 +26,16 @@ export interface ProjectSection {
   heading: string;
   content?: string;
   bullets?: string[];
-  table?: { columns: string[]; rows: string[][]; highlightRow?: number; note?: string };
+  table?: {
+    columns: string[];
+    rows: string[][];
+    highlightRow?: number;
+    note?: string;
+    /** Column names where a smaller value is better, noted on the chart. */
+    lowerIsBetter?: string[];
+  };
+  /** Optional interactive walk-through built from this section's bullets. */
+  demo?: 'kg-pipeline' | 'railway-lanes';
 }
 
 export interface ProjectLink {
@@ -78,6 +89,7 @@ export const projects: Project[] = [
       },
       {
         heading: 'How the pipeline works',
+        demo: 'kg-pipeline',
         bullets: [
           'Extract: an LLM reads the article and lists entities, events, claims and relations freely, then reviews and patches its own output.',
           'Align: each type and relation is matched to schema.org through embedding retrieval, cross-encoder reranking and a final LLM decision. A new term is created only when nothing fits.',
@@ -161,6 +173,7 @@ export const projects: Project[] = [
           ],
           highlightRow: 0,
           note: 'The DINOv2 backbone (86M parameters) stays frozen; only a small classification head is trained.',
+          lowerIsBetter: ['Trainable parameters'],
         },
       },
       {
@@ -287,6 +300,7 @@ export const projects: Project[] = [
           ],
           highlightRow: 0,
           note: 'Dataset SRR29098539 from the National Library of Medicine: 17,000 DNA sequences, expanded to 30 million k-mers.',
+          lowerIsBetter: ['Without index', 'With index'],
         },
       },
       {
@@ -372,6 +386,7 @@ export const projects: Project[] = [
       },
       {
         heading: 'Three ways to read the same data',
+        demo: 'railway-lanes',
         bullets: [
           'Text mining: treat each sequence as a document and each event code as a word, then classify with a random forest.',
           'Pattern scoring: find frequent event subsequences for each incident type with PrefixSpan and score new sequences against them.',

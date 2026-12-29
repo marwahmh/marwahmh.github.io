@@ -23,7 +23,7 @@ const LANE_H = 104;
 const laneTops = [24, 166, 308];
 const MID_Y = 218;
 
-export default function RailwayApproachesDiagram() {
+export default function RailwayApproachesDiagram({ active = null }: { active?: number | null } = {}) {
   const markerId = `rail-arrow-${useId().replace(/:/g, '')}`;
 
   return (
@@ -63,7 +63,11 @@ export default function RailwayApproachesDiagram() {
         const style = laneStyles[index];
         const chipWidth = lane.model.length * 7.4 + 22;
         return (
-          <g key={lane.title}>
+          <g
+            key={lane.title}
+            opacity={active === null || active === index ? 1 : 0.35}
+            style={{ transition: 'opacity 250ms ease' }}
+          >
             <rect
               x={LANE_X}
               y={top}
@@ -73,7 +77,7 @@ export default function RailwayApproachesDiagram() {
               fill={style.fill}
               fillOpacity={style.fillOpacity}
               stroke={style.stroke}
-              strokeWidth="1.5"
+              strokeWidth={active === index ? 3 : 1.5}
             />
             <circle cx="236" cy={top + 30} r="13" fill={style.badge} />
             <text x="236" y={top + 35} textAnchor="middle" fill="#FCF7F5" fontSize="14" fontWeight="700">
