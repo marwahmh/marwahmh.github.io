@@ -12,7 +12,7 @@ export const profile = {
   cvUrl: '/cv.pdf',
   // Path to your photo. Drop the image into the `public` folder, e.g.
   // public/images/portrait.jpg -> 'images/portrait.jpg'. Leave '' to show a monogram placeholder.
-  portrait: 'images/IMG_7587.jpeg',
+  portrait: 'images/portrait.jpg',
 };
 
 export type Education = {
