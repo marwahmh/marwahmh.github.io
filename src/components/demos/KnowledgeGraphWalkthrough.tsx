@@ -1,6 +1,5 @@
-import { useEffect, useId, useState } from 'react';
-import { Check, Pause, Play } from 'lucide-react';
-import { prefersReducedMotion } from '@/lib/navigation';
+import { useId, useState } from 'react';
+import { Check } from 'lucide-react';
 
 /**
  * Step-through of the four pipeline stages on the example article from the project's
@@ -72,19 +71,9 @@ function Highlighted({ phrases, strong }: { phrases: string[]; strong: boolean }
 export default function KnowledgeGraphWalkthrough({ bullets }: { bullets: string[] }) {
   const stages = bullets.map(splitBullet);
   const [stage, setStage] = useState(0);
-  const [playing, setPlaying] = useState(false);
   const [edge, setEdge] = useState<string>(edges[0].id);
   const baseId = useId();
 
-  useEffect(() => {
-    if (!playing) return;
-    if (stage >= stages.length - 1) {
-      setPlaying(false);
-      return;
-    }
-    const timer = window.setTimeout(() => setStage((s) => s + 1), prefersReducedMotion() ? 4500 : 3200);
-    return () => window.clearTimeout(timer);
-  }, [playing, stage, stages.length]);
 
   const name = stages[stage]?.label.toLowerCase() ?? '';
   const showTypes = name !== 'extract';
@@ -106,17 +95,13 @@ export default function KnowledgeGraphWalkthrough({ bullets }: { bullets: string
               aria-selected={stage === index}
               aria-controls={`${baseId}-panel`}
               tabIndex={stage === index ? 0 : -1}
-              onClick={() => {
-                setStage(index);
-                setPlaying(false);
-              }}
+              onClick={() => setStage(index)}
               onKeyDown={(event) => {
                 const step = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0;
                 if (!step) return;
                 event.preventDefault();
                 const next = (stage + step + stages.length) % stages.length;
                 setStage(next);
-                setPlaying(false);
                 document.getElementById(`${baseId}-tab-${next}`)?.focus();
               }}
               className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-sm font-semibold transition ${
@@ -136,17 +121,6 @@ export default function KnowledgeGraphWalkthrough({ bullets }: { bullets: string
             </button>
           ))}
         </div>
-        <button
-          type="button"
-          onClick={() => {
-            if (stage >= stages.length - 1) setStage(0);
-            setPlaying((p) => !p);
-          }}
-          className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-semibold text-accent-600 hover:text-accent-700"
-        >
-          {playing ? <Pause aria-hidden="true" className="h-4 w-4" /> : <Play aria-hidden="true" className="h-4 w-4" />}
-          {playing ? 'Pause' : 'Play all'}
-        </button>
       </div>
 
       <div
