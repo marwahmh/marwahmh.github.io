@@ -157,11 +157,6 @@ export default function KnowledgeGraphCover() {
         ))}
       </g>
 
-      {/* Legend */}
-      <g className="font-sans" fontSize="9.5" fill={MUTED}>
-        <text x="384" y="401" className="font-mono" fill={INK}>schema.org</text>
-        <text x="448" y="401">aligned types</text>
-      </g>
     </svg>
   );
 }
