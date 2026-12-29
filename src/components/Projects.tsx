@@ -1,6 +1,7 @@
 import { ArrowRight, ArrowUpRight, Eye } from 'lucide-react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { focusAreas, projectAreas, projects, type Project, type ProjectArea } from '@/data/projects';
+import RailwayApproachesDiagram from '@/components/RailwayApproachesDiagram';
 import { TechnologyStack } from '@/components/TechnologyStack';
 
 type PortfolioProject = Project;
@@ -137,10 +138,42 @@ export function BirdClassificationPreview({ image, eager = true }: { image: stri
   );
 }
 
+/** The main figure of a project: a built-in visualisation, the project image, or a placeholder. */
+export function ProjectVisual({
+  project,
+  eager,
+  decorative,
+  padding,
+}: {
+  project: Project;
+  eager: boolean;
+  /** True inside a card link, where the title already names the link. */
+  decorative: boolean;
+  padding: string;
+}) {
+  switch (project.visualization) {
+    case 'text-to-graph':
+      return <TextToGraphPreview />;
+    case 'bird-classification':
+      return <BirdClassificationPreview image={project.image} eager={eager} />;
+    case 'railway-approaches':
+      return <RailwayApproachesDiagram />;
+  }
+  if (!project.image) return <PlaceholderArt title={project.title} />;
+  return (
+    <img
+      src={project.image}
+      alt={decorative ? '' : project.imageAlt ?? project.title}
+      loading={eager ? 'eager' : 'lazy'}
+      decoding="async"
+      className={`h-full w-full transition duration-300 ${
+        project.imageFit === 'contain' ? `object-contain ${padding}` : 'object-cover group-hover:scale-[1.03]'
+      }`}
+    />
+  );
+}
+
 function ProjectCard({ item, eager }: { item: PortfolioProject; eager: boolean }) {
-  const isTextToGraph = item.visualization === 'text-to-graph';
-  const isBirdClassification = item.visualization === 'bird-classification';
-  const image = item.image ?? '';
   const mark = item.mark;
   const titleId = `card-${item.slug}-title`;
   const summaryId = `card-${item.slug}-summary`;
@@ -155,23 +188,7 @@ function ProjectCard({ item, eager }: { item: PortfolioProject; eager: boolean }
       aria-describedby={summaryId}
     >
       <div className="relative aspect-[1.65] w-full overflow-hidden bg-white" aria-hidden="true">
-        {isTextToGraph ? (
-          <TextToGraphPreview />
-        ) : isBirdClassification && image ? (
-          <BirdClassificationPreview image={image} eager={eager} />
-        ) : image ? (
-          <img
-            src={image}
-            alt=""
-            loading={eager ? 'eager' : 'lazy'}
-            decoding="async"
-            className={`h-full w-full transition duration-300 ${
-              item.imageFit === 'contain' ? 'object-contain p-3' : 'object-cover group-hover:scale-[1.03]'
-            }`}
-          />
-        ) : (
-          <PlaceholderArt title={item.title} />
-        )}
+        <ProjectVisual project={item} eager={eager} decorative padding="p-3" />
       </div>
       <div className="flex flex-1 flex-col bg-[linear-gradient(135deg,rgba(245,241,233,0.96),rgba(240,184,184,0.10)_58%,rgba(162,174,157,0.16))] p-5">
         <p className="mb-1.5 text-xs font-semibold text-accent-700">{item.focus}</p>

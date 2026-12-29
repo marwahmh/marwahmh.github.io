@@ -17,6 +17,7 @@
  *  - sections:    Each has a heading plus any of: content (text), bullets, table.
  *                 In a table, highlightRow is the index of the row to emphasise.
  *  - image:       Path under public/, e.g. "images/projects/my-diagram.png".
+ *  - visualization: Optional built-in figure drawn in code, used instead of image.
  *  - detailImage: Optional second figure, shown after the sections.
  *  - links:       Label, href and kind ("code" | "document" | "demo").
  */
@@ -79,7 +80,7 @@ export interface Project {
     licenseHref?: string;
   }[];
   imageFit?: 'contain' | 'cover';
-  visualization?: 'text-to-graph' | 'bird-classification';
+  visualization?: 'text-to-graph' | 'bird-classification' | 'railway-approaches';
   detailImage?: { src: string; alt: string; caption: string };
   mark?: { src: string; alt: string };
 }
@@ -462,9 +463,8 @@ export const projects: Project[] = [
       { label: 'Slides (PDF)', href: '/docs/When_Machines_Talk_Data_Mining_Presentation.pdf', kind: 'document' },
     ],
     mark: { src: 'images/logos/sncb.png', alt: 'SNCB Belgian Railways logo' },
-    image: 'images/projects/railway-modeling-overview.png',
-    imageAlt: 'Text mining, frequent-subset scoring, and sequence-mining/LSTM approaches used in the SNCB railway challenge',
-    imageFit: 'contain',
+    image: '',
+    visualization: 'railway-approaches',
   },
   {
     slug: 'nftm-maze-bdrp',
