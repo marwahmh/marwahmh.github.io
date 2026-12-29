@@ -13,7 +13,17 @@ export function usePageViews() {
   const { pathname } = useLocation();
 
   useEffect(() => {
-    const goatcounter = (window as unknown as { goatcounter?: GoatCounter }).goatcounter;
-    goatcounter?.count?.({ path: pathname, title: document.title });
+    const send = () => {
+      const goatcounter = (window as unknown as { goatcounter?: GoatCounter }).goatcounter;
+      if (!goatcounter?.count) return false;
+      goatcounter.count({ path: pathname, title: document.title });
+      return true;
+    };
+    if (send()) return;
+    // The script loads asynchronously: count this view once it is ready.
+    const script = document.getElementById('goatcounter');
+    const onLoad = () => send();
+    script?.addEventListener('load', onLoad, { once: true });
+    return () => script?.removeEventListener('load', onLoad);
   }, [pathname]);
 }
