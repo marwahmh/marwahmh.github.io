@@ -39,7 +39,7 @@ export default function Skills() {
   return (
     <section id="skills" className="px-3 py-4 sm:px-4">
       <div className="panel-dark mx-auto max-w-[88rem] py-14 sm:py-20">
-        <div aria-hidden className="glow right-[8%] top-1/4 h-96 w-96 bg-contrast-500/40" />
+        <div aria-hidden className="glow right-[8%] top-1/4 h-96 w-96 bg-contrast-500/[0.14]" />
         <div aria-hidden className="glow bottom-0 right-1/3 h-64 w-64 bg-accent-400/15 [animation-delay:-7s]" />
         <div className="container-site relative">
           <Reveal>

@@ -6,7 +6,7 @@ export default function Footer() {
   return (
     <footer id="contact" className="px-3 pb-3 pt-4 sm:px-4 sm:pb-4">
       <div className="panel-dark mx-auto max-w-[88rem]">
-        <div aria-hidden className="glow -bottom-24 left-1/4 h-80 w-[36rem] bg-contrast-500/35" />
+        <div aria-hidden className="glow -bottom-24 left-1/4 h-80 w-[36rem] bg-contrast-500/[0.12]" />
         <div aria-hidden className="glow -right-16 top-0 h-64 w-64 bg-accent-400/15 [animation-delay:-4s]" />
         <div className="container-site relative py-16 sm:py-24">
           <Reveal>
