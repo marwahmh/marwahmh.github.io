@@ -427,7 +427,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'nftm-maze-bdrp',
-    title: 'Learned Energy Fields with Memory for Goal-Agnostic Path Planning',
+    title: 'Deep Learning Path Planning with Memory, Outperforming Q-Learning',
     priority: 90,
     summary:
       'A neural network that learns a map’s “landscape” and guides an agent downhill to any goal, with a memory that stops it going in circles. It reached the goal in all 90 test scenarios.',
