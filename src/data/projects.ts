@@ -208,7 +208,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'financial-analysis-dashboard',
-    title: 'Interactive Tableau Dashboard for Multi-City Spending Analysis',
+    title: 'Interactive Tableau Dashboard for Spending Analysis',
     priority: 90,
     summary:
       'An interactive Tableau dashboard that shows where the money goes when living in Brussels, Barcelona and Paris over a two-year master’s programme, built from my own spending data.',
@@ -262,7 +262,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'postgresql-dna-extension',
-    title: 'PostgreSQL Extension in C with a Custom SP-GiST Index for DNA Search',
+    title: 'PostgreSQL Extension for DNA Analysis',
     priority: 89,
     summary:
       'A PostgreSQL extension in C that adds DNA data types and a custom index, so pattern searches over millions of sequences run inside the database in milliseconds.',
@@ -478,7 +478,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'massive-graph-embeddings',
-    title: 'Graph Neural Networks vs Graph Embeddings on Citation and Social Networks',
+    title: 'Comparing Graph Embeddings and GNNs for Node Classification and Link Prediction',
     priority: 79,
     summary:
       'When do connections tell you more than content? A comparison of classical, shallow and neural graph methods on a citation network and a social network of 32,000 Twitch streamers.',
@@ -577,7 +577,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'nutri-score-classification',
-    title: 'Extending the Nutri-Score with Environmental Impact Using MCDA and ML',
+    title: 'Sustainable Food Scoring with Decision Models and Machine Learning',
     priority: 77,
     summary:
       'What happens to a food’s A to E grade when environmental impact counts too? Three decision models compared with the official Nutri-Score on 287 real products.',
@@ -626,7 +626,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'root-node-prediction',
-    title: 'Predicting Syntactic Roots from Graph Features in Multilingual Dependency Trees',
+    title: 'Root-Node Prediction in Multilingual Dependency Trees',
     summary:
       'Finding the main word of a sentence from the shape of its syntax tree alone, without seeing any words, across 21 languages.',
     meta: ['Universitat Politècnica de Catalunya, Kaggle challenge', '2025', 'Team of 2'],
