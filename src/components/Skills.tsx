@@ -43,8 +43,8 @@ export default function Skills() {
         <div aria-hidden className="glow bottom-0 right-1/3 h-64 w-64 bg-accent-400/15 [animation-delay:-7s]" />
         <div className="container-site relative">
           <Reveal>
-            <h2 className="font-poster text-2xl font-extrabold uppercase leading-none tracking-tight text-white sm:text-4xl">
-              Technical <span className="text-outline">skills</span>
+            <h2 className="font-poster text-3xl font-medium leading-tight tracking-[-0.035em] text-white sm:text-5xl">
+              Technical skills
             </h2>
           </Reveal>
         </div>
@@ -57,7 +57,7 @@ export default function Skills() {
               <Reveal as="li" key={group.category} delay={index * 80}>
                 <div className="grid gap-4 border-t border-white/10 py-7 transition-colors duration-500 hover:bg-white/[0.03] sm:px-3 md:grid-cols-[16rem_minmax(0,1fr)] md:items-center md:gap-10">
                   <h3 className="flex items-baseline gap-4 font-display text-xl font-semibold tracking-tight text-white sm:text-2xl">
-                    <span className="font-poster text-sm font-extrabold text-accent-400">{pad(index + 1)}</span>
+                    <span className="font-poster text-sm font-semibold text-accent-400">{pad(index + 1)}</span>
                     {group.category}
                   </h3>
                   <TechnologyStack items={group.items} tone="dark" />

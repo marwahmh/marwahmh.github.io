@@ -13,9 +13,8 @@ export default function Hero() {
       <div className="container-site page-enter relative">
         <div className="grid w-full items-center gap-14 md:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)]">
           <div className="text-center md:text-left">
-            <h1 className="font-poster text-[2.35rem] font-extrabold uppercase leading-[1.02] tracking-tight text-ink-900 sm:text-5xl lg:text-[3.6rem]">
-              <span className="block">{profile.name.split(' ')[0]}</span>
-              <span className="text-outline block">{profile.name.split(' ').slice(1).join(' ')}</span>
+            <h1 className="font-poster text-[2.6rem] font-medium leading-none tracking-[-0.045em] text-ink-900 sm:whitespace-nowrap sm:text-6xl md:text-5xl lg:text-[4.4rem] xl:text-[5.2rem]">
+              {profile.name}
             </h1>
             <p className="mt-4 font-display text-xl font-semibold tracking-tight text-contrast-600 sm:text-2xl">{profile.role}</p>
 

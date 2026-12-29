@@ -8,8 +8,8 @@ export default function Experience() {
     <section id="experience" className="px-3 py-4 sm:px-4">
       <div className="panel-light mx-auto max-w-[88rem] py-14 sm:py-20">
       <div className="container-site">
-        <h2 className="font-poster text-2xl font-extrabold uppercase leading-none tracking-tight text-ink-900 sm:text-4xl">
-          Work <span className="text-outline">experience</span>
+        <h2 className="font-poster text-3xl font-medium leading-tight tracking-[-0.035em] text-ink-900 sm:text-5xl">
+          Work experience
         </h2>
         <ol className="relative mt-8 space-y-9 border-l-2 border-contrast-300 pl-7">
           {experience.map((item) => (
@@ -30,8 +30,8 @@ export default function Experience() {
             </li>
           ))}
         </ol>
-        <h2 id="education" className="mt-20 font-poster text-2xl font-extrabold uppercase leading-none tracking-tight text-ink-900 sm:text-4xl">
-          Educa<span className="text-outline">tion</span>
+        <h2 id="education" className="mt-20 font-poster text-3xl font-medium leading-tight tracking-[-0.035em] text-ink-900 sm:text-5xl">
+          Education
         </h2>
 
         <div className="mt-8 border-t border-paper-300">

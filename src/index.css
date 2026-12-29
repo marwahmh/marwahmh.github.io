@@ -124,16 +124,6 @@
   .icon-link {
     @apply inline-flex h-11 w-11 items-center justify-center rounded-full border border-ink-900/15 bg-white text-ink-700 transition duration-300 hover:-translate-y-0.5 hover:border-ink-900 hover:text-ink-900;
   }
-  /* Outlined display text, as in the hero. */
-  .text-outline {
-    color: transparent !important;
-    -webkit-text-stroke: 1.5px rgb(var(--ink-900));
-  }
-  .panel-dark .text-outline,
-  .text-outline-light {
-    color: transparent !important;
-    -webkit-text-stroke: 1.5px rgb(255 255 255 / 0.85);
-  }
   /* Soft blurred colour blobs behind content. */
   .glow {
     @apply pointer-events-none absolute rounded-full blur-3xl;

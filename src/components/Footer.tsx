@@ -10,9 +10,9 @@ export default function Footer() {
         <div aria-hidden className="glow -right-16 top-0 h-64 w-64 bg-accent-400/15 [animation-delay:-4s]" />
         <div className="container-site relative py-16 sm:py-24">
           <Reveal>
-            <h2 className="font-poster text-3xl font-extrabold uppercase leading-[1] tracking-tight text-white sm:text-5xl">
+            <h2 className="font-poster text-4xl font-medium leading-tight tracking-[-0.04em] text-white sm:text-6xl">
               Let’s build
-              <span className="block text-ink-400">something together</span>
+              <span className="block">something together</span>
             </h2>
             <p className="mt-6 max-w-lg text-base leading-relaxed text-paper-300">
               I’m open to roles in data science, Applied AI, machine learning, analytics and data engineering, and to research

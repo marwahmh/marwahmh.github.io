@@ -186,7 +186,7 @@ function ProjectTile({ item, index }: { item: PortfolioProject; index: number })
       </span>
 
       <span className="mt-6 flex items-baseline gap-4">
-        <span className="font-poster text-sm font-extrabold text-ink-400 transition-colors duration-300 group-hover:text-accent-400">{pad(index + 1)}</span>
+        <span className="font-poster text-sm font-semibold text-ink-400 transition-colors duration-300 group-hover:text-accent-400">{pad(index + 1)}</span>
         <span
           id={titleId}
           className="font-display text-xl font-semibold leading-snug tracking-tight text-white transition-colors duration-300 group-hover:text-contrast-300 sm:text-2xl"
@@ -219,8 +219,8 @@ export default function Projects() {
         <div className="container-site relative">
           <Reveal className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <h2 id="projects-heading" className="font-poster text-3xl font-extrabold uppercase leading-none tracking-tight text-white sm:text-[2.75rem]">
-                Selected <span className="text-outline">projects</span>
+              <h2 id="projects-heading" className="font-poster text-3xl font-medium leading-tight tracking-[-0.035em] text-white sm:text-5xl">
+                Selected projects
               </h2>
             </div>
             <p className="max-w-sm text-sm leading-relaxed text-paper-300">
