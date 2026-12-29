@@ -154,9 +154,8 @@ export default function KnowledgeGraphCover() {
         {nodes.map((n) => (
           <g key={n.id}>
             <rect x={n.x - n.w / 2} y={n.y - 22} width={n.w} height="44" rx="12" fill="#FFFFFF" stroke={INK} strokeWidth="1.6" />
-            <rect x={n.x - n.w / 2} y={n.y - 22} width="5" height="44" rx="2.5" fill={n.tone} />
-            <text x={n.x + 2} y={n.y - 3} textAnchor="middle" fill={INK} fontSize="12" fontWeight="700">{n.label}</text>
-            <text x={n.x + 2} y={n.y + 12} textAnchor="middle" fill={n.tone} fontSize="9" fontWeight="600" className="font-mono">{n.type}</text>
+            <text x={n.x} y={n.y - 3} textAnchor="middle" fill={INK} fontSize="12" fontWeight="700">{n.label}</text>
+            <text x={n.x} y={n.y + 12} textAnchor="middle" fill={MUTED} fontSize="9" fontWeight="600" className="font-mono">{n.type}</text>
           </g>
         ))}
       </g>
@@ -166,7 +165,7 @@ export default function KnowledgeGraphCover() {
         <circle cx="384" cy="398" r="6" fill={TEAL} />
         <path d="M381 398 l2 2.2 l4 -4.4" fill="none" stroke="#FFFFFF" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
         <text x="396" y="401">fact grounded in the article</text>
-        <text x="560" y="401" className="font-mono" fill={VIOLET}>schema.org</text>
+        <text x="560" y="401" className="font-mono" fill={INK}>schema.org</text>
         <text x="624" y="401">aligned types</text>
       </g>
     </svg>
