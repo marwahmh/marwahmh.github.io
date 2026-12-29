@@ -5,7 +5,7 @@ export const profile = {
   name: 'Marwah Sulaiman',
   role: 'Building with data and AI',
   intro:
-    'I recently completed the Erasmus Mundus master’s in Big Data Management and Analytics after two years in software at Nokia. For my thesis, I built an LLM pipeline that extracts knowledge graphs from news articles. I’m interested in exploring and building solutions across data science, Applied AI, analytics, and data engineering.',
+    'I recently completed the Erasmus Mundus Master’s in Big Data Management and Analytics after two years in software at Nokia. My thesis focused on building an LLM pipeline to extract knowledge graphs from news articles. I’m interested in exploring and developing practical solutions across data science, Applied AI, analytics, and data engineering.',
   email: 'mailto:marwaslmn99@gmail.com',
   github: 'https://github.com/marwahmh',
   linkedin: 'https://www.linkedin.com/in/marwah-sulaiman',
