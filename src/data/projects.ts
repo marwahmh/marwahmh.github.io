@@ -72,7 +72,7 @@ export const projects: Project[] = [
   {
     slug: 'kg-llm-extraction',
     title: 'End-to-End LLM Pipeline for Ontology-Aligned Knowledge Graph Extraction from News',
-    priority: 100,
+    priority: 140,
     summary:
       'An end-to-end LLM pipeline that turns news articles into knowledge graphs for fact-checking, with every fact traced back to a sentence in the source. The best model recovered 82% of reference facts.',
     meta: ['Master’s thesis', 'First-author paper under review at ICDE 2027'],
@@ -142,7 +142,7 @@ export const projects: Project[] = [
   {
     slug: 'bird-classification',
     title: 'Fine-Grained Bird Classification with CNNs, ViTs and Self-Supervised Learning',
-    priority: 95,
+    priority: 120,
     summary:
       'Telling apart 20 bird species, some nearly identical, from about 54 training images each. Comparing five architectures led to a DINOv2 ensemble with 90.5% test accuracy.',
     meta: [],
@@ -222,7 +222,7 @@ export const projects: Project[] = [
   {
     slug: 'financial-analysis-dashboard',
     title: 'Interactive Tableau Dashboard for Spending Analysis',
-    priority: 90,
+    priority: 60,
     summary:
       'An interactive Tableau dashboard that shows where the money goes when living in Brussels, Barcelona and Paris over a two-year master’s programme, built from my own spending data.',
     meta: [],
@@ -271,7 +271,7 @@ export const projects: Project[] = [
   {
     slug: 'postgresql-dna-extension',
     title: 'PostgreSQL Extension for DNA Analysis',
-    priority: 89,
+    priority: 70,
     summary:
       'A PostgreSQL extension in C that adds DNA data types and a custom index, so pattern searches over millions of sequences run inside the database in milliseconds.',
     meta: [],
@@ -321,7 +321,7 @@ export const projects: Project[] = [
   {
     slug: 'scholamigo',
     title: 'ScholAmigo: ELT Pipeline for a Scholarship Discovery Platform',
-    priority: 88,
+    priority: 110,
     summary:
       'An end-to-end data platform that collects scattered scholarship data, cleans it with Spark and LLMs, and serves search, CV matching and analytics.',
     meta: [],
@@ -370,7 +370,7 @@ export const projects: Project[] = [
   {
     slug: 'data-mining-when-machines-talk',
     title: 'Railway Incident Analysis and Prediction: Winning Team, Belgian Railways Challenge',
-    priority: 87,
+    priority: 130,
     summary:
       'Predicting the type of a train incident from the event codes the vehicle sends around it. Winning project of a data mining challenge with SNCB, the Belgian national railway company.',
     meta: [],
@@ -428,7 +428,7 @@ export const projects: Project[] = [
   {
     slug: 'nftm-maze-bdrp',
     title: 'Learned Energy Fields with Memory for Goal-Agnostic Path Planning',
-    priority: 86,
+    priority: 90,
     summary:
       'A neural network that learns a map’s “landscape” and guides an agent downhill to any goal, with a memory that stops it going in circles. It reached the goal in all 90 test scenarios.',
     meta: [],
@@ -484,7 +484,7 @@ export const projects: Project[] = [
   {
     slug: 'massive-graph-embeddings',
     title: 'Comparing Graph Embeddings and GNNs for Node Classification and Link Prediction',
-    priority: 79,
+    priority: 100,
     summary:
       'When do connections tell you more than content? A comparison of classical, shallow and neural graph methods on a citation network and a social network of 32,000 Twitch streamers.',
     meta: [],
@@ -542,7 +542,7 @@ export const projects: Project[] = [
   {
     slug: 'academic-publications-knowledge-graph',
     title: 'Ontology Design and RDF Knowledge Graph for Academic Publishing',
-    priority: 78,
+    priority: 30,
     summary:
       'An ontology and RDF knowledge graph linking papers, authors, reviewers and venues, so that questions like “who reviewed a co-author’s paper?” become a single query.',
     meta: [],
@@ -580,7 +580,7 @@ export const projects: Project[] = [
   {
     slug: 'nutri-score-classification',
     title: 'Sustainable Food Scoring with Decision Models and Machine Learning',
-    priority: 77,
+    priority: 50,
     summary:
       'What happens to a food’s A to E grade when environmental impact counts too? Three decision models compared with the official Nutri-Score on 287 real products.',
     meta: [],
@@ -626,6 +626,7 @@ export const projects: Project[] = [
   {
     slug: 'root-node-prediction',
     title: 'Root-Node Prediction in Multilingual Dependency Trees',
+    priority: 40,
     summary:
       'Finding the main word of a sentence from the shape of its syntax tree alone, without seeing any words, across 21 languages.',
     meta: ['Kaggle challenge'],
@@ -679,6 +680,7 @@ export const projects: Project[] = [
   {
     slug: 'citus-database-benchmarks',
     title: 'Query Optimisation and Airflow ETL on Distributed PostgreSQL (Citus)',
+    priority: 80,
     summary:
       'Two industry-standard benchmarks on Citus, the distributed version of PostgreSQL. The slowest analytical queries were rewritten to run 77% to 99.9% faster, and a full ETL pipeline loads the warehouse with Airflow.',
     meta: [],
@@ -732,6 +734,7 @@ export const projects: Project[] = [
   {
     slug: 'ycsb-document-database-benchmarks',
     title: 'YCSB Benchmarking of CouchDB and Couchbase for a Booking Platform',
+    priority: 20,
     summary:
       'Which document database suits a booking platform? A comparison of CouchDB and Couchbase under six workloads, after updating an outdated CouchDB connector to work with the current benchmark.',
     meta: [],
@@ -786,7 +789,7 @@ export const projects: Project[] = [
   {
     slug: 'visualizations-diary',
     title: 'Visualisation Diary: Design Critiques of Real-World Charts and Dashboards',
-    priority: 1,
+    priority: 10,
     summary:
       'Thirteen charts, maps and dashboards met in daily life, each analysed for what works, what misleads and how to improve it.',
     meta: [],
