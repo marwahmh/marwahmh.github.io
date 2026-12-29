@@ -63,6 +63,8 @@ export type Experience = {
   org: string;
   brand: 'LISN' | 'Nokia' | 'Vodafone' | 'Orange';
   logo?: string;
+  /** Optional website for the organisation; its name becomes a link. */
+  url?: string;
   period: string;
   details: string[];
 };
@@ -71,6 +73,7 @@ export const experience: Experience[] = [
   {
     role: 'Data Science & Applied AI Research Intern (Master’s Thesis)',
     org: 'LISN | Paris, France',
+    url: 'https://www.lisn.upsaclay.fr/?lang=en',
     brand: 'LISN',
     logo: 'images/logos/lisn.png',
     period: 'Apr 2026 – Sep 2026',

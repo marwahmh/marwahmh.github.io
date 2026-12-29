@@ -18,7 +18,23 @@ export default function Experience() {
               <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
                 <div>
                   <h3 className="font-semibold text-ink-900">{item.role}</h3>
-                  <p className="mt-1 text-sm text-ink-600">{item.org}</p>
+                  <p className="mt-1 text-sm text-ink-600">
+                    {item.url ? (
+                      <>
+                        <a
+                          href={item.url}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="font-semibold text-ink-800 underline decoration-ink-900/25 underline-offset-4 transition hover:text-contrast-600 hover:decoration-contrast-600"
+                        >
+                          {item.org.split(' | ')[0]}
+                        </a>
+                        {item.org.includes(' | ') && ` | ${item.org.split(' | ').slice(1).join(' | ')}`}
+                      </>
+                    ) : (
+                      item.org
+                    )}
+                  </p>
                 </div>
                 <p className="shrink-0 rounded-full bg-accent-300/45 px-3 py-1 font-sans text-xs font-bold text-ink-800">
                   {item.period}

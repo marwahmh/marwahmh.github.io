@@ -41,6 +41,8 @@ const merges = [
   { variants: ['Outbreak', 'EpidemicEvent', 'DiseaseOutbreak'], merged: 'DiseaseOutbreak' },
 ];
 
+const alignOrder = ['who', 'drc', 'kamba', 'outbreak', 'trial'];
+
 const toneFill = { rose: ['#F0B8B8', 0.34, '#C75F71'], sage: ['#A2AE9D', 0.42, '#6B7F69'], paper: ['#F7EFEC', 1, '#376966'] } as const;
 
 const capitalise = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
@@ -119,13 +121,17 @@ export default function KnowledgeGraphWalkthrough({ bullets }: { bullets: string
               aria-selected={stage === index}
               aria-controls={`${baseId}-panel`}
               tabIndex={stage === index ? 0 : -1}
-              onClick={() => setStage(index)}
+              onClick={() => {
+                setStage(index);
+                setEntity('who');
+              }}
               onKeyDown={(event) => {
                 const step = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0;
                 if (!step) return;
                 event.preventDefault();
                 const next = (stage + step + stages.length) % stages.length;
                 setStage(next);
+                setEntity('who');
                 document.getElementById(`${baseId}-tab-${next}`)?.focus();
               }}
               className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-sm font-semibold transition ${
@@ -204,12 +210,12 @@ export default function KnowledgeGraphWalkthrough({ bullets }: { bullets: string
                     style={{ transition: 'opacity 250ms ease', cursor: aligning ? 'pointer' : undefined }}
                     onClick={aligning ? () => setEntity(n.id) : undefined}
                   >
-                    <rect x={n.x} y={n.y} width={n.w} height={n.h} rx="12" fill={fill} fillOpacity={opacity} stroke={accent ? '#5B4BD6' : stroke} strokeWidth={accent ? 3 : 1} />
+                    <rect x={n.x} y={n.y} width={n.w} height={n.h} rx="12" fill={fill} fillOpacity={opacity} stroke={accent ? '#1A7069' : stroke} strokeWidth={accent ? 3 : 1} />
                     <text x={cx} y={showTypes ? n.y + n.h / 2 - 3 : n.y + n.h / 2 + 5} textAnchor="middle" fill="#30261f" fontSize="13" fontWeight="700">
                       {n.label}
                     </text>
                     {showTypes && (
-                      <text x={cx} y={n.y + n.h / 2 + 15} textAnchor="middle" fill={accent ? '#4636B3' : '#54463A'} fontSize="10" fontWeight={accent ? 700 : 400}>
+                      <text x={cx} y={n.y + n.h / 2 + 15} textAnchor="middle" fill={accent ? '#155E58' : '#54463A'} fontSize="10" fontWeight={accent ? 700 : 400}>
                         {n.type}
                       </text>
                     )}
@@ -224,7 +230,7 @@ export default function KnowledgeGraphWalkthrough({ bullets }: { bullets: string
           <div className="mt-4">
             <p className="text-xs font-semibold text-ink-600">Choose an entity to see how it is matched to schema.org:</p>
             <ul className="mt-2 flex flex-wrap gap-1.5">
-              {nodes.map((n) => (
+              {alignOrder.map((id) => nodes.find((n) => n.id === id)!).map((n) => (
                 <li key={n.id}>
                   <button
                     type="button"
@@ -263,7 +269,7 @@ export default function KnowledgeGraphWalkthrough({ bullets }: { bullets: string
                 </ol>
               </li>
               <ArrowRight aria-hidden="true" className="hidden h-4 w-4 self-center text-ink-400 md:block" />
-              <li className={`rounded-xl border p-3 ${aligned.isNew ? 'border-accent-400/60 bg-accent-300/20' : 'border-contrast-400/60 bg-contrast-300/25'}`}>
+              <li className={`rounded-xl border p-3 ${aligned.isNew ? 'border-accent-400/60 bg-accent-300/20' : 'border-[#5FA39B]/60 bg-[#5FA39B]/15'}`}>
                 <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-ink-600">3 · LLM decides</p>
                 <p className="mt-1 text-xs text-ink-600">{aligned.isNew ? 'No term fits, so a new one is created' : 'An existing schema.org term fits'}</p>
                 <p className="mt-2 inline-flex items-center gap-1.5 rounded-md bg-white px-2 py-1 font-mono text-xs font-semibold text-ink-900">
@@ -287,7 +293,7 @@ export default function KnowledgeGraphWalkthrough({ bullets }: { bullets: string
                       <span key={v} className="rounded-md border border-paper-300 bg-white px-2 py-0.5 font-mono text-[11px] text-ink-600">{v}</span>
                     ))}
                     <ArrowRight aria-hidden="true" className="h-3.5 w-3.5 text-ink-400" />
-                    <span className="rounded-md bg-contrast-600 px-2 py-0.5 font-mono text-[11px] font-semibold text-white">{m.merged}</span>
+                    <span className="rounded-md bg-[#1A7069] px-2 py-0.5 font-mono text-[11px] font-semibold text-white">{m.merged}</span>
                   </li>
                 ))}
               </ul>

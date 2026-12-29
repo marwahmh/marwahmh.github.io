@@ -10,8 +10,8 @@ function defaultColumn(table: Table, columns: { name: string; index: number }[])
   return (percent ?? ratio ?? columns[0]).index;
 }
 
-const BEST = '#5B4BD6';
-const REST = '#9C8FFF';
+const BEST = '#1A7069';
+const REST = '#5FA39B';
 
 /** Horizontal bar chart of one table column at a time, with a metric switch when there are several. */
 export default function ResultsChart({ table, heading }: { table: Table; heading: string }) {
