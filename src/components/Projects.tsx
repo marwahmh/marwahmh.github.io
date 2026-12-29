@@ -1,4 +1,4 @@
-import { ArrowRight, ArrowUpRight, Eye } from 'lucide-react';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { projects, type Project } from '@/data/projects';
 import RailwayApproachesDiagram from '@/components/RailwayApproachesDiagram';
@@ -101,19 +101,11 @@ export function BirdClassificationPreview({ image, eager = true }: { image: stri
   return (
     <div
       role="img"
-      aria-label="Three visually similar sparrow species identified by a vision model"
+      aria-label="Three visually similar species: white-throated sparrow, song sparrow and Savannah sparrow"
       className="h-full w-full overflow-hidden bg-white"
     >
       <div className="flex h-full flex-col gap-2.5 p-3 sm:gap-3 sm:p-4">
-        <div className="flex shrink-0 items-center justify-between gap-2">
-          <div className="flex items-center gap-2 text-ink-700">
-            <span className="flex h-7 w-7 items-center justify-center rounded-full bg-contrast-600/10 text-contrast-700">
-              <Eye aria-hidden="true" className="h-4 w-4" />
-            </span>
-            <span className="font-sans text-xs font-semibold sm:text-sm">Vision model</span>
-          </div>
-          <span className="font-sans text-[10px] text-ink-600 sm:text-xs">20 species · DINOv2-4</span>
-        </div>
+        <p className="shrink-0 text-right font-sans text-[10px] text-ink-600 sm:text-xs">20 species · DINOv2-4</p>
         <div className="grid min-h-0 flex-1 grid-cols-3 gap-2 sm:gap-3">
           {birds.map((bird) => (
             <div key={bird.name} className="relative min-w-0 overflow-hidden rounded-xl bg-sage/20 shadow-sm">
@@ -128,10 +120,6 @@ export function BirdClassificationPreview({ image, eager = true }: { image: stri
               </p>
             </div>
           ))}
-        </div>
-        <div className="flex shrink-0 items-center justify-between gap-2 text-[10px] text-ink-600 sm:text-xs">
-          <span>Fine-grained species recognition</span>
-          <span className="font-semibold text-contrast-700">90.5% test accuracy</span>
         </div>
       </div>
     </div>
