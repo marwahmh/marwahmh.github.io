@@ -3,6 +3,32 @@
 @tailwind utilities;
 
 @layer base {
+  :root {
+    --paper-50: 252 247 245;
+    --paper-100: 247 239 236;
+    --paper-200: 234 221 216;
+    --paper-300: 220 200 193;
+    --ink-400: 169 156 145;
+    --ink-500: 116 105 96;
+    --ink-600: 107 91 80;
+    --ink-700: 84 70 58;
+    --ink-800: 68 55 46;
+    --ink-900: 48 38 31;
+    --accent-300: 240 184 184;
+    --accent-400: 199 95 113;
+    --accent-500: 178 75 94;
+    --accent-600: 150 61 81;
+    --accent-700: 120 50 68;
+    --accent-800: 101 60 59;
+    --accent-900: 84 70 58;
+    --contrast-300: 195 215 213;
+    --contrast-400: 121 161 158;
+    --contrast-500: 74 127 123;
+    --contrast-600: 55 105 102;
+    --contrast-700: 45 85 83;
+    --rosewash: 250 243 241;
+    --sage: 162 174 157;
+  }
   html {
     scroll-behavior: smooth;
     scroll-padding-top: 7rem;
