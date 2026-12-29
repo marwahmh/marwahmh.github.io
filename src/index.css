@@ -1,0 +1,49 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 7rem;
+  }
+  body {
+    @apply bg-paper-50 text-ink-700 antialiased;
+    font-feature-settings: 'kern';
+  }
+  ::selection {
+    @apply bg-accent-300/70 text-ink-900;
+  }
+}
+
+@layer components {
+  .container-site {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+  }
+  .card {
+    @apply rounded-2xl border border-paper-200 bg-paper-100/80 shadow-sm;
+  }
+  .tag {
+    @apply inline-flex items-center rounded-full border border-paper-200 bg-paper-100/80 px-3 py-1 font-sans text-[11px] font-semibold text-ink-600;
+  }
+  .article-excerpt {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 7;
+    overflow: hidden;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-contrast-600 px-6 py-3 text-sm font-bold text-paper-50 shadow-md shadow-contrast-700/20 transition duration-200 hover:-translate-y-0.5 hover:bg-contrast-700 hover:shadow-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-contrast-500 focus-visible:ring-offset-2 focus-visible:ring-offset-paper-50;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-paper-300 bg-paper-100/75 px-6 py-3 text-sm font-bold text-ink-700 transition duration-200 hover:-translate-y-0.5 hover:border-contrast-600 hover:text-contrast-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-contrast-500 focus-visible:ring-offset-2 focus-visible:ring-offset-paper-50;
+  }
+  .nav-link {
+    @apply rounded-full px-3 py-2 text-sm font-semibold text-ink-500 transition hover:bg-paper-100 hover:text-ink-900;
+  }
+  .icon-link {
+    @apply inline-flex h-10 w-10 items-center justify-center rounded-full bg-paper-100/80 text-ink-500 transition hover:-translate-y-0.5 hover:bg-contrast-300/50 hover:text-contrast-700;
+  }
+}
