@@ -10,8 +10,8 @@ export default function Hero() {
       <div aria-hidden className="glow -right-24 top-10 h-96 w-96 bg-contrast-500/25" />
       <div aria-hidden className="glow -left-32 bottom-0 h-80 w-80 bg-accent-400/15 [animation-delay:-6s]" />
 
-      <div className="container-site page-enter relative">
-        <div className="grid w-full items-center gap-14 md:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)]">
+      <div className="page-enter relative mx-auto w-full max-w-[84rem] px-5 sm:px-8 lg:px-12">
+        <div className="grid w-full items-center gap-14 md:grid-cols-[minmax(0,1.3fr)_minmax(0,0.7fr)] lg:gap-20">
           <div className="text-center md:text-left">
             <h1 className="font-poster text-[2.6rem] font-medium leading-none tracking-[-0.045em] text-ink-900 sm:whitespace-nowrap sm:text-6xl md:text-5xl lg:text-[4.4rem] xl:text-[5.2rem]">
               {profile.name}
@@ -39,7 +39,7 @@ export default function Hero() {
             </div>
           </div>
 
-          <div className="relative mx-auto w-56 sm:w-72 lg:w-[22rem]">
+          <div className="relative mx-auto w-56 sm:w-72 lg:w-[24rem] xl:w-[26rem]">
             <div aria-hidden className="absolute inset-x-[-12%] bottom-[-6%] top-[18%] rounded-full bg-accent-400" />
             <div aria-hidden className="absolute -right-6 -top-6 h-24 w-24 rounded-full border-2 border-dashed border-contrast-500/60" />
             <img
