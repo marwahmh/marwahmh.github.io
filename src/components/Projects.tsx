@@ -204,7 +204,7 @@ export default function Projects() {
           Projects
         </h2>
         <p className="mt-3 max-w-xl text-sm leading-relaxed text-ink-600">
-          Research, data science, and engineering projects — from full case studies to smaller experiments.
+          Research, data science, and engineering projects, from full case studies to smaller experiments.
         </p>
 
         <div className="mt-10 grid gap-6 sm:grid-cols-2">
