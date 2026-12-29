@@ -147,7 +147,7 @@ function ProjectCard({ item }: { item: PortfolioProject }) {
     'card group flex flex-col overflow-hidden rounded-sm border-ink-900/30 transition duration-300 hover:-translate-y-1 hover:border-contrast-500 hover:shadow-[5px_5px_0_rgba(162,174,157,0.45)] focus:outline-none focus-visible:ring-2 focus-visible:ring-contrast-500';
   const content = (
     <>
-      <div className="relative aspect-[1.65] w-full overflow-hidden bg-gradient-to-br from-paper-200/65 via-paper-100 to-sage/30">
+      <div className="relative aspect-[1.65] w-full overflow-hidden bg-paper-50">
         {isTextToGraph ? (
           <TextToGraphPreview />
         ) : isBirdClassification && image ? (

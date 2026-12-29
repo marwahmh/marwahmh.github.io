@@ -11,25 +11,24 @@ export default function Experience() {
           Education
         </h2>
 
-        <div className="mt-8 grid gap-5">
+        <div className="mt-8 border-t border-paper-300">
           {education.map((item) => (
-            <article key={item.degree} className="rounded-3xl border border-paper-200 bg-paper-100/65 p-5 sm:p-7">
-              <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-                <div className="flex items-start gap-3">
-                  <span className="mt-1 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-sage/30 text-ink-800">
-                    <GraduationCap className="h-4 w-4" />
-                  </span>
-                  <div>
-                    <h3 className="font-display text-xl font-semibold leading-snug text-ink-900">{item.degree}</h3>
+            <article key={item.degree} className="grid gap-5 border-b border-paper-300 py-8 sm:grid-cols-[1fr_180px] sm:items-start">
+              <div className="flex items-start gap-4">
+                <span className="mt-1 flex h-9 w-9 shrink-0 items-center justify-center border-b-2 border-accent-400 text-ink-800">
+                  <GraduationCap className="h-4 w-4" />
+                </span>
+                <div>
+                  <h3 className="font-display text-xl font-semibold leading-snug text-ink-900">{item.degree}</h3>
                     <div className="mt-2 space-y-1 text-sm leading-relaxed text-ink-600">
                       {item.institutions.map((institution) => <p key={institution}>{institution}</p>)}
                     </div>
-                    <div className="mt-4 flex flex-wrap gap-2">
+                    <div className="mt-5 flex flex-wrap items-center gap-5">
                       {item.institutionMarks.map((mark) => (
                         <span
                           key={mark.name}
                           title={mark.name}
-                          className="flex h-14 w-[4.5rem] items-center justify-center rounded-xl border border-paper-200 bg-white/80 p-2"
+                          className="flex h-12 w-16 items-center justify-center"
                         >
                           {mark.image ? (
                             <img src={mark.image} alt={mark.name} className="max-h-full max-w-full object-contain" />
@@ -39,11 +38,11 @@ export default function Experience() {
                         </span>
                       ))}
                     </div>
-                    <div className="mt-3 flex flex-wrap gap-2">
+                    <div className="mt-4 flex flex-wrap gap-2">
                       {item.scholarships.map((scholarship) => (
                         <span
                           key={scholarship.name}
-                          className="inline-flex items-center gap-2 rounded-full border border-paper-200 bg-paper-50/80 px-3 py-1.5 text-xs font-medium text-ink-700"
+                          className="inline-flex items-center gap-2 border-l-2 border-accent-400 pl-3 py-1 text-xs font-medium text-ink-700"
                         >
                           {scholarship.mark === 'EU' ? (
                             <SimpleIconMark icon={siEuropeanunion} className="h-4 w-4" />
@@ -56,15 +55,14 @@ export default function Experience() {
                         </span>
                       ))}
                     </div>
-                  </div>
+                  <ul className="mt-4 list-disc space-y-2 pl-5 text-sm leading-relaxed text-ink-600 marker:text-accent-600">
+                    {item.details.map((detail) => <li key={detail}>{detail}</li>)}
+                  </ul>
                 </div>
-                <p className="shrink-0 rounded-full bg-accent-300/45 px-3 py-1 font-sans text-xs font-bold text-ink-800 sm:ml-12">
-                  {item.period}
-                </p>
               </div>
-              <ul className="mt-4 list-disc space-y-2 pl-12 text-sm leading-relaxed text-ink-600 marker:text-accent-600">
-                {item.details.map((detail) => <li key={detail}>{detail}</li>)}
-              </ul>
+              <p className="border-l-2 border-sage pl-3 font-sans text-xs font-bold uppercase tracking-wide text-ink-700 sm:text-right sm:border-l-0 sm:border-r-2 sm:pr-3">
+                  {item.period}
+              </p>
             </article>
           ))}
         </div>
