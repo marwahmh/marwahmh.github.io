@@ -144,7 +144,7 @@ function ProjectCard({ item }: { item: PortfolioProject }) {
   const image = item.image ?? '';
   const mark = 'mark' in item ? item.mark : undefined;
   const className =
-    'card group flex flex-col overflow-hidden rounded-3xl transition duration-300 hover:-translate-y-1.5 hover:border-contrast-400 hover:shadow-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-contrast-500';
+    'card group flex flex-col overflow-hidden rounded-sm border-ink-900/30 transition duration-300 hover:-translate-y-1 hover:border-contrast-500 hover:shadow-[5px_5px_0_rgba(162,174,157,0.45)] focus:outline-none focus-visible:ring-2 focus-visible:ring-contrast-500';
   const content = (
     <>
       <div className="relative aspect-[1.65] w-full overflow-hidden bg-gradient-to-br from-paper-200/65 via-paper-100 to-sage/30">
@@ -164,7 +164,7 @@ function ProjectCard({ item }: { item: PortfolioProject }) {
           <PlaceholderArt title={item.title} />
         )}
       </div>
-      <div className="flex flex-1 flex-col p-5">
+      <div className="flex flex-1 flex-col bg-[linear-gradient(135deg,rgba(245,241,233,0.96),rgba(240,184,184,0.10)_58%,rgba(162,174,157,0.16))] p-5">
         <div className="flex items-start justify-between gap-3">
           <h3 className="font-display text-xl font-semibold leading-snug text-ink-900">{item.title}</h3>
           {mark && (

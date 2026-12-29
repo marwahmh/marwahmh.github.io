@@ -23,7 +23,7 @@
     @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
   }
   .card {
-    @apply rounded-2xl border border-paper-200 bg-paper-100/80 shadow-sm;
+    @apply rounded-sm border border-paper-300 bg-paper-100/90 shadow-[3px_3px_0_rgba(84,70,58,0.08)];
   }
   .tag {
     @apply inline-flex items-center rounded-full border border-paper-200 bg-paper-100/80 px-3 py-1 font-sans text-[11px] font-semibold text-ink-600;
