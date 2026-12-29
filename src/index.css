@@ -62,8 +62,7 @@
     transform: none !important;
   }
   .glow,
-  .tool-strip,
-  .cover-log {
+  .tool-strip {
     animation: none !important;
   }
   *,
@@ -147,14 +146,6 @@
 @keyframes glow-float {
   from { transform: translate3d(0, 0, 0) scale(1); }
   to { transform: translate3d(24px, -18px, 0) scale(1.08); }
-}
-/* Event-log boxes on the railway cover light up one after another. */
-.cover-log {
-  animation: cover-log 2.4s ease-in-out infinite;
-}
-@keyframes cover-log {
-  0%, 70%, 100% { background-color: rgb(255 255 255 / 0.9); }
-  20% { background-color: rgb(var(--contrast-300)); }
 }
 @keyframes page-enter {
   from { opacity: 0; transform: translateY(12px); }
