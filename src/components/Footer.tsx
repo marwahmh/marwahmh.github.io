@@ -9,7 +9,7 @@ export default function Footer() {
           Get in Touch
         </h2>
         <p className="mt-3 max-w-md text-base leading-relaxed text-paper-50">
-          I'm open to research collaborations and data science roles. The fastest way to reach me is by email.
+          I'm open to data science/AI roles and research collaborations.
         </p>
 
         <a
