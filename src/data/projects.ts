@@ -375,7 +375,7 @@ export const projects: Project[] = [
       'Predicting the type of a train incident from the event codes the vehicle sends around it. Winning project of a data mining challenge with SNCB, the Belgian national railway company.',
     meta: [],
     highlights: [
-      { value: '1st', label: 'place in the challenge' },
+      { value: 'Top team', label: 'in the challenge' },
       { value: '70%', label: 'F1-score across 12 imbalanced incident types' },
     ],
     sections: [
