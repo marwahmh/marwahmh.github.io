@@ -3,9 +3,9 @@
  */
 export const profile = {
   name: 'Marwah Sulaiman',
-  headline: 'Data Science & Applied AI',
+  headline: 'I enjoy using data and AI to solve problems and create impact.',
   intro:
-    'From Computer Engineering at AUC to applied AI research, my journey has been shaped by software, data, and large-scale systems. As an Erasmus Mundus Scholar, I studied across France, Belgium, and Spain while developing expertise in machine learning, deep learning, data engineering, and analytics. My master’s thesis at LISN explored AI, knowledge graphs, and trustworthy data extraction. I’m now eager to build practical solutions that turn complex data into meaningful impact.',
+    'My journey has been shaped by software, data, and emerging technologies. After studying computer science and spending two years in the industry, I developed a growing interest in the possibilities of data and AI, which led me to pursue the Erasmus Mundus Joint Master programme. Studying across France, Belgium, and Spain, I built a strong foundation in machine learning, deep learning, data engineering, and analytics. My thesis further explored Applied AI, knowledge graphs, and reliable data extraction. I’m now looking forward to applying what I’ve learned, exploring new ideas, and building practical solutions with data and AI.',
   email: 'mailto:marwaslmn99@gmail.com',
   github: 'https://github.com/marwahmh',
   linkedin: 'https://www.linkedin.com/in/marwah-sulaiman',
