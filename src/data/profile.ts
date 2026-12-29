@@ -6,7 +6,7 @@ export const profile = {
   headline: 'Data Science & Applied AI',
   intro:
     'MSc Big Data Management & Analytics, Erasmus Mundus Scholar. Building reliable LLM pipelines, knowledge graphs, and data systems.',
-  email: 'mailto:marwah.sulaiman@example.com',
+  email: 'mailto:marwaslmn99@gmail.com',
   github: 'https://github.com/marwahmh',
   linkedin: 'https://www.linkedin.com/in/marwah-sulaiman',
   cvUrl: '/cv.pdf',

@@ -1,4 +1,4 @@
-import { ArrowDown, Download, Github, Linkedin, Mail } from 'lucide-react';
+import { ArrowDown, Github, Linkedin, Mail } from 'lucide-react';
 import { profile } from '@/data/profile';
 
 export default function Hero() {
@@ -27,10 +27,6 @@ export default function Hero() {
               <a href="/#projects" className="btn-primary">
                 View Featured Work
                 <ArrowDown className="h-4 w-4" />
-              </a>
-              <a href={profile.cvUrl} className="btn-primary" download>
-                <Download className="h-4 w-4" />
-                Download CV (PDF)
               </a>
             </div>
 
