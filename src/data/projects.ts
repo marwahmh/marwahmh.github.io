@@ -394,12 +394,7 @@ export const projects: Project[] = [
         ],
       },
       {
-        heading: 'Result',
-        content:
-          'Text mining with a random forest gave the best result, a 70% F1-score across 12 imbalanced incident types, and won the challenge.',
-      },
-      {
-        heading: 'Compared with SNCB’s own model',
+        heading: 'Our result compared with SNCB’s own model',
         table: {
           columns: ['Model', 'F1-score'],
           rows: [
