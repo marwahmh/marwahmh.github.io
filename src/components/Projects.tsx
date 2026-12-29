@@ -178,7 +178,7 @@ function ProjectCard({ item, eager }: { item: PortfolioProject; eager: boolean }
       <div className="relative aspect-[1.65] w-full overflow-hidden bg-white" aria-hidden="true">
         <ProjectVisual project={item} eager={eager} decorative padding="p-3" />
       </div>
-      <div className="flex flex-1 flex-col border-t border-paper-300 bg-[linear-gradient(135deg,#F4F3F2,#EEEDEB)] p-5">
+      <div className="flex flex-1 flex-col border-t-[3px] border-accent-400 bg-white p-5">
         <div className="flex items-start justify-between gap-3">
           <h3 id={titleId} className="font-display text-xl font-semibold leading-snug text-ink-900">
             {item.title}
