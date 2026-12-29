@@ -128,7 +128,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'bird-classification',
-    title: 'Fine-Grained Bird Classification with Self-Supervised Vision Models',
+    title: 'Fine-Grained Bird Classification with CNNs, ViTs and Self-Supervised Learning',
     priority: 95,
     summary:
       'Telling apart 20 bird species, some nearly identical, from about 54 training images each. Comparing five architectures led to a DINOv2 ensemble with 90.5% test accuracy.',
@@ -320,7 +320,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'scholamigo',
-    title: 'ScholAmigo: ELT Platform with LLM Extraction and Semantic CV Matching',
+    title: 'ScholAmigo: ELT Pipeline for a Scholarship Discovery Platform',
     priority: 88,
     summary:
       'An end-to-end data platform that collects scattered scholarship data, cleans it with Spark and LLMs, and serves search, CV matching and analytics.',
@@ -376,7 +376,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'data-mining-when-machines-talk',
-    title: 'Predicting Railway Incidents from Train Event Logs: 1st Place, SNCB Challenge',
+    title: 'Railway Incident Analysis and Prediction: Winning Team, Belgian Railways Challenge',
     priority: 87,
     summary:
       'Predicting the type of a train incident from the event codes the vehicle sends around it. Winning project of a data mining challenge with SNCB, the Belgian national railway company.',
