@@ -63,7 +63,7 @@
   }
   .glow,
   .tool-strip,
-  .rail-stream {
+  .cover-signal {
     animation: none !important;
   }
   *,
@@ -148,20 +148,12 @@
   from { transform: translate3d(0, 0, 0) scale(1); }
   to { transform: translate3d(24px, -18px, 0) scale(1.08); }
 }
-/* Signal streams on the railway cover drift slowly upwards. */
-.rail-stream {
-  stroke-dasharray: 2 12;
-  animation: rail-flow 3.6s linear infinite;
+/* Event signals on the railway cover flow towards the prediction card. */
+.cover-signal {
+  animation: cover-signal 2.8s linear infinite;
 }
-@keyframes rail-flow {
-  to { stroke-dashoffset: -56; }
-}
-/* Endless tool strip in the skills section. */
-.tool-strip {
-  animation: tool-strip 40s linear infinite;
-}
-@keyframes tool-strip {
-  to { transform: translateX(-50%); }
+@keyframes cover-signal {
+  to { stroke-dashoffset: -24; }
 }
 @keyframes page-enter {
   from { opacity: 0; transform: translateY(12px); }

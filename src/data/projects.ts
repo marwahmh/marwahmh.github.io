@@ -63,7 +63,7 @@ export interface Project {
     licenseHref?: string;
   }[];
   imageFit?: 'contain' | 'cover';
-  visualization?: 'text-to-graph' | 'bird-classification' | 'railway-approaches' | 'railway-cover';
+  visualization?: 'text-to-graph' | 'bird-classification' | 'railway-approaches' | 'railway-photo';
   detailImage?: { src: string; alt: string; caption: string };
   mark?: { src: string; alt: string };
 }
@@ -71,10 +71,10 @@ export interface Project {
 export const projects: Project[] = [
   {
     slug: 'kg-llm-extraction',
-    title: 'LLM Pipeline for Ontology-Aligned Knowledge Graph Extraction from News',
+    title: 'End-to-End LLM Pipeline for Ontology-Aligned Knowledge Graph Extraction from News',
     priority: 100,
     summary:
-      'An LLM pipeline that turns news articles into knowledge graphs for fact-checking, with every fact traced back to a sentence in the source. The best model recovered 82% of reference facts.',
+      'An end-to-end LLM pipeline that turns news articles into knowledge graphs for fact-checking, with every fact traced back to a sentence in the source. The best model recovered 82% of reference facts.',
     meta: ['Master’s thesis', 'First-author paper under review at ICDE 2027'],
     highlights: [
       { value: '82.3%', label: 'of reference facts recovered by the best model' },
@@ -412,8 +412,18 @@ export const projects: Project[] = [
       { label: 'Slides (PDF)', href: '/docs/When_Machines_Talk_Data_Mining_Presentation.pdf', kind: 'document' },
     ],
     mark: { src: 'images/logos/sncb.png', alt: 'SNCB Belgian Railways logo' },
-    image: '',
-    visualization: 'railway-cover',
+    image: 'images/projects/sncb-am08-antwerp-central.webp',
+    visualization: 'railway-photo',
+    imageAlt: 'SNCB AM08 Desiro train at a platform in Antwerp Central station',
+    imageFit: 'cover',
+    imageCredits: [
+      {
+        label: 'Photo: Léonard Patakreppe, Wikimedia Commons',
+        href: 'https://commons.wikimedia.org/wiki/File:AM08_S32_Anvers-Central.jpg',
+        license: 'CC0',
+        licenseHref: 'https://creativecommons.org/publicdomain/zero/1.0/',
+      },
+    ],
   },
   {
     slug: 'nftm-maze-bdrp',

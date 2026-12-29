@@ -2,7 +2,7 @@ import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { projects, type Project } from '@/data/projects';
 import RailwayApproachesDiagram from '@/components/RailwayApproachesDiagram';
-import RailwayCover from '@/components/RailwayCover';
+import RailwayPhotoCover from '@/components/RailwayPhotoCover';
 import Reveal from '@/components/Reveal';
 
 type PortfolioProject = Project;
@@ -147,8 +147,8 @@ export function ProjectVisual({
       return <BirdClassificationPreview image={project.image} eager={eager} />;
     case 'railway-approaches':
       return <RailwayApproachesDiagram />;
-    case 'railway-cover':
-      return <RailwayCover />;
+    case 'railway-photo':
+      return <RailwayPhotoCover image={project.image} alt={project.imageAlt ?? project.title} eager={eager} />;
   }
   if (!project.image) return <PlaceholderArt title={project.title} />;
   return (
