@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
-import { ArrowLeft, ArrowUpRight, ChartBar, Expand, FileText, Github, Globe, Table2 } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ArrowUpRight, ChartBar, Expand, FileText, Github, Globe, Table2 } from 'lucide-react';
 import { projects } from '@/data/projects';
 import type { Project, ProjectLink, ProjectSection } from '@/data/projects';
 import { ProjectVisual } from '@/components/Projects';
@@ -298,10 +298,13 @@ export default function ProjectPage() {
           </aside>
         </div>
 
-        <div className="mt-14 flex flex-col gap-3 rounded-3xl border border-paper-200 bg-paper-100/70 p-6 sm:mt-16 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-24 flex flex-col gap-5 border-b border-t-2 border-b-ink-900/15 border-t-ink-900 py-8 sm:mt-32 sm:flex-row sm:items-center sm:justify-between sm:py-10">
           <div>
-            <p className="font-sans text-[11px] font-bold uppercase tracking-widest text-accent-700">Next project</p>
-            <p className="mt-1 font-display font-semibold text-ink-900">{next.title}</p>
+            <p className="inline-flex items-center gap-1.5 font-poster text-base font-semibold tracking-[-0.01em] text-accent-600">
+              Up next
+              <ArrowRight aria-hidden="true" className="h-4 w-4" />
+            </p>
+            <p className="mt-1.5 max-w-2xl font-poster text-xl font-medium leading-snug tracking-[-0.02em] text-ink-600 sm:text-2xl">{next.title}</p>
           </div>
           <Link to={`/projects/${next.slug}`} className="btn-primary shrink-0">
             View project

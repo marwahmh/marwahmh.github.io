@@ -71,7 +71,7 @@ export interface Project {
 export const projects: Project[] = [
   {
     slug: 'kg-llm-extraction',
-    title: 'End-to-End LLM Pipeline for Ontology-Aligned Knowledge Graph Extraction from News',
+    title: 'LLM Pipeline for Ontology-Aligned Knowledge Graph Extraction from News',
     priority: 140,
     summary:
       'An end-to-end LLM pipeline that turns news articles into knowledge graphs for fact-checking, with every fact traced back to a sentence in the source. The best model recovered 82% of reference facts.',
