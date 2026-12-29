@@ -15,8 +15,7 @@ export default function Footer() {
               <span className="block">something together</span>
             </h2>
             <p className="mt-4 max-w-lg text-[15px] leading-relaxed text-paper-300">
-              I’m open to roles in data science, Applied AI, machine learning, analytics and data engineering, and to research
-              collaborations.
+              I’m open to roles in data science and AI/ML as well as research collaborations.
             </p>
 
             <div className="mt-6 flex flex-wrap items-center gap-3">
