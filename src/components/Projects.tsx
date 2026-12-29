@@ -1,6 +1,6 @@
 import { ArrowRight, ArrowUpRight, Eye } from 'lucide-react';
-import { Link, useSearchParams } from 'react-router-dom';
-import { focusAreas, projectAreas, projects, type Project, type ProjectArea } from '@/data/projects';
+import { Link } from 'react-router-dom';
+import { projects, type Project } from '@/data/projects';
 import RailwayApproachesDiagram from '@/components/RailwayApproachesDiagram';
 import { TechnologyStack } from '@/components/TechnologyStack';
 
@@ -191,7 +191,6 @@ function ProjectCard({ item, eager }: { item: PortfolioProject; eager: boolean }
         <ProjectVisual project={item} eager={eager} decorative padding="p-3" />
       </div>
       <div className="flex flex-1 flex-col bg-[linear-gradient(135deg,rgba(245,241,233,0.96),rgba(240,184,184,0.10)_58%,rgba(162,174,157,0.16))] p-5">
-        <p className="mb-1.5 text-xs font-semibold text-accent-700">{item.focus}</p>
         <div className="flex items-start justify-between gap-3">
           <h3 id={titleId} className="font-display text-xl font-semibold leading-snug text-ink-900">
             {item.title}
@@ -219,57 +218,7 @@ function ProjectCard({ item, eager }: { item: PortfolioProject; eager: boolean }
 
 const sortedProjects: PortfolioProject[] = [...projects].sort((a, b) => (b.priority ?? 0) - (a.priority ?? 0));
 
-function isArea(value: string | null): value is ProjectArea {
-  return projectAreas.some((area) => area.id === value);
-}
-
-function FilterButton({
-  label,
-  count,
-  pressed,
-  onClick,
-}: {
-  label: string;
-  count: number;
-  pressed: boolean;
-  onClick: () => void;
-}) {
-  return (
-    <button
-      type="button"
-      aria-pressed={pressed}
-      onClick={onClick}
-      className={`inline-flex min-h-[2.75rem] items-center gap-2 rounded-full border px-4 py-2 text-sm font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-contrast-500 focus-visible:ring-offset-2 focus-visible:ring-offset-paper-50 ${
-        pressed
-          ? 'border-contrast-600 bg-contrast-600 text-paper-50'
-          : 'border-paper-300 bg-paper-100/75 text-ink-700 hover:border-contrast-600 hover:text-contrast-700'
-      }`}
-    >
-      {label}
-      <span
-        aria-hidden="true"
-        className={`rounded-full px-1.5 text-xs tabular-nums ${pressed ? 'bg-paper-50/20' : 'bg-paper-200 text-ink-600'}`}
-      >
-        {count}
-      </span>
-    </button>
-  );
-}
-
 export default function Projects() {
-  const [searchParams, setSearchParams] = useSearchParams();
-  const param = searchParams.get('area');
-  const area = isArea(param) ? param : null;
-  const visible = area ? sortedProjects.filter((p) => focusAreas[p.focus] === area) : sortedProjects;
-  const activeLabel = projectAreas.find((a) => a.id === area)?.label;
-
-  const choose = (next: ProjectArea | null) => {
-    const params = new URLSearchParams(searchParams);
-    if (next) params.set('area', next);
-    else params.delete('area');
-    setSearchParams(params, { replace: true, preventScrollReset: true });
-  };
-
   return (
     <section id="projects" className="py-12 sm:py-16" aria-labelledby="projects-heading">
       <div className="container-site">
@@ -280,24 +229,8 @@ export default function Projects() {
           Projects in AI, data science and data engineering. Each page starts with the key results, followed by the technical detail.
         </p>
 
-        <div role="group" aria-label="Filter projects by area" className="mt-6 flex flex-wrap gap-2">
-          <FilterButton label="All" count={sortedProjects.length} pressed={!area} onClick={() => choose(null)} />
-          {projectAreas.map((option) => (
-            <FilterButton
-              key={option.id}
-              label={option.label}
-              count={sortedProjects.filter((p) => focusAreas[p.focus] === option.id).length}
-              pressed={area === option.id}
-              onClick={() => choose(option.id)}
-            />
-          ))}
-        </div>
-        <p className="sr-only" aria-live="polite">
-          {activeLabel ? `Showing ${visible.length} ${activeLabel} projects` : `Showing all ${visible.length} projects`}
-        </p>
-
         <div className="mt-8 grid gap-6 sm:grid-cols-2">
-          {visible.map((item, index) => (
+          {sortedProjects.map((item, index) => (
             <ProjectCard key={item.slug} item={item} eager={index < 2} />
           ))}
         </div>

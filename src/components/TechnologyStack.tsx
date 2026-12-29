@@ -73,6 +73,7 @@ const technologySymbols: Record<string, LucideIcon> = {
   'Data Analysis': ChartColumn,
   'Data Visualisation': ChartColumn,
   'Visual Analytics': Eye,
+  'Computer Vision': Eye,
   DINOv2: Eye,
   ConvNeXt: Eye,
   YOLOv8: Eye,

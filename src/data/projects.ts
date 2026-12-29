@@ -7,9 +7,6 @@
  *
  * Fields:
  *  - slug:        Unique URL id (#/projects/<slug>). Lowercase, no spaces.
- *  - focus:       Short field label shown on the card, e.g. "Data engineering".
- *                 Each focus belongs to one area in focusAreas below, which drives the
- *                 filter on the home page. To use a new focus, add it to focusAreas first.
  *  - summary:     One or two sentences, shown on the card and at the top of the page.
  *  - priority:    Higher numbers appear first.
  *  - meta:        Context, team and dates, shown as one line under the summary.
@@ -21,32 +18,6 @@
  *  - detailImage: Optional second figure, shown after the sections.
  *  - links:       Label, href and kind ("code" | "document" | "demo").
  */
-export type ProjectArea = 'ai-ml' | 'data-science' | 'data-engineering';
-
-export const projectAreas: { id: ProjectArea; label: string }[] = [
-  { id: 'ai-ml', label: 'AI and ML' },
-  { id: 'data-science', label: 'Data science and analytics' },
-  { id: 'data-engineering', label: 'Data engineering' },
-];
-
-export const focusAreas = {
-  'Applied AI research': 'ai-ml',
-  'Computer vision': 'ai-ml',
-  'Deep learning research': 'ai-ml',
-  'Graph machine learning': 'ai-ml',
-  'Machine learning': 'ai-ml',
-  'Analytics and BI': 'data-science',
-  'Data science': 'data-science',
-  'Decision modelling': 'data-science',
-  'Visual analytics': 'data-science',
-  'Data engineering': 'data-engineering',
-  'Database engineering': 'data-engineering',
-  'Database benchmarking': 'data-engineering',
-  'Semantic data modelling': 'data-engineering',
-} as const satisfies Record<string, ProjectArea>;
-
-export type ProjectFocus = keyof typeof focusAreas;
-
 export interface ProjectSection {
   heading: string;
   content?: string;
@@ -63,7 +34,6 @@ export interface ProjectLink {
 export interface Project {
   slug: string;
   title: string;
-  focus: ProjectFocus;
   summary: string;
   priority?: number;
   meta: string[];
@@ -89,7 +59,6 @@ export const projects: Project[] = [
   {
     slug: 'kg-llm-extraction',
     title: 'Ontology-Aligned Knowledge Graph Extraction with LLMs',
-    focus: 'Applied AI research',
     priority: 100,
     summary:
       'An LLM pipeline that turns news articles into knowledge graphs for fact-checking, with every fact traced back to a sentence in the source. The best model recovered 82% of reference facts.',
@@ -160,7 +129,6 @@ export const projects: Project[] = [
   {
     slug: 'bird-classification',
     title: 'Fine-Grained Bird Species Classification',
-    focus: 'Computer vision',
     priority: 95,
     summary:
       'Telling apart 20 bird species, some nearly identical, from about 54 training images each. Comparing five architectures led to a DINOv2 ensemble with 90.5% test accuracy.',
@@ -212,7 +180,7 @@ export const projects: Project[] = [
           'I explored the data, built the CNN experiments (EfficientNetV2 and ConvNeXt, with staged fine-tuning, cross-validation and test-time augmentation) and ran the self-supervised DINO experiments on a SLURM cluster.',
       },
     ],
-    stack: ['PyTorch', 'DINOv2', 'ConvNeXt', 'YOLOv8', 'Transfer Learning', 'SLURM'],
+    stack: ['Computer Vision', 'PyTorch', 'DINOv2', 'ConvNeXt', 'YOLOv8', 'Transfer Learning', 'SLURM'],
     links: [
       { label: 'Code', href: 'https://github.com/marwahmh/Birds_Image_Classification', kind: 'code' },
       { label: 'Report (PDF)', href: '/docs/Birds_Classification_Marwah_Stephanie.pdf', kind: 'document' },
@@ -244,7 +212,6 @@ export const projects: Project[] = [
   {
     slug: 'financial-analysis-dashboard',
     title: 'Financial Analysis Dashboard',
-    focus: 'Analytics and BI',
     priority: 90,
     summary:
       'An interactive Tableau dashboard that shows where the money goes when living in Brussels, Barcelona and Paris over a two-year master’s programme, built from my own spending data.',
@@ -299,7 +266,6 @@ export const projects: Project[] = [
   {
     slug: 'postgresql-dna-extension',
     title: 'PostgreSQL Extension for DNA Analysis',
-    focus: 'Database engineering',
     priority: 89,
     summary:
       'A PostgreSQL extension in C that adds DNA data types and a custom index, so pattern searches over millions of sequences run inside the database in milliseconds.',
@@ -355,7 +321,6 @@ export const projects: Project[] = [
   {
     slug: 'scholamigo',
     title: 'ScholAmigo: ELT Pipeline and Scholarship Platform',
-    focus: 'Data engineering',
     priority: 88,
     summary:
       'An end-to-end data platform that collects scattered scholarship data, cleans it with Spark and LLMs, and serves search, CV matching and analytics.',
@@ -412,7 +377,6 @@ export const projects: Project[] = [
   {
     slug: 'data-mining-when-machines-talk',
     title: 'Railway Incident Prediction: Winning Team, Belgian Railways Challenge',
-    focus: 'Data science',
     priority: 87,
     summary:
       'Predicting the type of a train incident from the event codes the vehicle sends around it. Winning project of a data mining challenge with SNCB, the Belgian national railway company.',
@@ -469,7 +433,6 @@ export const projects: Project[] = [
   {
     slug: 'nftm-maze-bdrp',
     title: 'Memory-Guided Neural Navigation in 2D Grids',
-    focus: 'Deep learning research',
     priority: 86,
     summary:
       'A neural network that learns a map’s “landscape” and guides an agent downhill to any goal, with a memory that stops it going in circles. It reached the goal in all 90 test scenarios.',
@@ -514,7 +477,7 @@ export const projects: Project[] = [
         ],
       },
     ],
-    stack: ['Python', 'PyTorch', 'U-Net', 'Reinforcement Learning', 'Path Planning'],
+    stack: ['Python', 'PyTorch', 'Deep Learning', 'U-Net', 'Reinforcement Learning', 'Path Planning'],
     links: [
       { label: 'Code', href: 'https://github.com/Carda01/NFTM_Maze', kind: 'code' },
       { label: 'Report (PDF)', href: '/docs/BDRP_Manuscript_Presentation.pdf', kind: 'document' },
@@ -527,7 +490,6 @@ export const projects: Project[] = [
   {
     slug: 'massive-graph-embeddings',
     title: 'Graph Embeddings and GNNs',
-    focus: 'Graph machine learning',
     priority: 79,
     summary:
       'When do connections tell you more than content? A comparison of classical, shallow and neural graph methods on a citation network and a social network of 32,000 Twitch streamers.',
@@ -587,7 +549,6 @@ export const projects: Project[] = [
   {
     slug: 'academic-publications-knowledge-graph',
     title: 'Academic Publications Knowledge Graph',
-    focus: 'Semantic data modelling',
     priority: 78,
     summary:
       'An ontology and RDF knowledge graph linking papers, authors, reviewers and venues, so that questions like “who reviewed a co-author’s paper?” become a single query.',
@@ -628,7 +589,6 @@ export const projects: Project[] = [
   {
     slug: 'nutri-score-classification',
     title: 'Nutri-Score Classification with MCDA',
-    focus: 'Decision modelling',
     priority: 77,
     summary:
       'What happens to a food’s A to E grade when environmental impact counts too? Three decision models compared with the official Nutri-Score on 287 real products.',
@@ -678,7 +638,6 @@ export const projects: Project[] = [
   {
     slug: 'root-node-prediction',
     title: 'Root-Node Prediction in Multilingual Dependency Trees',
-    focus: 'Machine learning',
     summary:
       'Finding the main word of a sentence from the shape of its syntax tree alone, without seeing any words, across 21 languages.',
     meta: ['Universitat Politècnica de Catalunya, Kaggle challenge', '2025', 'Team of 2'],
@@ -740,7 +699,6 @@ export const projects: Project[] = [
   {
     slug: 'citus-database-benchmarks',
     title: 'Citus Database Benchmarks: TPC-DS and TPC-DI',
-    focus: 'Data engineering',
     summary:
       'Two industry-standard benchmarks on Citus, the distributed version of PostgreSQL. We rewrote the slowest analytical queries to run 77% to 99.9% faster and built a full ETL pipeline in Airflow.',
     meta: ['Université Libre de Bruxelles', '2024', 'Team of 4'],
@@ -800,7 +758,6 @@ export const projects: Project[] = [
   {
     slug: 'ycsb-document-database-benchmarks',
     title: 'CouchDB and Couchbase YCSB Performance Benchmarks',
-    focus: 'Database benchmarking',
     summary:
       'Which document database suits a booking platform? We tested CouchDB and Couchbase under six workloads, after updating an outdated CouchDB connector to work with the current benchmark.',
     meta: ['Université Libre de Bruxelles', '2024', 'Team of 4'],
@@ -857,7 +814,6 @@ export const projects: Project[] = [
   {
     slug: 'visualizations-diary',
     title: 'Visualizations Diary',
-    focus: 'Visual analytics',
     priority: 1,
     summary:
       'Thirteen charts, maps and dashboards met in daily life, each analysed for what works, what misleads and how to improve it.',
