@@ -29,7 +29,7 @@ export default function Experience() {
             </li>
           ))}
         </ol>
-        <h2 className="mt-16 font-display text-3xl font-medium tracking-tight text-ink-900 sm:text-4xl">
+        <h2 id="education" className="mt-16 font-display text-3xl font-medium tracking-tight text-ink-900 sm:text-4xl">
           Education
         </h2>
 
