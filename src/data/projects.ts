@@ -8,6 +8,8 @@
  * Fields:
  *  - slug:        Unique URL id (#/projects/<slug>). Lowercase, no spaces.
  *  - focus:       Short field label shown on the card, e.g. "Data engineering".
+ *                 Each focus belongs to one area in focusAreas below, which drives the
+ *                 filter on the home page. To use a new focus, add it to focusAreas first.
  *  - summary:     One or two sentences, shown on the card and at the top of the page.
  *  - priority:    Higher numbers appear first.
  *  - meta:        Context, team and dates, shown as one line under the summary.
@@ -18,6 +20,32 @@
  *  - detailImage: Optional second figure, shown after the sections.
  *  - links:       Label, href and kind ("code" | "document" | "demo").
  */
+export type ProjectArea = 'ai-ml' | 'data-science' | 'data-engineering';
+
+export const projectAreas: { id: ProjectArea; label: string }[] = [
+  { id: 'ai-ml', label: 'AI and ML' },
+  { id: 'data-science', label: 'Data science and analytics' },
+  { id: 'data-engineering', label: 'Data engineering' },
+];
+
+export const focusAreas = {
+  'Applied AI research': 'ai-ml',
+  'Computer vision': 'ai-ml',
+  'Deep learning research': 'ai-ml',
+  'Graph machine learning': 'ai-ml',
+  'Machine learning': 'ai-ml',
+  'Analytics and BI': 'data-science',
+  'Data science': 'data-science',
+  'Decision modelling': 'data-science',
+  'Visual analytics': 'data-science',
+  'Data engineering': 'data-engineering',
+  'Database engineering': 'data-engineering',
+  'Database benchmarking': 'data-engineering',
+  'Semantic data modelling': 'data-engineering',
+} as const satisfies Record<string, ProjectArea>;
+
+export type ProjectFocus = keyof typeof focusAreas;
+
 export interface ProjectSection {
   heading: string;
   content?: string;
@@ -34,7 +62,7 @@ export interface ProjectLink {
 export interface Project {
   slug: string;
   title: string;
-  focus: string;
+  focus: ProjectFocus;
   summary: string;
   priority?: number;
   meta: string[];

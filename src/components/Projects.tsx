@@ -1,6 +1,6 @@
 import { ArrowRight, ArrowUpRight, Eye } from 'lucide-react';
-import { Link } from 'react-router-dom';
-import { projects, type Project } from '@/data/projects';
+import { Link, useSearchParams } from 'react-router-dom';
+import { focusAreas, projectAreas, projects, type Project, type ProjectArea } from '@/data/projects';
 import { TechnologyStack } from '@/components/TechnologyStack';
 
 type PortfolioProject = Project;
@@ -90,7 +90,7 @@ export function TextToGraphPreview() {
   );
 }
 
-export function BirdClassificationPreview({ image }: { image: string }) {
+export function BirdClassificationPreview({ image, eager = true }: { image: string; eager?: boolean }) {
   const birds = [
     { name: 'White-throated sparrow', image },
     { name: 'Song sparrow', image: 'images/projects/song-sparrow.jpg' },
@@ -111,18 +111,18 @@ export function BirdClassificationPreview({ image }: { image: string }) {
             </span>
             <span className="font-sans text-xs font-semibold sm:text-sm">Vision model</span>
           </div>
-          <span className="font-sans text-[10px] text-ink-500 sm:text-xs">20 species · DINOv2-4</span>
+          <span className="font-sans text-[10px] text-ink-600 sm:text-xs">20 species · DINOv2-4</span>
         </div>
         <div className="grid min-h-0 flex-1 grid-cols-3 gap-2 sm:gap-3">
           {birds.map((bird) => (
             <div key={bird.name} className="relative min-w-0 overflow-hidden rounded-xl bg-sage/20 shadow-sm">
-              <img src={bird.image} alt="" aria-hidden className="absolute inset-0 h-full w-full object-cover" />
+              <img src={bird.image} alt="" aria-hidden loading={eager ? 'eager' : 'lazy'} decoding="async" className="absolute inset-0 h-full w-full object-cover" />
               <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-ink-900/65 via-transparent to-ink-900/10" />
               <div
                 aria-hidden
                 className="absolute inset-x-[9%] inset-y-[8%] rounded-lg border border-dashed border-paper-50/90"
               />
-              <p className="absolute inset-x-2 bottom-2 truncate text-center font-display text-xs font-semibold text-paper-50 sm:text-sm">
+              <p className="absolute inset-x-1.5 bottom-1.5 text-center font-display text-[11px] font-semibold leading-tight text-paper-50 sm:inset-x-2 sm:bottom-2 sm:text-sm">
                 {bird.name}
               </p>
             </div>
@@ -130,31 +130,41 @@ export function BirdClassificationPreview({ image }: { image: string }) {
         </div>
         <div className="flex shrink-0 items-center justify-between gap-2 text-[10px] text-ink-600 sm:text-xs">
           <span>Fine-grained species recognition</span>
-          <span className="font-semibold text-contrast-700">90.50% test accuracy</span>
+          <span className="font-semibold text-contrast-700">90.5% test accuracy</span>
         </div>
       </div>
     </div>
   );
 }
 
-function ProjectCard({ item }: { item: PortfolioProject }) {
-  const isTextToGraph = 'visualization' in item && item.visualization === 'text-to-graph';
-  const isBirdClassification = 'visualization' in item && item.visualization === 'bird-classification';
+function ProjectCard({ item, eager }: { item: PortfolioProject; eager: boolean }) {
+  const isTextToGraph = item.visualization === 'text-to-graph';
+  const isBirdClassification = item.visualization === 'bird-classification';
   const image = item.image ?? '';
-  const mark = 'mark' in item ? item.mark : undefined;
+  const mark = item.mark;
+  const titleId = `card-${item.slug}-title`;
+  const summaryId = `card-${item.slug}-summary`;
   const className =
-    'card group flex flex-col overflow-hidden rounded-sm border-ink-900/30 transition duration-300 hover:-translate-y-1 hover:border-contrast-500 hover:shadow-[5px_5px_0_rgba(162,174,157,0.45)] focus:outline-none focus-visible:ring-2 focus-visible:ring-contrast-500';
-  const content = (
-    <>
-      <div className="relative aspect-[1.65] w-full overflow-hidden bg-white">
+    'card group flex flex-col overflow-hidden rounded-sm border-ink-900/30 transition duration-300 hover:-translate-y-1 hover:border-contrast-500 hover:shadow-[5px_5px_0_rgba(162,174,157,0.45)] focus:outline-none focus-visible:ring-2 focus-visible:ring-contrast-500 focus-visible:ring-offset-2 focus-visible:ring-offset-paper-50';
+
+  return (
+    <Link
+      to={`/projects/${item.slug}`}
+      className={className}
+      aria-labelledby={titleId}
+      aria-describedby={summaryId}
+    >
+      <div className="relative aspect-[1.65] w-full overflow-hidden bg-white" aria-hidden="true">
         {isTextToGraph ? (
           <TextToGraphPreview />
         ) : isBirdClassification && image ? (
-          <BirdClassificationPreview image={image} />
+          <BirdClassificationPreview image={image} eager={eager} />
         ) : image ? (
           <img
             src={image}
-            alt={'imageAlt' in item && item.imageAlt ? item.imageAlt : item.title}
+            alt=""
+            loading={eager ? 'eager' : 'lazy'}
+            decoding="async"
             className={`h-full w-full transition duration-300 ${
               item.imageFit === 'contain' ? 'object-contain p-3' : 'object-cover group-hover:scale-[1.03]'
             }`}
@@ -166,15 +176,19 @@ function ProjectCard({ item }: { item: PortfolioProject }) {
       <div className="flex flex-1 flex-col bg-[linear-gradient(135deg,rgba(245,241,233,0.96),rgba(240,184,184,0.10)_58%,rgba(162,174,157,0.16))] p-5">
         <p className="mb-1.5 text-xs font-semibold text-accent-700">{item.focus}</p>
         <div className="flex items-start justify-between gap-3">
-          <h3 className="font-display text-xl font-semibold leading-snug text-ink-900">{item.title}</h3>
+          <h3 id={titleId} className="font-display text-xl font-semibold leading-snug text-ink-900">
+            {item.title}
+          </h3>
           {mark && (
             <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl border border-paper-200 bg-white p-2 shadow-sm">
-              <img src={mark.src} alt={mark.alt} className="h-full w-full object-contain" />
+              <img src={mark.src} alt={mark.alt} loading="lazy" className="h-full w-full object-contain" />
             </span>
           )}
         </div>
-        <p className="mt-2 flex-1 text-sm leading-relaxed text-ink-600">{item.summary}</p>
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-2">
+        <p id={summaryId} className="mt-2 flex-1 text-sm leading-relaxed text-ink-600">
+          {item.summary}
+        </p>
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-2" aria-hidden="true">
           <TechnologyStack items={item.stack.slice(0, 5)} />
           <span className="inline-flex items-center gap-1 text-xs font-semibold text-accent-600">
             View project
@@ -182,34 +196,92 @@ function ProjectCard({ item }: { item: PortfolioProject }) {
           </span>
         </div>
       </div>
-    </>
-  );
-
-  return (
-    <Link to={`/projects/${item.slug}`} className={className}>
-      {content}
     </Link>
   );
 }
 
-export default function Projects() {
-  const portfolioProjects: PortfolioProject[] = [...projects].sort(
-    (a, b) => (b.priority ?? 0) - (a.priority ?? 0),
+const sortedProjects: PortfolioProject[] = [...projects].sort((a, b) => (b.priority ?? 0) - (a.priority ?? 0));
+
+function isArea(value: string | null): value is ProjectArea {
+  return projectAreas.some((area) => area.id === value);
+}
+
+function FilterButton({
+  label,
+  count,
+  pressed,
+  onClick,
+}: {
+  label: string;
+  count: number;
+  pressed: boolean;
+  onClick: () => void;
+}) {
+  return (
+    <button
+      type="button"
+      aria-pressed={pressed}
+      onClick={onClick}
+      className={`inline-flex min-h-[2.75rem] items-center gap-2 rounded-full border px-4 py-2 text-sm font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-contrast-500 focus-visible:ring-offset-2 focus-visible:ring-offset-paper-50 ${
+        pressed
+          ? 'border-contrast-600 bg-contrast-600 text-paper-50'
+          : 'border-paper-300 bg-paper-100/75 text-ink-700 hover:border-contrast-600 hover:text-contrast-700'
+      }`}
+    >
+      {label}
+      <span
+        aria-hidden="true"
+        className={`rounded-full px-1.5 text-xs tabular-nums ${pressed ? 'bg-paper-50/20' : 'bg-paper-200 text-ink-600'}`}
+      >
+        {count}
+      </span>
+    </button>
   );
+}
+
+export default function Projects() {
+  const [searchParams, setSearchParams] = useSearchParams();
+  const param = searchParams.get('area');
+  const area = isArea(param) ? param : null;
+  const visible = area ? sortedProjects.filter((p) => focusAreas[p.focus] === area) : sortedProjects;
+  const activeLabel = projectAreas.find((a) => a.id === area)?.label;
+
+  const choose = (next: ProjectArea | null) => {
+    const params = new URLSearchParams(searchParams);
+    if (next) params.set('area', next);
+    else params.delete('area');
+    setSearchParams(params, { replace: true, preventScrollReset: true });
+  };
 
   return (
-    <section id="projects" className="py-16 sm:py-20">
+    <section id="projects" className="py-12 sm:py-16" aria-labelledby="projects-heading">
       <div className="container-site">
-        <h2 className="max-w-2xl font-display text-3xl font-medium tracking-tight text-ink-900 sm:text-4xl">
+        <h2 id="projects-heading" className="max-w-2xl font-display text-3xl font-medium tracking-tight text-ink-900 sm:text-4xl">
           Projects
         </h2>
         <p className="mt-3 max-w-xl text-sm leading-relaxed text-ink-600">
           Projects in AI, data science and data engineering. Each page starts with the key results, followed by the technical detail.
         </p>
 
-        <div className="mt-10 grid gap-6 sm:grid-cols-2">
-          {portfolioProjects.map((item) => (
-            <ProjectCard key={item.title} item={item} />
+        <div role="group" aria-label="Filter projects by area" className="mt-6 flex flex-wrap gap-2">
+          <FilterButton label="All" count={sortedProjects.length} pressed={!area} onClick={() => choose(null)} />
+          {projectAreas.map((option) => (
+            <FilterButton
+              key={option.id}
+              label={option.label}
+              count={sortedProjects.filter((p) => focusAreas[p.focus] === option.id).length}
+              pressed={area === option.id}
+              onClick={() => choose(option.id)}
+            />
+          ))}
+        </div>
+        <p className="sr-only" aria-live="polite">
+          {activeLabel ? `Showing ${visible.length} ${activeLabel} projects` : `Showing all ${visible.length} projects`}
+        </p>
+
+        <div className="mt-8 grid gap-6 sm:grid-cols-2">
+          {visible.map((item, index) => (
+            <ProjectCard key={item.slug} item={item} eager={index < 2} />
           ))}
         </div>
       </div>
