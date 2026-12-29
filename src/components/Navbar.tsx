@@ -80,7 +80,7 @@ export default function Navbar() {
           </button>
         </div>
 
-        <ul id="mobile-menu" hidden={!open} className="grid grid-cols-2 gap-1 px-3 pb-3 md:hidden">
+        <ul id="mobile-menu" className={`${open ? 'grid' : 'hidden'} grid-cols-2 gap-1 px-3 pb-3 md:hidden`}>
           {links.map((l) => (
             <li key={l.section} onClick={() => setOpen(false)}>
               <SectionLink
