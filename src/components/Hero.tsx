@@ -5,7 +5,7 @@ import SectionLink from '@/components/SectionLink';
 export default function Hero() {
 
   return (
-    <section id="about" className="overflow-x-clip px-3 pb-4 pt-[4.75rem] sm:px-4">
+    <section id="about" className="overflow-x-clip px-3 pb-4 pt-[4.5rem] sm:px-4">
       <div className="relative py-12 sm:py-16 lg:flex lg:min-h-[calc(100svh-6.5rem)] lg:items-center lg:py-20">
       <div aria-hidden className="glow -right-24 top-10 h-96 w-96 bg-contrast-500/25" />
       <div aria-hidden className="glow -left-32 bottom-0 h-80 w-80 bg-accent-400/15 [animation-delay:-6s]" />
