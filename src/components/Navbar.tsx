@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react';
-import { Download } from 'lucide-react';
 import { profile } from '@/data/profile';
 
 const links = [
@@ -45,14 +44,6 @@ export default function Navbar() {
           ))}
         </div>
 
-        <a
-          href={profile.cvUrl}
-          download
-          className="hidden items-center gap-2 rounded-full border border-paper-300 bg-paper-100/70 px-4 py-2 text-sm font-bold text-ink-700 transition hover:border-accent-600 hover:text-accent-700 sm:inline-flex"
-        >
-          <Download className="h-4 w-4" />
-          CV
-        </a>
       </nav>
 
       {/* Mobile nav */}
