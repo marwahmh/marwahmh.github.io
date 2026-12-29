@@ -9,7 +9,8 @@
  *  - slug:        Unique URL id (#/projects/<slug>). Lowercase, no spaces.
  *  - summary:     One or two sentences, shown on the card and at the top of the page.
  *  - priority:    Higher numbers appear first.
- *  - meta:        Context, team and dates, shown as one line under the summary.
+ *  - meta:        Optional facts about the project itself (e.g. "Master’s thesis"),
+ *                 shown as one line under the summary. No team size, place or dates.
  *  - highlights:  Three or four headline numbers with a short label each.
  *  - sections:    Each has a heading plus any of: content (text), bullets, table.
  *                 In a table, highlightRow is the index of the row to emphasise.
@@ -62,7 +63,7 @@ export const projects: Project[] = [
     priority: 100,
     summary:
       'An LLM pipeline that turns news articles into knowledge graphs for fact-checking, with every fact traced back to a sentence in the source. The best model recovered 82% of reference facts.',
-    meta: ['Master’s thesis at LISN, Université Paris-Saclay', '2026', 'First-author paper under review at ICDE 2027'],
+    meta: ['Master’s thesis', 'First-author paper under review at ICDE 2027'],
     highlights: [
       { value: '82.3%', label: 'of reference facts recovered by the best model' },
       { value: '87.4%', label: 'of its extracted relations supported by the article' },
@@ -112,7 +113,7 @@ export const projects: Project[] = [
           'All articles were published after the models’ training cutoffs, which rules out memorised answers. I measured the grounding judge against 475 manually reviewed examples (92.6% accuracy) and checked 1,000 vocabulary decisions by hand.',
       },
     ],
-    stack: ['Python', 'LLMs', 'vLLM', 'Sentence Embeddings', 'Knowledge Graphs', 'schema.org'],
+    stack: ['Python', 'LLMs', 'Information Extraction', 'Knowledge Graphs', 'LLM-as-a-Judge', 'LLM Evaluation', 'vLLM', 'Sentence Embeddings', 'Cross-Encoder Reranking', 'schema.org'],
     links: [
       { label: 'Code and dataset', href: 'https://github.com/marwahmh/TriplesExtractionFromWebLLMs', kind: 'code' },
       { label: 'Paper (PDF)', href: '/docs/Marwah_ICDE_2027.pdf', kind: 'document' },
@@ -132,7 +133,7 @@ export const projects: Project[] = [
     priority: 95,
     summary:
       'Telling apart 20 bird species, some nearly identical, from about 54 training images each. Comparing five architectures led to a DINOv2 ensemble with 90.5% test accuracy.',
-    meta: ['CentraleSupélec', '2026', 'Team of 2'],
+    meta: [],
     highlights: [
       { value: '90.5%', label: 'test accuracy with a four-model DINOv2 ensemble' },
       { value: '88.5%', label: 'from a single model with 0.53M trainable parameters' },
@@ -174,10 +175,10 @@ export const projects: Project[] = [
       {
         heading: 'What did not work',
         content:
-          'Further self-supervised training on unlabelled bird photos, which I ran on a SLURM cluster, lowered test accuracy to 86.5%, most likely because the model forgot useful general features. Validation scores were also optimistic (99.5% against 90.5% on the test set), so we compared models on test results.',
+          'Further self-supervised training on unlabelled bird photos, which I ran on a SLURM cluster, lowered test accuracy, most likely because the model forgot useful general features. Validation scores were also optimistic, so models were compared on the held-out test set.',
       },
     ],
-    stack: ['Computer Vision', 'PyTorch', 'DINOv2', 'ConvNeXt', 'YOLOv8', 'Transfer Learning', 'SLURM'],
+    stack: ['Computer Vision', 'PyTorch', 'Vision Transformers', 'Self-Supervised Learning', 'Transfer Learning', 'DINOv2', 'ConvNeXt', 'YOLOv8', 'Model Ensembling', 'SLURM'],
     links: [
       { label: 'Code', href: 'https://github.com/marwahmh/Birds_Image_Classification', kind: 'code' },
       { label: 'Report (PDF)', href: '/docs/Birds_Classification_Marwah_Stephanie.pdf', kind: 'document' },
@@ -212,12 +213,10 @@ export const projects: Project[] = [
     priority: 90,
     summary:
       'An interactive Tableau dashboard that shows where the money goes when living in Brussels, Barcelona and Paris over a two-year master’s programme, built from my own spending data.',
-    meta: ['Individual project', 'Data from September 2024 to January 2026'],
+    meta: [],
     highlights: [
       { value: '3', label: 'cities compared on the same categories' },
-      { value: '€18.50', label: 'average daily spend' },
       { value: '45%', label: 'of spending goes on essentials' },
-      { value: '-10.5%', label: 'average deviation from the monthly budget' },
     ],
     sections: [
       {
@@ -243,7 +242,7 @@ export const projects: Project[] = [
           'Brussels was the most expensive city overall (€6,156), and housing and utilities was the largest category (€7,617). Splitting essential from controllable costs shows which months were expensive by necessity and which by choice.',
       },
     ],
-    stack: ['Tableau', 'Python', 'Data Preparation', 'Data Visualisation'],
+    stack: ['Tableau', 'Business Intelligence', 'Data Visualisation', 'KPI Dashboards', 'Python', 'Data Preparation'],
     links: [
       {
         label: 'Open the dashboard',
@@ -266,7 +265,7 @@ export const projects: Project[] = [
     priority: 89,
     summary:
       'A PostgreSQL extension in C that adds DNA data types and a custom index, so pattern searches over millions of sequences run inside the database in milliseconds.',
-    meta: ['Université Libre de Bruxelles', '2024', 'Team of 4'],
+    meta: [],
     highlights: [
       { value: '7,750x', label: 'faster pattern search with the index (621 ms to 0.08 ms)' },
       { value: '316x', label: 'faster exact match (1,076 ms to 3.4 ms)' },
@@ -301,7 +300,7 @@ export const projects: Project[] = [
           'Bases are packed into 2 bits (4 bits for patterns, to cover the IUPAC wildcard codes), and comparisons work on whole bytes with memcmp instead of looping over characters. The index groups equality and prefix checks to avoid repeated work while walking the tree. I implemented the qkmer pattern type, the function that turns a DNA sequence into a set of k-mer rows, and length limits on types such as dna(10).',
       },
     ],
-    stack: ['C', 'PostgreSQL', 'SQL', 'SP-GiST Indexing', 'Bioinformatics'],
+    stack: ['C', 'PostgreSQL', 'SQL', 'Database Internals', 'SP-GiST Indexing', 'Query Optimisation', 'Bioinformatics'],
     links: [
       { label: 'Code', href: 'https://github.com/marwahmh/PostDNA', kind: 'code' },
       { label: 'Slides (PDF)', href: '/docs/DBSA_project_presentation.pdf', kind: 'document' },
@@ -316,7 +315,7 @@ export const projects: Project[] = [
     priority: 88,
     summary:
       'An end-to-end data platform that collects scattered scholarship data, cleans it with Spark and LLMs, and serves search, CV matching and analytics.',
-    meta: ['Universitat Politècnica de Catalunya', '2025', 'Data platform: team of 3'],
+    meta: [],
     highlights: [
       { value: '3', label: 'databases, each suited to its use: PostgreSQL, Neo4j and FAISS' },
       { value: '30+', label: 'fields extracted per scholarship from raw web pages with an LLM' },
@@ -349,10 +348,10 @@ export const projects: Project[] = [
       {
         heading: 'Beyond the code',
         content:
-          'We also developed ScholAmigo as a startup concept in a wider team of six, with a survey of 53 students, a competitor analysis, an MVP and a business pitch.',
+          'ScholAmigo was also developed as a startup concept, with a survey of 53 students, a competitor analysis, an MVP and a business pitch.',
       },
     ],
-    stack: ['Python', 'Airflow', 'PySpark', 'AWS S3', 'PostgreSQL', 'Neo4j', 'FAISS', 'Gemini', 'Docker'],
+    stack: ['Python', 'Airflow', 'PySpark', 'AWS S3', 'PostgreSQL', 'ELT', 'Data Modelling', 'Neo4j', 'FAISS', 'Vector Search', 'Gemini', 'Parquet', 'Docker'],
     links: [
       { label: 'Code', href: 'https://github.com/marwahmh/ScholAmigo_BDM', kind: 'code' },
       { label: 'Data sources and ingestion report (PDF)', href: '/docs/BDM_P1_report.pdf', kind: 'document' },
@@ -369,7 +368,7 @@ export const projects: Project[] = [
     priority: 87,
     summary:
       'Predicting the type of a train incident from the event codes the vehicle sends around it. Winning project of a data mining challenge with SNCB, the Belgian national railway company.',
-    meta: ['SNCB and Université Libre de Bruxelles', 'Team of 4'],
+    meta: [],
     highlights: [
       { value: '1st', label: 'place in the challenge' },
       { value: '70%', label: 'F1-score across 12 imbalanced incident types' },
@@ -379,7 +378,7 @@ export const projects: Project[] = [
       {
         heading: 'The business question',
         content:
-          'Trains constantly send event and fault codes, a kind of language that is hard for people to read. SNCB wanted to know which patterns are linked to which incidents, and whether the incident type can be predicted automatically. We followed the CRISP-DM process from business understanding to evaluation.',
+          'Trains constantly send event and fault codes, a kind of language that is hard for people to read. SNCB wanted to know which patterns are linked to which incidents, and whether the incident type can be predicted automatically. The work followed the CRISP-DM process from business understanding to evaluation.',
       },
       {
         heading: 'Three ways to read the same data',
@@ -390,28 +389,20 @@ export const projects: Project[] = [
         ],
       },
       {
-        heading: 'Results',
-        table: {
-          columns: ['Approach', 'F1-score'],
-          rows: [
-            ['Text mining + random forest', '70%'],
-            ['Frequent pattern scoring', '31%'],
-            ['LSTM on event sequences', '30%'],
-          ],
-          highlightRow: 0,
-          note: 'For reference, SNCB’s own published model reports 85%. We believe it draws on different, richer historical data.',
-        },
+        heading: 'Result',
+        content:
+          'Text mining with a random forest gave the best result, a 70% F1-score across 12 imbalanced incident types, and won the challenge.',
       },
       {
-        heading: 'What we learned',
+        heading: 'What I learned',
         bullets: [
           'The simplest representation won: which events occur, and how often, said more than their order.',
           'Just 49 of the 810 event codes made up about 90% of all occurrences. Removing them as noise gave the best cross-validation score.',
-          'Class imbalance probably held the LSTM back, as several incident types had only a handful of examples.',
+          'Sequence models need more examples per class: several incident types had only a handful, which held the LSTM back.',
         ],
       },
     ],
-    stack: ['Python', 'Random Forest', 'PrefixSpan', 'LSTM', 'Text Mining', 'CRISP-DM'],
+    stack: ['Python', 'Text Mining', 'Random Forest', 'Sequential Pattern Mining', 'LSTM', 'PrefixSpan', 'Imbalanced Classification', 'CRISP-DM'],
     links: [
       { label: 'Slides (PDF)', href: '/docs/When_Machines_Talk_Data_Mining_Presentation.pdf', kind: 'document' },
     ],
@@ -425,7 +416,7 @@ export const projects: Project[] = [
     priority: 86,
     summary:
       'A neural network that learns a map’s “landscape” and guides an agent downhill to any goal, with a memory that stops it going in circles. It reached the goal in all 90 test scenarios.',
-    meta: ['Research project at CentraleSupélec', '2025 to 2026', 'Team of 3'],
+    meta: [],
     highlights: [
       { value: '100%', label: 'of 90 test scenarios solved' },
       { value: '12%', label: 'solved by the Q-learning baseline on the same scenarios' },
@@ -435,14 +426,14 @@ export const projects: Project[] = [
       {
         heading: 'The idea',
         content:
-          'Reinforcement learning agents often loop, forget where they have been and need retraining for each goal. We borrowed from physics instead: a U-Net-style network predicts an energy field that is lowest at the goal, and the agent always steps to the lowest neighbouring cell. Each visited cell gains a little energy, which pushes the agent out of dead ends.',
+          'Reinforcement learning agents often loop, forget where they have been and need retraining for each goal. The approach borrows from physics instead: a U-Net-style network predicts an energy field that is lowest at the goal, and the agent always steps to the lowest neighbouring cell. Each visited cell gains a little energy, which pushes the agent out of dead ends.',
       },
       {
         heading: 'Does the memory matter?',
         table: {
           columns: ['Method', 'Success rate'],
           rows: [
-            ['Learned field + memory (ours)', '100%'],
+            ['Learned field + memory', '100%'],
             ['Learned field, revisits blocked', '76.7%'],
             ['Learned field only', '4.4%'],
             ['Q-learning, 5,000 episodes per goal', '12.2%'],
@@ -454,19 +445,19 @@ export const projects: Project[] = [
       {
         heading: 'From a failed idea to a better one',
         content:
-          'We first trained a U-Net to imagine the unseen parts of a maze and planned a route with A*. It barely matched a simple greedy strategy, because one wrongly placed wall can block the only path. Understanding that failure led us to the energy-field approach.',
+          'The first attempt trained a U-Net to imagine the unseen parts of a maze and planned a route with A*. It barely matched a simple greedy strategy, because one wrongly placed wall can block the only path. Understanding that failure led to the energy-field approach.',
       },
       {
         heading: 'Extensions and limits',
         bullets: [
           'Letting the agent see the true distances close to it shortened its paths without retraining.',
           'A second, smaller network learned to correct the field from local observations. It helped, but less than direct sensing.',
-          'Training without precomputed distances also reached 100% success, with much longer paths (5.6x the optimal length against 1.5x).',
+          'Training without precomputed distances also reached 100% success.',
           'Each map still needs its own model. One model for all maps is the natural next step.',
         ],
       },
     ],
-    stack: ['Python', 'PyTorch', 'Deep Learning', 'U-Net', 'Reinforcement Learning', 'Path Planning'],
+    stack: ['Python', 'PyTorch', 'Deep Learning', 'U-Net', 'Reinforcement Learning', 'Q-Learning', 'Path Planning'],
     links: [
       { label: 'Code', href: 'https://github.com/Carda01/NFTM_Maze', kind: 'code' },
       { label: 'Report (PDF)', href: '/docs/BDRP_Manuscript_Presentation.pdf', kind: 'document' },
@@ -482,7 +473,7 @@ export const projects: Project[] = [
     priority: 79,
     summary:
       'When do connections tell you more than content? A comparison of classical, shallow and neural graph methods on a citation network and a social network of 32,000 Twitch streamers.',
-    meta: ['CentraleSupélec', '2025 to 2026', 'Team of 2'],
+    meta: [],
     highlights: [
       { value: '88.6%', label: 'accuracy classifying papers by topic, against 75.8% from text alone' },
       { value: '0.92', label: 'AUC predicting missing citations with graph attention' },
@@ -509,23 +500,23 @@ export const projects: Project[] = [
       {
         heading: 'Transferring across languages (Twitch)',
         content:
-          'The five language communities share no friendships, so we trained on one and tested on the others to detect streamers of mature content. Graph models transferred better than a feature-only baseline (about 0.62 AUC from the best source languages, against 0.53). The signal is real but modest, and the French network stayed hard for every model.',
+          'The five language communities share no friendships, so models were trained on one and tested on the others to detect streamers of mature content. Graph models transferred better than a feature-only baseline.',
       },
       {
-        heading: 'What we learned',
+        heading: 'What I learned',
         bullets: [
           'Two layers were best. Deeper networks blurred the differences between papers.',
-          'Errors follow the neighbourhood: accuracy was 96 to 98% when neighbours shared a paper’s topic, but only 29 to 35% for papers bridging several fields.',
+          'Errors follow the neighbourhood: accuracy was 96 to 98% when neighbours shared a paper’s topic, and much lower for papers bridging several fields.',
           'The best model depends on the task. Attention added little to classification, but raised citation prediction from 0.82 to 0.92 AUC over a plain GCN.',
         ],
       },
       {
         heading: 'Groundwork',
         content:
-          'Before any learning, we studied both networks with centrality measures and three community detection algorithms. On Cora, the Leiden algorithm found strong communities (modularity 0.82) that largely matched the research topics.',
+          'Before any learning, both networks were studied with centrality measures and three community detection algorithms. On Cora, the Leiden algorithm found strong communities (modularity 0.82) that largely matched the research topics.',
       },
     ],
-    stack: ['Python', 'PyTorch Geometric', 'NetworkX', 'scikit-learn', 'Node2Vec', 'GNNs'],
+    stack: ['Python', 'PyTorch Geometric', 'GNNs', 'Node Classification', 'Link Prediction', 'Node2Vec', 'Community Detection', 'NetworkX', 'scikit-learn'],
     links: [
       { label: 'Code', href: 'https://github.com/hadiqaalamdar/MassiveGraph_Project1', kind: 'code' },
       { label: 'Notebook 1: network analysis', href: '/docs/Part1_AlamdarBukhari_Sulaiman.ipynb', kind: 'document' },
@@ -541,7 +532,7 @@ export const projects: Project[] = [
     priority: 78,
     summary:
       'An ontology and RDF knowledge graph linking papers, authors, reviewers and venues, so that questions like “who reviewed a co-author’s paper?” become a single query.',
-    meta: ['Universitat Politècnica de Catalunya', '2025', 'Team of 2'],
+    meta: [],
     highlights: [
       { value: '226,289', label: 'triples in the finished graph' },
       { value: '23,509', label: 'authors linked to 5,252 papers' },
@@ -569,7 +560,7 @@ export const projects: Project[] = [
         ],
       },
     ],
-    stack: ['Python', 'RDFLib', 'RDF', 'SPARQL', 'GraphDB', 'Knowledge Graphs'],
+    stack: ['Python', 'Knowledge Graphs', 'Ontology Design', 'RDF', 'SPARQL', 'RDFLib', 'GraphDB', 'ETL'],
     links: [{ label: 'Code and ontology', href: 'https://github.com/marwahmh/SDM_Lab2', kind: 'code' }],
     image: 'images/projects/publications-knowledge-graph.webp',
     imageAlt: 'Ontology-based graph of academic publications and their relationships',
@@ -581,7 +572,7 @@ export const projects: Project[] = [
     priority: 77,
     summary:
       'What happens to a food’s A to E grade when environmental impact counts too? Three decision models compared with the official Nutri-Score on 287 real products.',
-    meta: ['CentraleSupélec', '2025 to 2026'],
+    meta: [],
     highlights: [
       { value: '287', label: 'products collected from the Open Food Facts API' },
       { value: '55%', label: 'keep their Nutri-Score grade under the weighted model' },
@@ -602,23 +593,22 @@ export const projects: Project[] = [
           columns: ['Comparison', 'Same grade'],
           rows: [
             ['Weighted sum and Nutri-Score', '55.1%'],
-            ['ELECTRE TRI (best setting) and Nutri-Score', '39.0%'],
             ['Random forest and ELECTRE TRI (72 test products)', '81.9%'],
           ],
-          note: 'The first two rows measure agreement, not accuracy. These models include environmental impact, which the Nutri-Score does not.',
+          note: 'The first row measures agreement, not accuracy: the weighted sum includes environmental impact, which the Nutri-Score does not.',
         },
       },
       {
         heading: 'What it shows',
         content:
-          'Grades depend heavily on modelling choices. The ELECTRE TRI results changed noticeably with the reference profiles and the majority threshold, so we tested three ways of setting the profiles. On a second dataset of 475 products, the best agreement with the Nutri-Score was 53%.',
+          'Grades depend heavily on modelling choices. The ELECTRE TRI results changed noticeably with the reference profiles and the majority threshold, so three ways of setting the profiles were tested.',
       },
       {
         heading: 'Also built',
         content: 'An implementation of the 2025 Nutri-Score algorithm, with a small graphical interface to grade any product.',
       },
     ],
-    stack: ['Python', 'ELECTRE TRI', 'MCDA', 'scikit-learn', 'Pandas', 'Open Food Facts API'],
+    stack: ['Python', 'scikit-learn', 'Decision Modelling', 'MCDA', 'Random Forest', 'Gradient Boosting', 'ELECTRE TRI', 'Pandas', 'Open Food Facts API'],
     links: [{ label: 'Code', href: 'https://github.com/marwahmh/NutriScore_DecisionModels', kind: 'code' }],
     image: 'images/projects/nutriscore-weighted-sum-matrix.png',
     imageAlt: 'Confusion matrix comparing weighted-sum grades with the original Nutri-Score grades',
@@ -629,7 +619,7 @@ export const projects: Project[] = [
     title: 'Root-Node Prediction in Multilingual Dependency Trees',
     summary:
       'Finding the main word of a sentence from the shape of its syntax tree alone, without seeing any words, across 21 languages.',
-    meta: ['Universitat Politècnica de Catalunya, Kaggle challenge', '2025', 'Team of 2'],
+    meta: ['Kaggle challenge'],
     highlights: [
       { value: '0.656', label: 'F1-score with the best model, a tuned LightGBM' },
       { value: '21', label: 'languages, 500 sentences each' },
@@ -654,26 +644,25 @@ export const projects: Project[] = [
       {
         heading: 'Results',
         table: {
-          columns: ['Model', 'F1-score', 'Sentences with wrong root'],
+          columns: ['Model', 'F1-score'],
           rows: [
-            ['LightGBM', '0.656', '64.0%'],
-            ['LDA', '0.602', '69.9%'],
-            ['XGBoost', '0.594', '64.1%'],
-            ['Random forest', '0.568', '70.9%'],
-            ['Naive Bayes', '0.524', '76.0%'],
-            ['Logistic regression', '0.486', '73.4%'],
+            ['LightGBM', '0.656'],
+            ['LDA', '0.602'],
+            ['XGBoost', '0.594'],
+            ['Random forest', '0.568'],
+            ['Naive Bayes', '0.524'],
+            ['Logistic regression', '0.486'],
           ],
           highlightRow: 0,
-          note: 'The best model finds the exact root in about 36% of sentences: a solid baseline, not a finished solution.',
         },
       },
       {
         heading: 'The Japanese puzzle',
         content:
-          'Japanese was the hardest language by far. Plotting its trees showed that roots often sit near the edge rather than the centre, so we designed a feature that measures how many leaves surround a node. It separated Japanese roots better than the standard centrality measures.',
+          'Japanese was the hardest language by far. Plotting its trees showed that roots often sit near the edge rather than the centre, which led to a new feature that measures how many leaves surround a node. It separated Japanese roots better than the standard centrality measures.',
       },
     ],
-    stack: ['Python', 'LightGBM', 'XGBoost', 'scikit-learn', 'Optuna', 'NetworkX'],
+    stack: ['Python', 'LightGBM', 'XGBoost', 'Feature Engineering', 'Hyperparameter Tuning', 'Imbalanced Classification', 'scikit-learn', 'Optuna', 'NetworkX'],
     links: [
       { label: 'Code', href: 'https://github.com/marwahmh/UPC-ML-Challenge', kind: 'code' },
       { label: 'Report (PDF)', href: '/docs/ML_Project_Report.pdf', kind: 'document' },
@@ -686,8 +675,8 @@ export const projects: Project[] = [
     slug: 'citus-database-benchmarks',
     title: 'Query Optimisation and Airflow ETL on Distributed PostgreSQL (Citus)',
     summary:
-      'Two industry-standard benchmarks on Citus, the distributed version of PostgreSQL. We rewrote the slowest analytical queries to run 77% to 99.9% faster and built a full ETL pipeline in Airflow.',
-    meta: ['Université Libre de Bruxelles', '2024', 'Team of 4'],
+      'Two industry-standard benchmarks on Citus, the distributed version of PostgreSQL. The slowest analytical queries were rewritten to run 77% to 99.9% faster, and a full ETL pipeline loads the warehouse with Airflow.',
+    meta: [],
     highlights: [
       { value: '9 h to 33 min', label: 'for one of the slowest queries after rewriting it' },
       { value: '99', label: 'analytical queries running on a distributed cluster' },
@@ -697,7 +686,7 @@ export const projects: Project[] = [
       {
         heading: 'TPC-DS: making analytical queries run, then run fast',
         content:
-          'The benchmark simulates a retailer’s data warehouse. Of its 99 queries, 23 had syntax errors and others failed because Citus does not support some operations on distributed tables. We fixed them by choosing better distribution keys and rewriting joins and roll-ups. Adding indexes barely helped, so we restructured the six slowest queries instead. I set up the table distribution, fixed queries that failed on the distributed cluster and worked on the optimised versions.',
+          'The benchmark simulates a retailer’s data warehouse. Of its 99 queries, 23 had syntax errors and others failed because Citus does not support some operations on distributed tables. The fix was better distribution keys and rewritten joins and roll-ups. Adding indexes barely helped, so the six slowest queries were restructured instead. I set up the table distribution, fixed queries that failed on the distributed cluster and worked on the optimised versions.',
         table: {
           columns: ['Query', 'Before', 'After', 'Time saved'],
           rows: [
@@ -722,10 +711,10 @@ export const projects: Project[] = [
       {
         heading: 'TPC-DI: loading a warehouse with Airflow',
         content:
-          'The second benchmark tests data integration. An Airflow DAG loads a brokerage firm’s history from CSV, XML and text files into dimension and fact tables, with validation queries before and after. Throughput fell from 28,800 to 9,300 rows per second as the data grew fivefold. The cause was mostly a single step: converting one large XML file took 77% of the run at the largest scale. I designed the warehouse schema, started the Airflow DAG and wrote the loads for several tables, including companies, financials, holdings and cash balances.',
+          'The second benchmark tests data integration. An Airflow DAG loads a brokerage firm’s history from CSV, XML and text files into dimension and fact tables, with validation queries before and after. Timing each step showed where the run time went: at the largest scale, converting one large XML file took 77% of the run. I designed the warehouse schema, started the Airflow DAG and wrote the loads for several tables, including companies, financials, holdings and cash balances.',
       },
     ],
-    stack: ['Citus', 'PostgreSQL', 'SQL', 'Airflow', 'Python', 'TPC-DS', 'TPC-DI'],
+    stack: ['PostgreSQL', 'Citus', 'SQL', 'Query Optimisation', 'Airflow', 'ETL', 'Data Warehousing', 'Distributed Databases', 'Python', 'TPC-DS', 'TPC-DI'],
     links: [
       { label: 'TPC-DS code', href: 'https://github.com/marwahmh/tpcds-official-kit-citus', kind: 'code' },
       { label: 'TPC-DI code', href: 'https://github.com/marwahmh/tpcdi-citus', kind: 'code' },
@@ -740,8 +729,8 @@ export const projects: Project[] = [
     slug: 'ycsb-document-database-benchmarks',
     title: 'YCSB Benchmarking of CouchDB and Couchbase for a Booking Platform',
     summary:
-      'Which document database suits a booking platform? We tested CouchDB and Couchbase under six workloads, after updating an outdated CouchDB connector to work with the current benchmark.',
-    meta: ['Université Libre de Bruxelles', '2024', 'Team of 4'],
+      'Which document database suits a booking platform? A comparison of CouchDB and Couchbase under six workloads, after updating an outdated CouchDB connector to work with the current benchmark.',
+    meta: [],
     highlights: [
       { value: '86,000', label: 'reads per second on Couchbase, against 3,300 on CouchDB' },
       { value: '6', label: 'workloads, from read-only to update-heavy' },
@@ -774,15 +763,15 @@ export const projects: Project[] = [
       {
         heading: 'Making the comparison possible',
         content:
-          'The official YCSB benchmark no longer supports CouchDB. We took an old community connector, updated its code and resolved its dependencies so that it runs with the latest version, then scripted every combination of workload, size and thread count.',
+          'The official YCSB benchmark no longer supports CouchDB. An old community connector was updated and its dependencies resolved so that it runs with the latest version, then every combination of workload, size and thread count was scripted.',
       },
       {
         heading: 'Applied to a real case',
         content:
-          'We also ran search and aggregation queries on a Booking.com hotel dataset. Couchbase was the better fit for a high-traffic booking platform.',
+          'Search and aggregation queries were also run on a Booking.com hotel dataset. Couchbase was the better fit for a high-traffic booking platform.',
       },
     ],
-    stack: ['YCSB', 'CouchDB', 'Couchbase', 'Java', 'Maven', 'Shell'],
+    stack: ['NoSQL', 'Document Databases', 'Performance Benchmarking', 'YCSB', 'CouchDB', 'Couchbase', 'Java', 'Maven', 'Shell'],
     links: [
       { label: 'Code and raw results', href: 'https://github.com/marwahmh/YCSB_DocumentDBs', kind: 'code' },
       { label: 'Report (PDF)', href: '/docs/Advanced_Databases_Project_Report.pdf', kind: 'document' },
@@ -798,7 +787,7 @@ export const projects: Project[] = [
     priority: 1,
     summary:
       'Thirteen charts, maps and dashboards met in daily life, each analysed for what works, what misleads and how to improve it.',
-    meta: ['Individual project', 'October 2025 to January 2026'],
+    meta: [],
     highlights: [
       { value: '13', label: 'real visualisations reviewed' },
       { value: '4', label: 'questions asked of each: why it was chosen, what it shows, design choices, improvements' },
@@ -823,7 +812,7 @@ export const projects: Project[] = [
           'It shows the thinking I bring to dashboards and reports: start from the reader’s question, choose the encoding that fits the data, and remove what competes for attention.',
       },
     ],
-    stack: ['Visual Analytics', 'Data Visualisation', 'Design Critique'],
+    stack: ['Data Visualisation', 'Visual Analytics', 'Dashboard Design', 'Design Critique'],
     links: [{ label: 'Read the diary (PDF)', href: '/docs/Visualizations_Diary.pdf', kind: 'document' }],
     image: 'images/projects/visualizations-diary-slide.webp',
     imageAlt: 'Diary page reviewing the Apple Fitness summary screen, with notes on design choices and improvements',
