@@ -41,7 +41,7 @@
     @apply inline-flex items-center justify-center gap-2 rounded-full border border-paper-300 bg-paper-100/75 px-6 py-3 text-sm font-bold text-ink-700 transition duration-200 hover:-translate-y-0.5 hover:border-contrast-600 hover:text-contrast-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-contrast-500 focus-visible:ring-offset-2 focus-visible:ring-offset-paper-50;
   }
   .nav-link {
-    @apply rounded-full px-3 py-2 text-sm font-semibold text-ink-500 transition hover:bg-paper-100 hover:text-ink-900;
+    @apply rounded-full px-2.5 py-2 text-[13px] font-semibold text-ink-600 sm:px-3 sm:text-sm transition hover:bg-paper-100 hover:text-ink-900;
   }
   .icon-link {
     @apply inline-flex h-10 w-10 items-center justify-center rounded-full bg-paper-100/80 text-ink-500 transition hover:-translate-y-0.5 hover:bg-contrast-300/50 hover:text-contrast-700;

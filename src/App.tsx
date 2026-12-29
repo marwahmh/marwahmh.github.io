@@ -6,8 +6,11 @@ import Experience from '@/components/Experience';
 import Skills from '@/components/Skills';
 import Footer from '@/components/Footer';
 import ProjectPage from '@/pages/ProjectPage';
+import { useHomeScroll } from '@/lib/navigation';
 
 function Home() {
+  useHomeScroll();
+
   return (
     <>
       <Hero />

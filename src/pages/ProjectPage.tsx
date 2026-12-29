@@ -5,6 +5,7 @@ import { projects } from '@/data/projects';
 import type { Project, ProjectLink, ProjectSection } from '@/data/projects';
 import { BirdClassificationPreview, PlaceholderArt, TextToGraphPreview } from '@/components/Projects';
 import { TechnologyStack } from '@/components/TechnologyStack';
+import { profile } from '@/data/profile';
 
 const allProjects: Project[] = [...projects].sort(
   (a, b) => (b.priority ?? 0) - (a.priority ?? 0),
@@ -58,8 +59,17 @@ export default function ProjectPage() {
   const project = allProjects.find((p) => p.slug === slug);
 
   useEffect(() => {
-    window.scrollTo(0, 0);
+    window.scrollTo({ top: 0, behavior: 'instant' });
   }, [slug]);
+
+  useEffect(() => {
+    if (!project) return;
+    const previous = document.title;
+    document.title = `${project.title} | ${profile.name}`;
+    return () => {
+      document.title = previous;
+    };
+  }, [project]);
 
   if (!project) return <Navigate to="/" replace />;
 
@@ -73,10 +83,11 @@ export default function ProjectPage() {
       <div className="container-site animate-fade-in">
         <Link
           to="/"
-          className="inline-flex items-center gap-2 text-sm font-medium text-ink-500 transition hover:text-accent-600"
+          state={{ restore: true }}
+          className="inline-flex items-center gap-2 rounded-full text-sm font-medium text-ink-600 transition hover:text-accent-600"
         >
-          <ArrowLeft className="h-4 w-4" />
-          Back to home
+          <ArrowLeft aria-hidden="true" className="h-4 w-4" />
+          Back to projects
         </Link>
 
         <div className="mt-8 flex items-start justify-between gap-5">

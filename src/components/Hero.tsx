@@ -1,5 +1,6 @@
 import { ArrowDown, Github, Linkedin, Mail } from 'lucide-react';
 import { profile } from '@/data/profile';
+import SectionLink from '@/components/SectionLink';
 
 export default function Hero() {
   const initial = profile.name.trim()[0] ?? 'M';
@@ -24,10 +25,10 @@ export default function Hero() {
             </p>
 
             <div className="mt-8 flex flex-wrap items-center justify-center gap-3 md:justify-start">
-              <a href="/#projects" className="btn-primary">
-                View Featured Work
-                <ArrowDown className="h-4 w-4" />
-              </a>
+              <SectionLink section="projects" className="btn-primary">
+                View projects
+                <ArrowDown aria-hidden="true" className="h-4 w-4" />
+              </SectionLink>
             </div>
 
             <div className="mt-8 flex items-center justify-center gap-2 md:justify-start">

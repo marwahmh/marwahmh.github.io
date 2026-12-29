@@ -1,12 +1,13 @@
 import { useEffect, useState } from 'react';
 import { profile } from '@/data/profile';
+import SectionLink from '@/components/SectionLink';
 
 const links = [
-  { href: '/#about', label: 'About' },
-  { href: '/#projects', label: 'Projects' },
-  { href: '/#experience', label: 'Experience' },
-  { href: '/#skills', label: 'Skills' },
-  { href: '/#contact', label: 'Contact' },
+  { section: 'about', label: 'About', desktopOnly: true },
+  { section: 'projects', label: 'Projects' },
+  { section: 'experience', label: 'Experience' },
+  { section: 'skills', label: 'Skills' },
+  { section: 'contact', label: 'Contact' },
 ];
 
 export default function Navbar() {
@@ -22,40 +23,33 @@ export default function Navbar() {
   return (
     <header
       className={`fixed inset-x-0 top-0 z-40 px-3 pt-3 transition-colors duration-200 ${
-        scrolled
-          ? 'bg-paper-50/70 backdrop-blur-md'
-          : 'bg-transparent'
+        scrolled ? 'bg-paper-50/70 backdrop-blur-md' : 'bg-transparent'
       }`}
     >
-      <nav className="mx-auto flex h-14 w-full max-w-6xl items-center justify-between rounded-full border border-paper-200/80 bg-rosewash/95 px-4 shadow-sm shadow-ink-900/5 backdrop-blur-md sm:px-6">
-        <a
-          href="/#top"
-          aria-label={`${profile.name} home`}
-          className="flex items-center font-display text-lg font-semibold tracking-tight text-ink-900"
+      <nav
+        aria-label="Main"
+        className="mx-auto flex h-14 w-full max-w-6xl items-center justify-between gap-2 rounded-full border border-paper-200/80 bg-rosewash/95 pl-4 pr-1.5 shadow-sm shadow-ink-900/5 backdrop-blur-md sm:px-6"
+      >
+        <SectionLink
+          section="about"
+          ariaLabel={`${profile.name}, back to top`}
+          className="flex shrink-0 items-center rounded-full font-display text-lg font-semibold tracking-tight text-ink-900"
         >
           MS<span className="ml-0.5 text-contrast-600">.</span>
-        </a>
+        </SectionLink>
 
-        <div className="hidden items-center gap-1 md:flex">
+        <div className="flex min-w-0 items-center overflow-x-auto sm:gap-1">
           {links.map((l) => (
-            <a key={l.href} href={l.href} className="nav-link">
+            <SectionLink
+              key={l.section}
+              section={l.section}
+              className={`nav-link whitespace-nowrap ${l.desktopOnly ? 'hidden md:inline-flex' : ''}`}
+            >
               {l.label}
-            </a>
+            </SectionLink>
           ))}
         </div>
-
       </nav>
-
-      {/* Mobile nav */}
-      <div className="mx-auto mt-2 w-fit max-w-full overflow-hidden rounded-full border border-paper-200/80 bg-paper-50/95 shadow-sm shadow-ink-900/5 backdrop-blur-md md:hidden">
-        <div className="flex max-w-[calc(100vw-1.5rem)] items-center gap-1 overflow-x-auto px-2 py-1">
-          {links.map((l) => (
-            <a key={l.href} href={l.href} className="nav-link whitespace-nowrap">
-              {l.label}
-            </a>
-          ))}
-        </div>
-      </div>
     </header>
   );
 }
