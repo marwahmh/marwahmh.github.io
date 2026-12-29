@@ -48,13 +48,13 @@ export default function Navbar() {
     >
       <nav
         aria-label="Main"
-        className={`mx-auto w-full max-w-6xl rounded-[1.75rem] border border-white/10 bg-night-950/90 shadow-lg backdrop-blur-md transition-shadow duration-300 ${scrolled ? 'shadow-ink-900/25' : 'shadow-ink-900/10'}`}
+        className={`mx-auto w-full max-w-[86rem] rounded-[1.75rem] border border-white/10 bg-night-950/90 shadow-lg backdrop-blur-md transition-shadow duration-300 ${scrolled ? 'shadow-ink-900/25' : 'shadow-ink-900/10'}`}
       >
-        <div className="flex h-14 items-center justify-between gap-2 pl-4 pr-1.5 sm:px-6">
+        <div className="flex h-14 items-center justify-between gap-2 pl-4 pr-1.5 sm:px-6 lg:px-8">
           <SectionLink
             section="about"
             ariaLabel={`${profile.name}, back to top`}
-            className="flex shrink-0 items-center rounded-full font-poster text-lg font-extrabold tracking-tight text-white"
+            className="flex shrink-0 items-center rounded-full font-display text-xl font-semibold tracking-tight text-white"
           >
             MS<span className="ml-0.5 text-accent-400">.</span>
           </SectionLink>
