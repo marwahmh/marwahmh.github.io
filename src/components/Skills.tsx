@@ -6,7 +6,7 @@ export default function Skills() {
     <section id="skills" className="py-16 sm:py-20">
       <div className="container-site">
         <h2 className="font-display text-3xl font-medium tracking-tight text-ink-900 sm:text-4xl">
-          Technical Skills
+          Technical skills
         </h2>
         <div className="mt-8 grid gap-4 sm:grid-cols-2">
           {technicalSkills.map((group) => (
@@ -18,7 +18,7 @@ export default function Skills() {
         </div>
 
         <h2 className="mt-16 font-display text-3xl font-medium tracking-tight text-ink-900 sm:text-4xl">
-          Languages
+          Spoken languages
         </h2>
         <div className="card mt-8 p-5 sm:p-6">
           <div className="flex flex-wrap gap-2">

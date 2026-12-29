@@ -1,11 +1,11 @@
 /**
- * PERSONAL INFO — edit these values to update your contact details everywhere.
+ * PERSONAL INFO: edit these values to update your contact details everywhere.
  */
 export const profile = {
   name: 'Marwah Sulaiman',
-  headline: 'I enjoy using data and AI to solve problems and create impact.',
+  role: 'Data scientist and Applied AI engineer',
   intro:
-    'My interest in the possibilities of data and AI led me to pursue the Erasmus Mundus Joint Master in Big Data Management and Analytics after two years working in software. Studying across France, Belgium, and Spain, I developed a strong foundation in machine learning, deep learning, data engineering, and analytics. My thesis further explored Applied AI, knowledge graphs, and reliable data extraction. I’m now looking forward to applying what I’ve learned, exploring new ideas, and building practical solutions with data and AI.',
+    'I recently finished the Erasmus Mundus master’s in Big Data Management and Analytics, studying in France, Belgium and Spain after two years in software at Nokia. My thesis at LISN built an LLM pipeline that extracts knowledge graphs from news articles. I work across machine learning, analytics and data engineering.',
   email: 'mailto:marwaslmn99@gmail.com',
   github: 'https://github.com/marwahmh',
   linkedin: 'https://www.linkedin.com/in/marwah-sulaiman',
@@ -109,7 +109,7 @@ export const experience: Experience[] = [
 ];
 
 export const technicalSkills = [
-  { category: 'Languages', items: ['Python', 'SQL', 'C++', 'C', 'Cypher', 'SPARQL'] },
+  { category: 'Programming languages', items: ['Python', 'SQL', 'C++', 'C', 'Cypher', 'SPARQL'] },
   { category: 'Databases', items: ['PostgreSQL', 'MySQL', 'Neo4j', 'Citus', 'Couchbase'] },
   {
     category: 'AI & Data',

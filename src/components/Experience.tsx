@@ -8,6 +8,28 @@ export default function Experience() {
     <section id="experience" className="py-16 sm:py-20">
       <div className="container-site">
         <h2 className="font-display text-3xl font-medium tracking-tight text-ink-900 sm:text-4xl">
+          Work experience
+        </h2>
+        <ol className="relative mt-8 space-y-9 border-l-2 border-sage/60 pl-7">
+          {experience.map((item) => (
+            <li key={item.role} className="relative">
+              <CompanyMark name={item.brand} logo={item.logo} className="absolute -left-[2.25rem] shadow-sm" />
+              <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
+                <div>
+                  <h3 className="font-semibold text-ink-900">{item.role}</h3>
+                  <p className="mt-1 text-sm text-ink-600">{item.org}</p>
+                </div>
+                <p className="shrink-0 rounded-full bg-accent-300/45 px-3 py-1 font-sans text-xs font-bold text-ink-800">
+                  {item.period}
+                </p>
+              </div>
+              <ul className="mt-3 max-w-3xl list-disc space-y-2 pl-5 text-sm leading-relaxed text-ink-600 marker:text-accent-600">
+                {item.details.map((detail) => <li key={detail}>{detail}</li>)}
+              </ul>
+            </li>
+          ))}
+        </ol>
+        <h2 className="mt-16 font-display text-3xl font-medium tracking-tight text-ink-900 sm:text-4xl">
           Education
         </h2>
 
@@ -16,7 +38,7 @@ export default function Experience() {
             <article key={item.degree} className="grid gap-5 border-b border-paper-300 py-8 sm:grid-cols-[1fr_180px] sm:items-start">
               <div className="flex items-start gap-4">
                 <span className="mt-1 flex h-9 w-9 shrink-0 items-center justify-center border-b-2 border-accent-400 text-ink-800">
-                  <GraduationCap className="h-4 w-4" />
+                  <GraduationCap aria-hidden="true" className="h-4 w-4" />
                 </span>
                 <div>
                   <h3 className="font-display text-xl font-semibold leading-snug text-ink-900">{item.degree}</h3>
@@ -31,7 +53,7 @@ export default function Experience() {
                           className="flex h-12 w-16 items-center justify-center"
                         >
                           {mark.image ? (
-                            <img src={mark.image} alt={mark.name} className="max-h-full max-w-full object-contain" />
+                            <img src={mark.image} alt={mark.name} loading="lazy" className="max-h-full max-w-full object-contain" />
                           ) : (
                             <span className="font-display text-xs font-semibold text-contrast-700">{mark.initials}</span>
                           )}
@@ -67,28 +89,6 @@ export default function Experience() {
           ))}
         </div>
 
-        <h2 className="mt-16 font-display text-3xl font-medium tracking-tight text-ink-900 sm:text-4xl">
-          Work Experience
-        </h2>
-        <ol className="relative mt-8 space-y-9 border-l-2 border-sage/60 pl-7">
-          {experience.map((item) => (
-            <li key={item.role} className="relative">
-              <CompanyMark name={item.brand} logo={item.logo} className="absolute -left-[2.25rem] shadow-sm" />
-              <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
-                <div>
-                  <h3 className="font-semibold text-ink-900">{item.role}</h3>
-                  <p className="mt-1 text-sm text-ink-500">{item.org}</p>
-                </div>
-                <p className="shrink-0 rounded-full bg-accent-300/45 px-3 py-1 font-sans text-xs font-bold text-ink-800">
-                  {item.period}
-                </p>
-              </div>
-              <ul className="mt-3 max-w-3xl list-disc space-y-2 pl-5 text-sm leading-relaxed text-ink-600 marker:text-accent-600">
-                {item.details.map((detail) => <li key={detail}>{detail}</li>)}
-              </ul>
-            </li>
-          ))}
-        </ol>
       </div>
     </section>
   );
