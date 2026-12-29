@@ -2,7 +2,8 @@ import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { projects, type Project } from '@/data/projects';
 import RailwayApproachesDiagram from '@/components/RailwayApproachesDiagram';
-import { TechnologyStack } from '@/components/TechnologyStack';
+import RailwayCover from '@/components/RailwayCover';
+import Reveal from '@/components/Reveal';
 
 type PortfolioProject = Project;
 
@@ -146,6 +147,8 @@ export function ProjectVisual({
       return <BirdClassificationPreview image={project.image} eager={eager} />;
     case 'railway-approaches':
       return <RailwayApproachesDiagram />;
+    case 'railway-cover':
+      return <RailwayCover />;
   }
   if (!project.image) return <PlaceholderArt title={project.title} />;
   return (
@@ -161,45 +164,46 @@ export function ProjectVisual({
   );
 }
 
-function ProjectCard({ item, eager }: { item: PortfolioProject; eager: boolean }) {
-  const mark = item.mark;
-  const titleId = `card-${item.slug}-title`;
-  const summaryId = `card-${item.slug}-summary`;
-  const className =
-    'card group flex flex-col overflow-hidden rounded-sm border-ink-900/30 transition duration-300 hover:-translate-y-1 hover:border-contrast-500 hover:shadow-[5px_5px_0_rgba(162,174,157,0.45)] focus:outline-none focus-visible:ring-2 focus-visible:ring-contrast-500 focus-visible:ring-offset-2 focus-visible:ring-offset-paper-50';
+const pad = (n: number) => String(n).padStart(2, '0');
 
+/** One project tile: image with the text underneath, no card box. Two per row on wider screens. */
+function ProjectTile({ item, index }: { item: PortfolioProject; index: number }) {
+  const titleId = `tile-${item.slug}-title`;
   return (
-    <Link
-      to={`/projects/${item.slug}`}
-      className={className}
-      aria-labelledby={titleId}
-      aria-describedby={summaryId}
-    >
-      <div className="relative aspect-[1.65] w-full overflow-hidden bg-white" aria-hidden="true">
-        <ProjectVisual project={item} eager={eager} decorative padding="p-3" />
-      </div>
-      <div className="flex flex-1 flex-col bg-[#F3F2F1] p-5">
-        <div className="flex items-start justify-between gap-3">
-          <h3 id={titleId} className="font-display text-xl font-semibold leading-snug text-ink-900">
-            {item.title}
-          </h3>
-          {mark && (
-            <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl border border-paper-200 bg-white p-2 shadow-sm">
-              <img src={mark.src} alt={mark.alt} loading="lazy" className="h-full w-full object-contain" />
-            </span>
-          )}
-        </div>
-        <p id={summaryId} className="mt-2 flex-1 text-sm leading-relaxed text-ink-600">
-          {item.summary}
-        </p>
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-2" aria-hidden="true">
-          <TechnologyStack items={item.stack.slice(0, 5)} />
-          <span className="inline-flex items-center gap-1 text-xs font-semibold text-accent-600">
-            View project
-            <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+    <Link to={`/projects/${item.slug}`} aria-labelledby={titleId} className="group flex h-full flex-col border-t border-white/10 pt-6">
+      <span aria-hidden="true" className="relative block aspect-[1.65] w-full overflow-hidden rounded-xl bg-white">
+        <span className="block h-full w-full transition duration-700 ease-out group-hover:scale-[1.04]">
+          <ProjectVisual project={item} eager={index < 2} decorative padding="p-3" />
+        </span>
+        {item.mark && (
+          <span className="absolute left-3 top-3 flex h-12 w-16 items-center justify-center rounded-lg bg-white p-1.5 shadow-md">
+            <img src={item.mark.src} alt="" loading="lazy" className="max-h-full max-w-full object-contain" />
           </span>
-        </div>
-      </div>
+        )}
+        <span className="absolute right-3 top-3 flex h-10 w-10 translate-y-1 items-center justify-center rounded-full bg-ink-900 text-white opacity-0 transition duration-500 group-hover:translate-y-0 group-hover:bg-accent-400 group-hover:text-ink-900 group-hover:opacity-100">
+          <ArrowUpRight className="h-4 w-4" />
+        </span>
+      </span>
+
+      <span className="mt-6 flex items-baseline gap-4">
+        <span className="font-poster text-sm font-extrabold text-ink-400 transition-colors duration-300 group-hover:text-accent-400">{pad(index + 1)}</span>
+        <span
+          id={titleId}
+          className="font-display text-xl font-semibold leading-snug tracking-tight text-white transition-colors duration-300 group-hover:text-contrast-300 sm:text-2xl"
+        >
+          {item.title}
+        </span>
+      </span>
+      <span className="mt-3 block flex-1 text-[15px] leading-relaxed text-paper-300">{item.summary}</span>
+      <span className="mt-4 flex items-center justify-between gap-4">
+        <span aria-hidden="true" className="text-xs text-ink-400">
+          {item.stack.slice(0, 4).join(' · ')}
+        </span>
+        <span className="inline-flex shrink-0 items-center gap-1.5 text-sm font-bold text-white">
+          View
+          <ArrowUpRight aria-hidden="true" className="h-4 w-4 transition-transform duration-500 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+        </span>
+      </span>
     </Link>
   );
 }
@@ -208,19 +212,29 @@ const sortedProjects: PortfolioProject[] = [...projects].sort((a, b) => (b.prior
 
 export default function Projects() {
   return (
-    <section id="projects" className="py-12 sm:py-16" aria-labelledby="projects-heading">
-      <div className="container-site">
-        <h2 id="projects-heading" className="max-w-2xl font-display text-3xl font-medium tracking-tight text-ink-900 sm:text-4xl">
-          Projects
-        </h2>
-        <p className="mt-3 max-w-xl text-sm leading-relaxed text-ink-600">
-          Projects in AI, data science and data engineering. Each page starts with the key results, followed by the technical detail.
-        </p>
+    <section id="projects" className="px-3 py-4 sm:px-4" aria-labelledby="projects-heading">
+      <div className="panel-dark mx-auto max-w-[88rem] py-14 sm:py-20">
+        <div aria-hidden className="glow -right-20 top-10 h-96 w-96 bg-contrast-500/30" />
+        <div aria-hidden className="glow -left-24 top-1/2 h-80 w-80 bg-accent-400/10 [animation-delay:-5s]" />
+        <div className="container-site relative">
+          <Reveal className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <h2 id="projects-heading" className="font-poster text-3xl font-extrabold uppercase leading-none tracking-tight text-white sm:text-[2.75rem]">
+                Selected <span className="text-outline">projects</span>
+              </h2>
+            </div>
+            <p className="max-w-sm text-sm leading-relaxed text-paper-300">
+              Projects in AI, data science and data engineering. Each page starts with the key results, followed by the technical detail.
+            </p>
+          </Reveal>
 
-        <div className="mt-8 grid gap-6 sm:grid-cols-2">
-          {sortedProjects.map((item, index) => (
-            <ProjectCard key={item.slug} item={item} eager={index < 2} />
-          ))}
+          <ul className="mt-10 grid gap-x-10 gap-y-14 sm:grid-cols-2 lg:gap-x-14">
+            {sortedProjects.map((item, index) => (
+              <Reveal as="li" key={item.slug} delay={(index % 2) * 120}>
+                <ProjectTile item={item} index={index} />
+              </Reveal>
+            ))}
+          </ul>
         </div>
       </div>
     </section>

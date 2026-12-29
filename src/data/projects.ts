@@ -11,7 +11,8 @@
  *  - priority:    Higher numbers appear first.
  *  - meta:        Optional facts about the project itself (e.g. "Master’s thesis"),
  *                 shown as one line under the summary. No team size, place or dates.
- *  - highlights:  Three or four headline numbers with a short label each.
+ *  - highlights:  Only the numbers that matter most, shown at the top of the page.
+ *                 Leave empty ([]) when no figure stands out.
  *  - sections:    Each has a heading plus any of: content (text), bullets, table.
  *                 In a table, highlightRow is the index of the row to emphasise.
  *  - image:       Path under public/, e.g. "images/projects/my-diagram.png".
@@ -51,7 +52,7 @@ export interface Project {
     licenseHref?: string;
   }[];
   imageFit?: 'contain' | 'cover';
-  visualization?: 'text-to-graph' | 'bird-classification' | 'railway-approaches';
+  visualization?: 'text-to-graph' | 'bird-classification' | 'railway-approaches' | 'railway-cover';
   detailImage?: { src: string; alt: string; caption: string };
   mark?: { src: string; alt: string };
 }
@@ -68,7 +69,6 @@ export const projects: Project[] = [
       { value: '82.3%', label: 'of reference facts recovered by the best model' },
       { value: '87.4%', label: 'of its extracted relations supported by the article' },
       { value: '1,500', label: 'hand-written reference facts in a new 100-article benchmark' },
-      { value: '4', label: 'LLMs compared, one proprietary and three open-weight' },
     ],
     sections: [
       {
@@ -136,7 +136,6 @@ export const projects: Project[] = [
     meta: [],
     highlights: [
       { value: '90.5%', label: 'test accuracy with a four-model DINOv2 ensemble' },
-      { value: '88.5%', label: 'from a single model with 0.53M trainable parameters' },
       { value: '50x', label: 'fewer trainable parameters than the best CNN, which scored 84.5%' },
     ],
     sections: [
@@ -214,10 +213,7 @@ export const projects: Project[] = [
     summary:
       'An interactive Tableau dashboard that shows where the money goes when living in Brussels, Barcelona and Paris over a two-year master’s programme, built from my own spending data.',
     meta: [],
-    highlights: [
-      { value: '3', label: 'cities compared on the same categories' },
-      { value: '45%', label: 'of spending goes on essentials' },
-    ],
+    highlights: [],
     sections: [
       {
         heading: 'Questions it answers',
@@ -270,7 +266,6 @@ export const projects: Project[] = [
       { value: '7,750x', label: 'faster pattern search with the index (621 ms to 0.08 ms)' },
       { value: '316x', label: 'faster exact match (1,076 ms to 3.4 ms)' },
       { value: '30M', label: 'k-mers generated from real sequencing data for the tests' },
-      { value: '2 bits', label: 'per DNA base instead of a full character' },
     ],
     sections: [
       {
@@ -316,11 +311,7 @@ export const projects: Project[] = [
     summary:
       'An end-to-end data platform that collects scattered scholarship data, cleans it with Spark and LLMs, and serves search, CV matching and analytics.',
     meta: [],
-    highlights: [
-      { value: '3', label: 'databases, each suited to its use: PostgreSQL, Neo4j and FAISS' },
-      { value: '30+', label: 'fields extracted per scholarship from raw web pages with an LLM' },
-      { value: '4', label: 'scholarship sources merged into one schema' },
-    ],
+    highlights: [],
     sections: [
       {
         heading: 'The idea',
@@ -372,7 +363,6 @@ export const projects: Project[] = [
     highlights: [
       { value: '1st', label: 'place in the challenge' },
       { value: '70%', label: 'F1-score across 12 imbalanced incident types' },
-      { value: '3', label: 'modelling approaches built and compared' },
     ],
     sections: [
       {
@@ -408,7 +398,7 @@ export const projects: Project[] = [
     ],
     mark: { src: 'images/logos/sncb.png', alt: 'SNCB Belgian Railways logo' },
     image: '',
-    visualization: 'railway-approaches',
+    visualization: 'railway-cover',
   },
   {
     slug: 'nftm-maze-bdrp',
@@ -420,7 +410,6 @@ export const projects: Project[] = [
     highlights: [
       { value: '100%', label: 'of 90 test scenarios solved' },
       { value: '12%', label: 'solved by the Q-learning baseline on the same scenarios' },
-      { value: '1', label: 'trained model for every goal on a map, where Q-learning needs one per goal' },
     ],
     sections: [
       {
@@ -477,7 +466,6 @@ export const projects: Project[] = [
     highlights: [
       { value: '88.6%', label: 'accuracy classifying papers by topic, against 75.8% from text alone' },
       { value: '0.92', label: 'AUC predicting missing citations with graph attention' },
-      { value: '32,208', label: 'Twitch users across 5 language communities' },
     ],
     sections: [
       {
@@ -535,8 +523,6 @@ export const projects: Project[] = [
     meta: [],
     highlights: [
       { value: '226,289', label: 'triples in the finished graph' },
-      { value: '23,509', label: 'authors linked to 5,252 papers' },
-      { value: '15,754', label: 'review assignments modelled' },
     ],
     sections: [
       {
@@ -574,8 +560,6 @@ export const projects: Project[] = [
       'What happens to a food’s A to E grade when environmental impact counts too? Three decision models compared with the official Nutri-Score on 287 real products.',
     meta: [],
     highlights: [
-      { value: '287', label: 'products collected from the Open Food Facts API' },
-      { value: '55%', label: 'keep their Nutri-Score grade under the weighted model' },
       { value: '82%', label: 'accuracy of a random forest at reproducing the ELECTRE TRI grades' },
     ],
     sections: [
@@ -620,11 +604,7 @@ export const projects: Project[] = [
     summary:
       'Finding the main word of a sentence from the shape of its syntax tree alone, without seeing any words, across 21 languages.',
     meta: ['Kaggle challenge'],
-    highlights: [
-      { value: '0.656', label: 'F1-score with the best model, a tuned LightGBM' },
-      { value: '21', label: 'languages, 500 sentences each' },
-      { value: '6', label: 'model families tested, from linear models to boosting' },
-    ],
+    highlights: [],
     sections: [
       {
         heading: 'The task',
@@ -679,7 +659,6 @@ export const projects: Project[] = [
     meta: [],
     highlights: [
       { value: '9 h to 33 min', label: 'for one of the slowest queries after rewriting it' },
-      { value: '99', label: 'analytical queries running on a distributed cluster' },
       { value: '24M', label: 'rows loaded in 43 minutes at the largest ETL scale' },
     ],
     sections: [
@@ -733,8 +712,6 @@ export const projects: Project[] = [
     meta: [],
     highlights: [
       { value: '86,000', label: 'reads per second on Couchbase, against 3,300 on CouchDB' },
-      { value: '6', label: 'workloads, from read-only to update-heavy' },
-      { value: '1K to 1M', label: 'records, with 3 and 6 client threads' },
     ],
     sections: [
       {
@@ -788,10 +765,7 @@ export const projects: Project[] = [
     summary:
       'Thirteen charts, maps and dashboards met in daily life, each analysed for what works, what misleads and how to improve it.',
     meta: [],
-    highlights: [
-      { value: '13', label: 'real visualisations reviewed' },
-      { value: '4', label: 'questions asked of each: why it was chosen, what it shows, design choices, improvements' },
-    ],
+    highlights: [],
     sections: [
       {
         heading: 'What it covers',

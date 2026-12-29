@@ -163,6 +163,7 @@ export default function ProjectPage() {
           </ul>
         )}
 
+        {project.highlights.length > 0 && (
         <dl
           className={`mt-7 grid grid-cols-2 gap-x-6 gap-y-5 border-y border-paper-300 py-5 sm:gap-x-8 sm:py-6 ${
             project.highlights.length === 4 ? 'lg:grid-cols-4' : project.highlights.length === 3 ? 'lg:grid-cols-3' : ''
@@ -177,6 +178,7 @@ export default function ProjectPage() {
             </div>
           ))}
         </dl>
+        )}
 
         {/* Main figure */}
         <div className="relative mt-7 aspect-video w-full overflow-hidden rounded-2xl border border-paper-200 bg-white shadow-md sm:mt-8 sm:rounded-3xl">

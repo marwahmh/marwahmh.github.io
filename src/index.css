@@ -4,37 +4,38 @@
 
 @layer base {
   :root {
-    --paper-50: 252 247 245;
-    --paper-100: 247 239 236;
-    --paper-200: 234 221 216;
-    --paper-300: 220 200 193;
-    --ink-400: 169 156 145;
-    --ink-500: 116 105 96;
-    --ink-600: 107 91 80;
-    --ink-700: 84 70 58;
-    --ink-800: 68 55 46;
-    --ink-900: 48 38 31;
-    --accent-300: 240 184 184;
-    --accent-400: 199 95 113;
-    --accent-500: 178 75 94;
-    --accent-600: 150 61 81;
-    --accent-700: 120 50 68;
-    --accent-800: 101 60 59;
-    --accent-900: 84 70 58;
-    --contrast-300: 195 215 213;
-    --contrast-400: 121 161 158;
-    --contrast-500: 74 127 123;
-    --contrast-600: 55 105 102;
-    --contrast-700: 45 85 83;
-    --rosewash: 250 243 241;
-    --sage: 162 174 157;
+    --paper-50: 246 246 248;
+    --paper-100: 238 238 242;
+    --paper-200: 225 225 232;
+    --paper-300: 202 202 214;
+    --ink-400: 154 154 168;
+    --ink-500: 99 99 111;
+    --ink-600: 82 82 94;
+    --ink-700: 56 56 68;
+    --ink-800: 36 36 46;
+    --ink-900: 14 14 20;
+    --accent-300: 255 210 186;
+    --accent-400: 255 138 76;
+    --accent-500: 242 106 46;
+    --accent-600: 194 72 26;
+    --accent-700: 163 60 20;
+    --accent-800: 126 46 16;
+    --accent-900: 56 56 68;
+    --contrast-300: 217 212 255;
+    --contrast-400: 156 143 255;
+    --contrast-500: 116 98 242;
+    --contrast-600: 91 75 214;
+    --contrast-700: 70 54 179;
+    --rosewash: 242 242 246;
+    --sage: 185 175 255;
   }
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 7rem;
+    scroll-padding-top: 6rem;
   }
   body {
     @apply bg-paper-50 text-ink-700 antialiased;
+    overflow-x: hidden;
     font-feature-settings: 'kern';
   }
   ::selection {
@@ -45,14 +46,25 @@
     outline: 2px solid theme('colors.contrast.600');
     outline-offset: 3px;
   }
-  #contact :focus-visible {
-    outline-color: theme('colors.accent.300');
+  #contact :focus-visible,
+  .panel-dark :focus-visible,
+  header :focus-visible {
+    outline-color: theme('colors.contrast.400');
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .glow,
+  .tool-strip,
+  .rail-stream {
+    animation: none !important;
   }
   *,
   *::before,
@@ -75,11 +87,24 @@
   .container-site {
     @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
   }
+  /* Large rounded panels that alternate dark and light, stacked down the page. */
+  .panel-dark {
+    @apply relative overflow-hidden rounded-[2rem] bg-night-950 text-paper-100 sm:rounded-[2.5rem];
+  }
+  .panel-light {
+    @apply relative overflow-hidden rounded-[2rem] bg-white sm:rounded-[2.5rem];
+  }
+  .eyebrow {
+    @apply font-sans text-xs font-bold uppercase tracking-[0.2em] text-accent-600;
+  }
   .card {
-    @apply rounded-sm border border-paper-300 bg-white shadow-[3px_3px_0_rgba(84,70,58,0.08)];
+    @apply rounded-2xl border border-paper-200 bg-white shadow-[0_1px_2px_rgba(14,14,20,0.04)];
   }
   .tag {
-    @apply inline-flex items-center rounded-full border border-paper-200 bg-paper-100/80 px-3 py-1 font-sans text-[11px] font-semibold text-ink-600;
+    @apply inline-flex items-center rounded-full border border-paper-200 bg-paper-50 px-3 py-1 font-sans text-[11px] font-semibold text-ink-600;
+  }
+  .tag-dark {
+    @apply inline-flex items-center rounded-full border border-white/15 bg-white/5 px-3 py-1 font-sans text-[11px] font-semibold text-paper-200;
   }
   .article-excerpt {
     display: -webkit-box;
@@ -88,15 +113,67 @@
     overflow: hidden;
   }
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-full bg-contrast-600 px-6 py-3 text-sm font-bold text-paper-50 shadow-md shadow-contrast-700/20 transition duration-200 hover:-translate-y-0.5 hover:bg-contrast-700 hover:shadow-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-contrast-500 focus-visible:ring-offset-2 focus-visible:ring-offset-paper-50;
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-ink-900 px-6 py-3 text-sm font-bold text-white transition duration-300 ease-out hover:-translate-y-0.5 hover:bg-contrast-600 hover:shadow-lg hover:shadow-contrast-600/25;
   }
   .btn-secondary {
-    @apply inline-flex items-center justify-center gap-2 rounded-full border border-paper-300 bg-paper-100/75 px-6 py-3 text-sm font-bold text-ink-700 transition duration-200 hover:-translate-y-0.5 hover:border-contrast-600 hover:text-contrast-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-contrast-500 focus-visible:ring-offset-2 focus-visible:ring-offset-paper-50;
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-ink-900/20 bg-white px-6 py-3 text-sm font-bold text-ink-900 transition duration-300 ease-out hover:-translate-y-0.5 hover:border-ink-900;
   }
   .nav-link {
-    @apply rounded-full px-2.5 py-2 text-[13px] font-semibold text-ink-600 sm:px-3 sm:text-sm transition hover:bg-paper-100 hover:text-ink-900;
+    @apply rounded-full px-2.5 py-2 text-[13px] font-semibold text-paper-200 transition duration-300 hover:bg-white/10 hover:text-white sm:px-3.5 sm:text-sm;
   }
   .icon-link {
-    @apply inline-flex h-10 w-10 items-center justify-center rounded-full bg-paper-100/80 text-ink-500 transition hover:-translate-y-0.5 hover:bg-contrast-300/50 hover:text-contrast-700;
+    @apply inline-flex h-11 w-11 items-center justify-center rounded-full border border-ink-900/15 bg-white text-ink-700 transition duration-300 hover:-translate-y-0.5 hover:border-ink-900 hover:text-ink-900;
   }
+  /* Outlined display text, as in the hero. */
+  .text-outline {
+    color: transparent !important;
+    -webkit-text-stroke: 1.5px rgb(var(--ink-900));
+  }
+  .panel-dark .text-outline,
+  .text-outline-light {
+    color: transparent !important;
+    -webkit-text-stroke: 1.5px rgb(255 255 255 / 0.85);
+  }
+  /* Soft blurred colour blobs behind content. */
+  .glow {
+    @apply pointer-events-none absolute rounded-full blur-3xl;
+    animation: glow-float 14s ease-in-out infinite alternate;
+  }
+  /* Scroll reveal: content fades up as it enters the screen (see Reveal.tsx). */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 700ms cubic-bezier(0.22, 1, 0.36, 1), transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .reveal[data-shown='true'] {
+    opacity: 1;
+    transform: none;
+  }
+  .page-enter {
+    animation: page-enter 500ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
+@keyframes glow-float {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(24px, -18px, 0) scale(1.08); }
+}
+/* Signal streams on the railway cover drift slowly upwards. */
+.rail-stream {
+  stroke-dasharray: 2 12;
+  animation: rail-flow 3.6s linear infinite;
+}
+@keyframes rail-flow {
+  to { stroke-dashoffset: -56; }
+}
+/* Endless tool strip in the skills section. */
+.tool-strip {
+  animation: tool-strip 40s linear infinite;
+}
+@keyframes tool-strip {
+  to { transform: translateX(-50%); }
+}
+@keyframes page-enter {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
 }

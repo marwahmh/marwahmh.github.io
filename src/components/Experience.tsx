@@ -5,12 +5,13 @@ import { siEuropeanunion } from 'simple-icons';
 
 export default function Experience() {
   return (
-    <section id="experience" className="py-16 sm:py-20">
+    <section id="experience" className="px-3 py-4 sm:px-4">
+      <div className="panel-light mx-auto max-w-[88rem] py-14 sm:py-20">
       <div className="container-site">
-        <h2 className="font-display text-3xl font-medium tracking-tight text-ink-900 sm:text-4xl">
-          Work experience
+        <h2 className="font-poster text-2xl font-extrabold uppercase leading-none tracking-tight text-ink-900 sm:text-4xl">
+          Work <span className="text-outline">experience</span>
         </h2>
-        <ol className="relative mt-8 space-y-9 border-l-2 border-sage/60 pl-7">
+        <ol className="relative mt-8 space-y-9 border-l-2 border-contrast-300 pl-7">
           {experience.map((item) => (
             <li key={item.role} className="relative">
               <CompanyMark name={item.brand} logo={item.logo} className="absolute -left-[2.25rem] shadow-sm" />
@@ -29,8 +30,8 @@ export default function Experience() {
             </li>
           ))}
         </ol>
-        <h2 id="education" className="mt-16 font-display text-3xl font-medium tracking-tight text-ink-900 sm:text-4xl">
-          Education
+        <h2 id="education" className="mt-20 font-poster text-2xl font-extrabold uppercase leading-none tracking-tight text-ink-900 sm:text-4xl">
+          Educa<span className="text-outline">tion</span>
         </h2>
 
         <div className="mt-8 border-t border-paper-300">
@@ -89,6 +90,7 @@ export default function Experience() {
           ))}
         </div>
 
+      </div>
       </div>
     </section>
   );

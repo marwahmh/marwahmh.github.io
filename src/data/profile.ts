@@ -53,7 +53,7 @@ export const education: Education[] = [
     details: [
       'GPA: 3.79/4, Magna Cum Laude | Minor in Mathematics',
       'Relevant Coursework: Data Structures & Algorithms, Database Systems, OOP, Software Engineering, Operating Systems.',
-      'Student Ambassador and Undergraduate Teaching Assistant (Discrete Maths), The American University in Cairo.',
+      'Activities: Student Ambassador and Undergraduate Teaching Assistant in Discrete Maths',
     ],
   },
 ];
@@ -69,7 +69,7 @@ export type Experience = {
 
 export const experience: Experience[] = [
   {
-    role: 'Applied AI Research Intern (Master’s Thesis)',
+    role: 'Data Science & Applied AI Research Intern (Master’s Thesis)',
     org: 'LISN | Paris, France',
     brand: 'LISN',
     logo: 'images/logos/lisn.png',
@@ -121,6 +121,22 @@ export const technicalSkills = [
   },
 ];
 
+/** The most important tools, shown in the moving strip above the skills list. */
+export const keyTools = [
+  'Python',
+  'SQL',
+  'PyTorch',
+  'scikit-learn',
+  'Pandas',
+  'LLMs',
+  'Apache Spark',
+  'Apache Airflow',
+  'PostgreSQL',
+  'Neo4j',
+  'Tableau',
+  'Git',
+];
+
 export const additional = {
-  languages: ['English (Fluent, C2)', 'French (B1)', 'Arabic (Native)'],
+  languages: ['English (Fluent, C2)', 'French (Intermediate, B1)', 'Arabic (Native)'],
 };

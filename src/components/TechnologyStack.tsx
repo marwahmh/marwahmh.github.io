@@ -203,7 +203,15 @@ export function CompanyMark({
   );
 }
 
-export function TechnologyStack({ items }: { items: string[] }) {
+/** The icon for one technology: its brand mark when known, otherwise a generic symbol. */
+export function TechIcon({ name, className = 'h-4 w-4' }: { name: string; className?: string }) {
+  const brand = technologyBrands[name];
+  if (brand) return <SimpleIconMark icon={brand} className={className} />;
+  const Symbol = technologySymbols[name] ?? Code2;
+  return <Symbol aria-hidden="true" className={`${className} text-contrast-600`} />;
+}
+
+export function TechnologyStack({ items, tone = 'light' }: { items: string[]; tone?: 'light' | 'dark' }) {
   return (
     <div className="flex flex-wrap gap-1.5">
       {items.map((technology) => {
@@ -211,11 +219,11 @@ export function TechnologyStack({ items }: { items: string[] }) {
         const Symbol = technologySymbols[technology] ?? Code2;
 
         return (
-          <span key={technology} className="tag gap-1.5">
+          <span key={technology} className={`${tone === 'dark' ? 'tag-dark' : 'tag'} gap-1.5`}>
             {brand ? (
               <SimpleIconMark icon={brand} className="h-3.5 w-3.5 shrink-0" />
             ) : (
-              <Symbol aria-hidden="true" className="h-3.5 w-3.5 shrink-0 text-contrast-600" />
+              <Symbol aria-hidden="true" className={`h-3.5 w-3.5 shrink-0 ${tone === 'dark' ? 'text-contrast-300' : 'text-contrast-600'}`} />
             )}
             {technology}
           </span>

@@ -5,9 +5,11 @@ export default {
     extend: {
       fontFamily: {
         sans: ['"DM Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-        display: ['Fraunces', 'Georgia', 'serif'],
+        display: ['Outfit', '"DM Sans"', 'ui-sans-serif', 'sans-serif'],
+        poster: ['Syne', 'Outfit', 'ui-sans-serif', 'sans-serif'],
       },
       colors: {
+        night: { 800: '#1C1C26', 900: '#17171F', 950: '#0E0E14' },
         // Palette colours are CSS variables (see :root in src/index.css), so a
         // palette can be swapped in one place.
         paper: {
