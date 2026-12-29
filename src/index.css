@@ -63,7 +63,7 @@
   }
   .glow,
   .tool-strip,
-  .cover-signal {
+  .cover-log {
     animation: none !important;
   }
   *,
@@ -148,12 +148,13 @@
   from { transform: translate3d(0, 0, 0) scale(1); }
   to { transform: translate3d(24px, -18px, 0) scale(1.08); }
 }
-/* Event signals on the railway cover flow towards the prediction card. */
-.cover-signal {
-  animation: cover-signal 2.8s linear infinite;
+/* Event-log boxes on the railway cover light up one after another. */
+.cover-log {
+  animation: cover-log 2.4s ease-in-out infinite;
 }
-@keyframes cover-signal {
-  to { stroke-dashoffset: -24; }
+@keyframes cover-log {
+  0%, 70%, 100% { background-color: rgb(255 255 255 / 0.9); }
+  20% { background-color: rgb(var(--contrast-300)); }
 }
 @keyframes page-enter {
   from { opacity: 0; transform: translateY(12px); }

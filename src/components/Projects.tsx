@@ -219,7 +219,7 @@ export default function Projects() {
         <div className="container-site relative">
           <Reveal className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <h2 id="projects-heading" className="font-poster text-3xl font-medium leading-tight tracking-[-0.035em] text-white sm:text-5xl">
+              <h2 id="projects-heading" className="font-poster text-2xl font-medium uppercase leading-tight tracking-normal text-white sm:text-4xl">
                 Selected projects
               </h2>
             </div>

@@ -43,7 +43,7 @@ export default function Skills() {
         <div aria-hidden className="glow bottom-0 right-1/3 h-64 w-64 bg-accent-400/15 [animation-delay:-7s]" />
         <div className="container-site relative">
           <Reveal>
-            <h2 className="font-poster text-3xl font-medium leading-tight tracking-[-0.035em] text-white sm:text-5xl">
+            <h2 className="font-poster text-2xl font-medium uppercase leading-tight tracking-normal text-white sm:text-4xl">
               Technical skills
             </h2>
           </Reveal>
