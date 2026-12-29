@@ -7,6 +7,7 @@ import Skills from '@/components/Skills';
 import Footer from '@/components/Footer';
 import ProjectPage from '@/pages/ProjectPage';
 import { useHomeScroll } from '@/lib/navigation';
+import { usePageViews } from '@/lib/analytics';
 
 function Home() {
   useHomeScroll();
@@ -19,6 +20,11 @@ function Home() {
       <Skills />
     </>
   );
+}
+
+function PageViews() {
+  usePageViews();
+  return null;
 }
 
 function App() {
@@ -34,6 +40,7 @@ function App() {
           </Routes>
         </main>
         <Footer />
+        <PageViews />
       </div>
     </HashRouter>
   );
