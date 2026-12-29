@@ -16,6 +16,35 @@
   ::selection {
     @apply bg-accent-300/70 text-ink-900;
   }
+  /* One visible focus style for every link, button and focusable region. */
+  :focus-visible {
+    outline: 2px solid theme('colors.contrast.600');
+    outline-offset: 3px;
+  }
+  #contact :focus-visible {
+    outline-color: theme('colors.accent.300');
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  /* Keep hover states, drop the lift and zoom. */
+  *:hover,
+  .group:hover * {
+    --tw-translate-x: 0 !important;
+    --tw-translate-y: 0 !important;
+    --tw-scale-x: 1 !important;
+    --tw-scale-y: 1 !important;
+  }
 }
 
 @layer components {

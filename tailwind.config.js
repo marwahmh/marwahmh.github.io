@@ -17,7 +17,7 @@ export default {
         rosewash: '#FAF3F1',
         ink: {
           400: '#a99c91',
-          500: '#81766c',
+          500: '#746960', // darkened from #81766c to reach 4.5:1 on paper backgrounds
           600: '#6b5b50',
           700: '#54463A',
           800: '#44372e',
