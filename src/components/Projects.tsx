@@ -164,6 +164,7 @@ function ProjectCard({ item }: { item: PortfolioProject }) {
         )}
       </div>
       <div className="flex flex-1 flex-col bg-[linear-gradient(135deg,rgba(245,241,233,0.96),rgba(240,184,184,0.10)_58%,rgba(162,174,157,0.16))] p-5">
+        <p className="mb-1.5 text-xs font-semibold text-accent-700">{item.focus}</p>
         <div className="flex items-start justify-between gap-3">
           <h3 className="font-display text-xl font-semibold leading-snug text-ink-900">{item.title}</h3>
           {mark && (
@@ -174,7 +175,7 @@ function ProjectCard({ item }: { item: PortfolioProject }) {
         </div>
         <p className="mt-2 flex-1 text-sm leading-relaxed text-ink-600">{item.summary}</p>
         <div className="mt-4 flex flex-wrap items-center justify-between gap-2">
-          <TechnologyStack items={item.stack} />
+          <TechnologyStack items={item.stack.slice(0, 5)} />
           <span className="inline-flex items-center gap-1 text-xs font-semibold text-accent-600">
             View project
             <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
@@ -203,7 +204,7 @@ export default function Projects() {
           Projects
         </h2>
         <p className="mt-3 max-w-xl text-sm leading-relaxed text-ink-600">
-          Research, data science, and engineering projects, from full case studies to smaller experiments.
+          Projects in AI, data science and data engineering. Each page starts with the key results, followed by the technical detail.
         </p>
 
         <div className="mt-10 grid gap-6 sm:grid-cols-2">
