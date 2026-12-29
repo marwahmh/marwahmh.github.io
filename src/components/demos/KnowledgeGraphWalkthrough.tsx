@@ -1,5 +1,5 @@
 import { useId, useState } from 'react';
-import { Check } from 'lucide-react';
+import { ArrowRight, Check, Sparkles } from 'lucide-react';
 
 /**
  * Step-through of the four pipeline stages on the example article from the project's
@@ -25,6 +25,21 @@ const edges = [
   { id: 'announced', from: 'WHO', label: 'announced', to: 'Trial launch', d: 'M79 188v-26', lx: 89, ly: 178, evidence: 'the World Health Organization (WHO) has announced' },
   { id: 'commented', from: 'Samuel R. Kamba', label: 'commented on', to: 'Trial launch', d: 'M242 207c-39-11-63-28-95-61', lx: 190, ly: 193, evidence: 'Health Minister Dr Samuel Roger Kamba called the launch a significant step forward' },
 ] as const;
+
+/** Illustrative alignment of each entity to schema.org: retrieved candidates, then the decision. */
+const alignment: Record<string, { candidates: string[]; reranked: string[]; decision: string; isNew: boolean }> = {
+  who: { candidates: ['NGO', 'Organization', 'GovernmentOrganization'], reranked: ['Organization', 'NGO', 'GovernmentOrganization'], decision: 'Organization', isNew: false },
+  drc: { candidates: ['Place', 'AdministrativeArea', 'Country'], reranked: ['Country', 'AdministrativeArea', 'Place'], decision: 'Country', isNew: false },
+  kamba: { candidates: ['Person', 'Patient', 'Organization'], reranked: ['Person', 'Patient', 'Organization'], decision: 'Person', isNew: false },
+  outbreak: { candidates: ['Event', 'MedicalCondition', 'InfectiousDisease'], reranked: ['Event', 'InfectiousDisease', 'MedicalCondition'], decision: 'DiseaseOutbreak', isNew: true },
+  trial: { candidates: ['MedicalTrial', 'Event', 'CreativeWork'], reranked: ['Event', 'MedicalTrial', 'CreativeWork'], decision: 'ClinicalTrialLaunch', isNew: true },
+};
+
+/** Illustrative consolidation: similar new terms from several articles merge, then join the hierarchy. */
+const merges = [
+  { variants: ['TrialLaunch', 'ClinicalTrialStart', 'ClinicalTrialLaunch'], merged: 'ClinicalTrialLaunch' },
+  { variants: ['Outbreak', 'EpidemicEvent', 'DiseaseOutbreak'], merged: 'DiseaseOutbreak' },
+];
 
 const toneFill = { rose: ['#F0B8B8', 0.34, '#C75F71'], sage: ['#A2AE9D', 0.42, '#6B7F69'], paper: ['#F7EFEC', 1, '#376966'] } as const;
 
@@ -72,6 +87,7 @@ export default function KnowledgeGraphWalkthrough({ bullets }: { bullets: string
   const stages = bullets.map(splitBullet);
   const [stage, setStage] = useState(0);
   const [edge, setEdge] = useState<string>(edges[0].id);
+  const [entity, setEntity] = useState<string>('who');
   const baseId = useId();
 
 
@@ -79,8 +95,16 @@ export default function KnowledgeGraphWalkthrough({ bullets }: { bullets: string
   const showTypes = name !== 'extract';
   const grounding = name === 'ground';
   const consolidating = name === 'consolidate';
+  const aligning = name === 'align';
+  const aligned = alignment[entity];
   const activeEdge = edges.find((e) => e.id === edge) ?? edges[0];
-  const phrases = grounding ? [activeEdge.evidence] : nodes.map((n) => n.mention);
+  const phrases = grounding
+    ? [activeEdge.evidence]
+    : aligning
+      ? [nodes.find((n) => n.id === entity)?.mention ?? '']
+      : consolidating
+        ? nodes.filter((n) => alignment[n.id]?.isNew).map((n) => n.mention)
+        : nodes.map((n) => n.mention);
 
   return (
     <div className="mt-4 rounded-2xl border border-paper-200 bg-white p-4 sm:p-6">
@@ -170,14 +194,22 @@ export default function KnowledgeGraphWalkthrough({ bullets }: { bullets: string
               {nodes.map((n) => {
                 const [fill, opacity, stroke] = toneFill[n.tone];
                 const cx = n.x + n.w / 2;
+                const isNewTerm = alignment[n.id]?.isNew ?? false;
+                const focus = aligning ? n.id === entity : consolidating ? isNewTerm : true;
+                const accent = (aligning && n.id === entity) || (consolidating && isNewTerm);
                 return (
-                  <g key={n.id}>
-                    <rect x={n.x} y={n.y} width={n.w} height={n.h} rx="12" fill={fill} fillOpacity={opacity} stroke={stroke} strokeWidth={consolidating ? 2 : 1} />
+                  <g
+                    key={n.id}
+                    opacity={focus ? 1 : 0.4}
+                    style={{ transition: 'opacity 250ms ease', cursor: aligning ? 'pointer' : undefined }}
+                    onClick={aligning ? () => setEntity(n.id) : undefined}
+                  >
+                    <rect x={n.x} y={n.y} width={n.w} height={n.h} rx="12" fill={fill} fillOpacity={opacity} stroke={accent ? '#5B4BD6' : stroke} strokeWidth={accent ? 3 : 1} />
                     <text x={cx} y={showTypes ? n.y + n.h / 2 - 3 : n.y + n.h / 2 + 5} textAnchor="middle" fill="#30261f" fontSize="13" fontWeight="700">
                       {n.label}
                     </text>
                     {showTypes && (
-                      <text x={cx} y={n.y + n.h / 2 + 15} textAnchor="middle" fill={consolidating ? '#783244' : '#54463A'} fontSize="10" fontWeight={consolidating ? 700 : 400}>
+                      <text x={cx} y={n.y + n.h / 2 + 15} textAnchor="middle" fill={accent ? '#4636B3' : '#54463A'} fontSize="10" fontWeight={accent ? 700 : 400}>
                         {n.type}
                       </text>
                     )}
@@ -187,6 +219,90 @@ export default function KnowledgeGraphWalkthrough({ bullets }: { bullets: string
             </svg>
           </div>
         </div>
+
+        {aligning && aligned && (
+          <div className="mt-4">
+            <p className="text-xs font-semibold text-ink-600">Choose an entity to see how it is matched to schema.org:</p>
+            <ul className="mt-2 flex flex-wrap gap-1.5">
+              {nodes.map((n) => (
+                <li key={n.id}>
+                  <button
+                    type="button"
+                    aria-pressed={n.id === entity}
+                    onClick={() => setEntity(n.id)}
+                    className={`rounded-full border px-3 py-1 text-xs font-semibold transition ${
+                      n.id === entity ? 'border-contrast-600 bg-contrast-300/40 text-ink-900' : 'border-paper-300 bg-paper-50 text-ink-700 hover:border-contrast-600'
+                    }`}
+                  >
+                    {n.label}
+                  </button>
+                </li>
+              ))}
+            </ul>
+            <ol className="mt-4 grid gap-3 md:grid-cols-[1fr_auto_1fr_auto_1fr] md:items-stretch">
+              <li className="rounded-xl border border-paper-200 bg-paper-50 p-3">
+                <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-ink-600">1 · Retrieve candidates</p>
+                <p className="mt-1 text-xs text-ink-600">Embedding search over schema.org</p>
+                <div className="mt-2 flex flex-wrap gap-1">
+                  {aligned.candidates.map((c) => (
+                    <span key={c} className="rounded-md border border-paper-300 bg-white px-2 py-0.5 font-mono text-[11px] text-ink-700">{c}</span>
+                  ))}
+                </div>
+              </li>
+              <ArrowRight aria-hidden="true" className="hidden h-4 w-4 self-center text-ink-400 md:block" />
+              <li className="rounded-xl border border-paper-200 bg-paper-50 p-3">
+                <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-ink-600">2 · Rerank</p>
+                <p className="mt-1 text-xs text-ink-600">Cross-encoder puts the best fit first</p>
+                <ol className="mt-2 space-y-1">
+                  {aligned.reranked.map((c, i) => (
+                    <li key={c} className="flex items-center gap-2 font-mono text-[11px] text-ink-700">
+                      <span className="w-3 text-ink-400">{i + 1}</span>
+                      <span className={i === 0 ? 'font-semibold text-ink-900' : ''}>{c}</span>
+                    </li>
+                  ))}
+                </ol>
+              </li>
+              <ArrowRight aria-hidden="true" className="hidden h-4 w-4 self-center text-ink-400 md:block" />
+              <li className={`rounded-xl border p-3 ${aligned.isNew ? 'border-accent-400/60 bg-accent-300/20' : 'border-contrast-400/60 bg-contrast-300/25'}`}>
+                <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-ink-600">3 · LLM decides</p>
+                <p className="mt-1 text-xs text-ink-600">{aligned.isNew ? 'No term fits, so a new one is created' : 'An existing schema.org term fits'}</p>
+                <p className="mt-2 inline-flex items-center gap-1.5 rounded-md bg-white px-2 py-1 font-mono text-xs font-semibold text-ink-900">
+                  {aligned.isNew ? <Sparkles aria-hidden="true" className="h-3.5 w-3.5 text-accent-600" /> : <Check aria-hidden="true" className="h-3.5 w-3.5 text-contrast-600" />}
+                  {aligned.decision}
+                </p>
+              </li>
+            </ol>
+          </div>
+        )}
+
+        {consolidating && (
+          <div className="mt-4 grid gap-4 md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
+            <div className="rounded-xl border border-paper-200 bg-paper-50 p-3">
+              <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-ink-600">Merge similar new terms</p>
+              <p className="mt-1 text-xs text-ink-600">Terms created in different articles that mean the same thing become one</p>
+              <ul className="mt-3 space-y-3">
+                {merges.map((m) => (
+                  <li key={m.merged} className="flex flex-wrap items-center gap-1.5">
+                    {m.variants.map((v) => (
+                      <span key={v} className="rounded-md border border-paper-300 bg-white px-2 py-0.5 font-mono text-[11px] text-ink-600">{v}</span>
+                    ))}
+                    <ArrowRight aria-hidden="true" className="h-3.5 w-3.5 text-ink-400" />
+                    <span className="rounded-md bg-contrast-600 px-2 py-0.5 font-mono text-[11px] font-semibold text-white">{m.merged}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="rounded-xl border border-paper-200 bg-paper-50 p-3">
+              <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-ink-600">Place in the hierarchy</p>
+              <p className="mt-1 text-xs text-ink-600">Each new term sits under the closest schema.org type</p>
+              <div className="mt-3 font-mono text-[12px] text-ink-700">
+                <p className="font-semibold text-ink-900">Event <span className="font-sans text-[10px] font-normal text-ink-500">schema.org</span></p>
+                <p className="ml-3 border-l border-paper-300 pl-3 pt-1.5">ClinicalTrialLaunch <span className="font-sans text-[10px] text-accent-700">new</span></p>
+                <p className="ml-3 border-l border-paper-300 pl-3 pt-1.5">DiseaseOutbreak <span className="font-sans text-[10px] text-accent-700">new</span></p>
+              </div>
+            </div>
+          </div>
+        )}
 
         {grounding && (
           <div className="mt-4">
