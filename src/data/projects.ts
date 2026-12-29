@@ -222,7 +222,7 @@ export const projects: Project[] = [
   {
     slug: 'financial-analysis-dashboard',
     title: 'Interactive Tableau Dashboard for Spending Analysis',
-    priority: 60,
+    priority: 80,
     summary:
       'An interactive Tableau dashboard that shows where the money goes when living in Brussels, Barcelona and Paris over a two-year master’s programme, built from my own spending data.',
     meta: [],
@@ -271,7 +271,7 @@ export const projects: Project[] = [
   {
     slug: 'postgresql-dna-extension',
     title: 'PostgreSQL Extension for DNA Analysis',
-    priority: 70,
+    priority: 100,
     summary:
       'A PostgreSQL extension in C that adds DNA data types and a custom index, so pattern searches over millions of sequences run inside the database in milliseconds.',
     meta: [],
@@ -428,7 +428,7 @@ export const projects: Project[] = [
   {
     slug: 'nftm-maze-bdrp',
     title: 'Deep Learning Path Planning with Memory, Outperforming Q-Learning',
-    priority: 90,
+    priority: 70,
     summary:
       'A neural network that learns a map’s “landscape” and guides an agent downhill to any goal, with a memory that stops it going in circles. It reached the goal in all 90 test scenarios.',
     meta: [],
@@ -484,7 +484,7 @@ export const projects: Project[] = [
   {
     slug: 'massive-graph-embeddings',
     title: 'Comparing Graph Embeddings and GNNs for Node Classification and Link Prediction',
-    priority: 100,
+    priority: 90,
     summary:
       'When do connections tell you more than content? A comparison of classical, shallow and neural graph methods on a citation network and a social network of 32,000 Twitch streamers.',
     meta: [],
@@ -680,7 +680,7 @@ export const projects: Project[] = [
   {
     slug: 'citus-database-benchmarks',
     title: 'Query Optimisation and Airflow ETL on Distributed PostgreSQL (Citus)',
-    priority: 80,
+    priority: 60,
     summary:
       'Two industry-standard benchmarks on Citus, the distributed version of PostgreSQL. The slowest analytical queries were rewritten to run 77% to 99.9% faster, and a full ETL pipeline loads the warehouse with Airflow.',
     meta: [],
