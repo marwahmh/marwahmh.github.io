@@ -40,7 +40,7 @@ export function TextToGraphPreview() {
       aria-label="News article text flowing into an extracted knowledge graph"
       className="grid h-full min-h-0 grid-cols-[minmax(0,0.9fr)_auto_minmax(0,1.2fr)] grid-rows-[minmax(0,1fr)] items-center gap-2 overflow-hidden bg-white p-3 sm:gap-4 sm:p-5"
     >
-      <div className="flex h-[84%] min-h-0 min-w-0 flex-col justify-start overflow-hidden rounded-2xl border border-paper-200 bg-paper-100/95 p-2 shadow-md sm:p-4">
+      <div className="flex max-h-[84%] min-h-0 min-w-0 flex-col self-center overflow-hidden rounded-2xl border border-paper-200 bg-paper-100/95 p-2 shadow-md sm:p-4">
         <span className="text-[9px] font-bold uppercase tracking-[0.16em] text-accent-700 sm:text-[10px]">
           Article excerpt
         </span>

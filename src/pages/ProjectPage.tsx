@@ -140,7 +140,7 @@ export default function ProjectPage() {
         </div>
 
         <p className="mt-4 max-w-3xl text-lg leading-relaxed text-ink-700 sm:mt-5">{project.summary}</p>
-        <p className="mt-3 text-sm text-ink-600">{project.meta.join(' · ')}</p>
+        {project.meta.length > 0 && <p className="mt-3 text-sm text-ink-600">{project.meta.join(' · ')}</p>}
 
         {project.links && (
           <ul className="mt-5 flex flex-wrap gap-2" aria-label="Project links">
