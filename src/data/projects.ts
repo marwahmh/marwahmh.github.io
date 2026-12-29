@@ -146,6 +146,8 @@ export const projects: Project[] = [
       },
       {
         heading: 'Model comparison',
+        content:
+          'After exploring the data, I built the CNN experiments: EfficientNetV2 and ConvNeXt with staged fine-tuning, cross-validation and test-time augmentation.',
         table: {
           columns: ['Model', 'Test accuracy', 'Trainable parameters'],
           rows: [
@@ -172,12 +174,7 @@ export const projects: Project[] = [
       {
         heading: 'What did not work',
         content:
-          'Further self-supervised training on unlabelled bird photos lowered test accuracy to 86.5%, most likely because the model forgot useful general features. Validation scores were also optimistic (99.5% against 90.5% on the test set), so we compared models on test results.',
-      },
-      {
-        heading: 'My part',
-        content:
-          'I explored the data, built the CNN experiments (EfficientNetV2 and ConvNeXt, with staged fine-tuning, cross-validation and test-time augmentation) and ran the self-supervised DINO experiments on a SLURM cluster.',
+          'Further self-supervised training on unlabelled bird photos, which I ran on a SLURM cluster, lowered test accuracy to 86.5%, most likely because the model forgot useful general features. Validation scores were also optimistic (99.5% against 90.5% on the test set), so we compared models on test results.',
       },
     ],
     stack: ['Computer Vision', 'PyTorch', 'DINOv2', 'ConvNeXt', 'YOLOv8', 'Transfer Learning', 'SLURM'],
@@ -301,12 +298,7 @@ export const projects: Project[] = [
       {
         heading: 'Engineering details',
         content:
-          'Bases are packed into 2 bits (4 bits for patterns, to cover the IUPAC wildcard codes), and comparisons work on whole bytes with memcmp instead of looping over characters. The index groups equality and prefix checks to avoid repeated work while walking the tree.',
-      },
-      {
-        heading: 'My part',
-        content:
-          'I implemented the qkmer pattern type, the function that generates k-mers from a DNA sequence as a set of rows, and length limits on types such as dna(10).',
+          'Bases are packed into 2 bits (4 bits for patterns, to cover the IUPAC wildcard codes), and comparisons work on whole bytes with memcmp instead of looping over characters. The index groups equality and prefix checks to avoid repeated work while walking the tree. I implemented the qkmer pattern type, the function that turns a DNA sequence into a set of k-mer rows, and length limits on types such as dna(10).',
       },
     ],
     stack: ['C', 'PostgreSQL', 'SQL', 'SP-GiST Indexing', 'Bioinformatics'],
@@ -338,6 +330,8 @@ export const projects: Project[] = [
       },
       {
         heading: 'Pipeline, zone by zone',
+        content:
+          'I built the Erasmus and UK scholarship flows from LLM extraction through Spark cleaning to loading, designed the scholarship schema in PostgreSQL and wrote the Airflow DAGs that run them.',
         bullets: [
           'Landing: Airflow jobs collect scholarship pages, alumni profiles and CVs, and store the raw files in Amazon S3.',
           'Trusted: PySpark cleans and standardises dates, currencies, countries and study fields. Gemini turns unstructured HTML into structured records, saved as Parquet.',
@@ -351,11 +345,6 @@ export const projects: Project[] = [
           'A Metabase dashboard of scholarships by country, field, level and funding.',
           'Graph queries that suggest mentors and peers with similar profiles.',
         ],
-      },
-      {
-        heading: 'My part',
-        content:
-          'I built the Erasmus and UK scholarship flows from LLM extraction through Spark cleaning to loading, designed the scholarship schema in PostgreSQL, and wrote the Airflow DAGs that run these flows.',
       },
       {
         heading: 'Beyond the code',
@@ -658,6 +647,8 @@ export const projects: Project[] = [
           'Features: centrality measures, subtree and neighbourhood statistics, and language family and word order.',
           'Validation: all nodes of a sentence, and its translations in other languages, stay in the same fold to prevent leakage.',
           'Tuning: Optuna for LightGBM and XGBoost, after removing highly correlated features.',
+          'Random forests: I sampled by whole sentence and trained separate models per language group.',
+          'Shape matching: I also tested finding trees with the same shape in the training data and copying their root.',
         ],
       },
       {
@@ -680,11 +671,6 @@ export const projects: Project[] = [
         heading: 'The Japanese puzzle',
         content:
           'Japanese was the hardest language by far. Plotting its trees showed that roots often sit near the edge rather than the centre, so we designed a feature that measures how many leaves surround a node. It separated Japanese roots better than the standard centrality measures.',
-      },
-      {
-        heading: 'My part',
-        content:
-          'I built the random forest experiments, including sampling by whole sentence and separate models per language group, and tested a different idea: finding trees with the same shape in the training data and copying their root.',
       },
     ],
     stack: ['Python', 'LightGBM', 'XGBoost', 'scikit-learn', 'Optuna', 'NetworkX'],
@@ -711,7 +697,7 @@ export const projects: Project[] = [
       {
         heading: 'TPC-DS: making analytical queries run, then run fast',
         content:
-          'The benchmark simulates a retailer’s data warehouse. Of its 99 queries, 23 had syntax errors and others failed because Citus does not support some operations on distributed tables. We fixed them by choosing better distribution keys and rewriting joins and roll-ups. Adding indexes barely helped, so we restructured the six slowest queries instead.',
+          'The benchmark simulates a retailer’s data warehouse. Of its 99 queries, 23 had syntax errors and others failed because Citus does not support some operations on distributed tables. We fixed them by choosing better distribution keys and rewriting joins and roll-ups. Adding indexes barely helped, so we restructured the six slowest queries instead. I set up the table distribution, fixed queries that failed on the distributed cluster and worked on the optimised versions.',
         table: {
           columns: ['Query', 'Before', 'After', 'Time saved'],
           rows: [
@@ -736,12 +722,7 @@ export const projects: Project[] = [
       {
         heading: 'TPC-DI: loading a warehouse with Airflow',
         content:
-          'The second benchmark tests data integration. An Airflow DAG loads a brokerage firm’s history from CSV, XML and text files into dimension and fact tables, with validation queries before and after. Throughput fell from 28,800 to 9,300 rows per second as the data grew fivefold. The cause was mostly a single step: converting one large XML file took 77% of the run at the largest scale.',
-      },
-      {
-        heading: 'My part',
-        content:
-          'For TPC-DS, I set up the table distribution, fixed queries that failed on the distributed cluster and worked on the optimised versions. For TPC-DI, I designed the warehouse schema, started the Airflow DAG and wrote the loads for several tables, including companies, financials, holdings and cash balances.',
+          'The second benchmark tests data integration. An Airflow DAG loads a brokerage firm’s history from CSV, XML and text files into dimension and fact tables, with validation queries before and after. Throughput fell from 28,800 to 9,300 rows per second as the data grew fivefold. The cause was mostly a single step: converting one large XML file took 77% of the run at the largest scale. I designed the warehouse schema, started the Airflow DAG and wrote the loads for several tables, including companies, financials, holdings and cash balances.',
       },
     ],
     stack: ['Citus', 'PostgreSQL', 'SQL', 'Airflow', 'Python', 'TPC-DS', 'TPC-DI'],
