@@ -5,7 +5,7 @@ export const profile = {
   name: 'Marwah Sulaiman',
   headline: 'Data Science & Applied AI',
   intro:
-    'MSc Big Data Management & Analytics, Erasmus Mundus Scholar. Building reliable LLM pipelines, knowledge graphs, and data systems.',
+    'From Computer Engineering at AUC to applied AI research, my journey has been shaped by software, data, and large-scale systems. As an Erasmus Mundus Scholar, I studied across France, Belgium, and Spain while developing expertise in machine learning, deep learning, data engineering, and analytics. My master’s thesis at LISN explored AI, knowledge graphs, and trustworthy data extraction. I’m now eager to build practical solutions that turn complex data into meaningful impact.',
   email: 'mailto:marwaslmn99@gmail.com',
   github: 'https://github.com/marwahmh',
   linkedin: 'https://www.linkedin.com/in/marwah-sulaiman',
