@@ -159,7 +159,7 @@ export const projects: Project[] = [
       {
         heading: 'Model comparison',
         content:
-          'After exploring the data, I built the CNN experiments: EfficientNetV2 and ConvNeXt with staged fine-tuning, cross-validation and test-time augmentation.',
+          'We built and compared CNNs (EfficientNetV2 and ConvNeXt), vision transformers (ViT, Swin and a ViT + Swin ensemble) and self-supervised DINOv2 models, using techniques such as staged fine-tuning, cross-validation and test-time augmentation.',
         table: {
           columns: ['Model', 'Test accuracy', 'Trainable parameters'],
           rows: [
@@ -397,6 +397,18 @@ export const projects: Project[] = [
         heading: 'Result',
         content:
           'Text mining with a random forest gave the best result, a 70% F1-score across 12 imbalanced incident types, and won the challenge.',
+      },
+      {
+        heading: 'Compared with SNCB’s own model',
+        table: {
+          columns: ['Model', 'F1-score'],
+          rows: [
+            ['Our winning challenge model', '70%'],
+            ['SNCB’s own published model', '85%'],
+          ],
+          highlightRow: 0,
+          note: 'Not a like-for-like comparison: our model used only the event codes provided in the challenge, while SNCB’s model is likely built on different, richer historical data.',
+        },
       },
       {
         heading: 'What I learned',
