@@ -1,11 +1,15 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
-import { ArrowLeft, ArrowUpRight, Expand, FileText, Github, Globe } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight, ChartBar, Expand, FileText, Github, Globe, Table2 } from 'lucide-react';
 import { projects } from '@/data/projects';
 import type { Project, ProjectLink, ProjectSection } from '@/data/projects';
 import { ProjectVisual } from '@/components/Projects';
 import { TechnologyStack } from '@/components/TechnologyStack';
 import { profile } from '@/data/profile';
+import ResultsChart from '@/components/ResultsChart';
+import { chartableColumns } from '@/lib/chartData';
+import KnowledgeGraphWalkthrough from '@/components/demos/KnowledgeGraphWalkthrough';
+import RailwayLanesDemo from '@/components/demos/RailwayLanesDemo';
 
 const allProjects: Project[] = [...projects].sort(
   (a, b) => (b.priority ?? 0) - (a.priority ?? 0),
@@ -17,9 +21,9 @@ const linkIcons: Record<ProjectLink['kind'], typeof Github> = {
   demo: Globe,
 };
 
-function SectionTable({ heading, table }: { heading: string; table: NonNullable<ProjectSection['table']> }) {
+function DataTable({ heading, table, hidden }: { heading: string; table: NonNullable<ProjectSection['table']>; hidden?: boolean }) {
   return (
-    <div className="mt-4">
+    <div className={hidden ? 'sr-only' : undefined}>
       {/* Tables are sized to fit a 390 px screen; scrolling is only a fallback for very narrow ones. */}
       <div
         className="overflow-x-auto rounded-xl border border-paper-200 bg-white"
@@ -74,9 +78,49 @@ function SectionTable({ heading, table }: { heading: string; table: NonNullable<
           </tbody>
         </table>
       </div>
+    </div>
+  );
+}
+
+function SectionTable({ heading, table }: { heading: string; table: NonNullable<ProjectSection['table']> }) {
+  const canChart = chartableColumns(table).length > 0;
+  const [view, setView] = useState<'chart' | 'table'>(canChart ? 'chart' : 'table');
+
+  return (
+    <div className="mt-4">
+      {canChart && (
+        <div role="group" aria-label={`${heading}: view`} className="mb-2 flex justify-end gap-1">
+          {(['chart', 'table'] as const).map((option) => {
+            const Icon = option === 'chart' ? ChartBar : Table2;
+            return (
+              <button
+                key={option}
+                type="button"
+                aria-pressed={view === option}
+                onClick={() => setView(option)}
+                className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold transition ${
+                  view === option ? 'bg-ink-900 text-paper-50' : 'text-ink-600 hover:text-ink-900'
+                }`}
+              >
+                <Icon aria-hidden="true" className="h-3.5 w-3.5" />
+                {option === 'chart' ? 'Chart' : 'Table'}
+              </button>
+            );
+          })}
+        </div>
+      )}
+      {view === 'chart' && <ResultsChart table={table} heading={heading} />}
+      <DataTable heading={heading} table={table} hidden={view === 'chart'} />
       {table.note && <p className="mt-2 text-sm leading-relaxed text-ink-600">{table.note}</p>}
     </div>
   );
+}
+
+function SectionDemo({ section }: { section: ProjectSection }) {
+  const bullets = section.bullets ?? [];
+  if (section.demo === 'kg-pipeline') return <KnowledgeGraphWalkthrough bullets={bullets} />;
+  if (section.demo === 'railway-lanes') return <RailwayLanesDemo bullets={bullets} />;
+  return null;
 }
 
 function FullSizeLink({ href }: { href: string }) {
@@ -214,7 +258,8 @@ export default function ProjectPage() {
               <section key={section.heading}>
                 <h2 className="font-display text-xl font-semibold text-ink-900">{section.heading}</h2>
                 {section.content && <p className="mt-2 leading-relaxed text-ink-600">{section.content}</p>}
-                {section.bullets && (
+                {section.demo && <SectionDemo section={section} />}
+                {section.bullets && !section.demo && (
                   <ul className="mt-3 list-disc space-y-2 pl-5 leading-relaxed text-ink-600 marker:text-accent-500">
                     {section.bullets.map((bullet) => (
                       <li key={bullet}>{bullet}</li>
