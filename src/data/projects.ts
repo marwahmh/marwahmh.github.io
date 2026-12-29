@@ -58,7 +58,7 @@ export interface Project {
 export const projects: Project[] = [
   {
     slug: 'kg-llm-extraction',
-    title: 'Extracting Knowledge Graphs from News with LLMs',
+    title: 'LLM Pipeline for Ontology-Aligned Knowledge Graphs from News',
     priority: 100,
     summary:
       'An LLM pipeline that turns news articles into knowledge graphs for fact-checking, with every fact traced back to a sentence in the source. The best model recovered 82% of reference facts.',
@@ -128,7 +128,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'bird-classification',
-    title: 'Fine-Grained Bird Classification from Few Images',
+    title: 'Fine-Grained Bird Classification with Self-Supervised Vision Models',
     priority: 95,
     summary:
       'Telling apart 20 bird species, some nearly identical, from about 54 training images each. Comparing five architectures led to a DINOv2 ensemble with 90.5% test accuracy.',
@@ -211,7 +211,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'financial-analysis-dashboard',
-    title: 'Personal Spending Dashboard in Tableau',
+    title: 'Interactive Tableau Dashboard for Multi-City Spending Analysis',
     priority: 90,
     summary:
       'An interactive Tableau dashboard that shows where the money goes when living in Brussels, Barcelona and Paris over a two-year master’s programme, built from my own spending data.',
@@ -265,7 +265,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'postgresql-dna-extension',
-    title: 'PostgreSQL Extension for Fast DNA Search',
+    title: 'PostgreSQL Extension in C with a Custom SP-GiST Index for DNA Search',
     priority: 89,
     summary:
       'A PostgreSQL extension in C that adds DNA data types and a custom index, so pattern searches over millions of sequences run inside the database in milliseconds.',
@@ -320,7 +320,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'scholamigo',
-    title: 'ScholAmigo: Data Platform for Scholarship Search',
+    title: 'ScholAmigo: ELT Platform with LLM Extraction and Semantic CV Matching',
     priority: 88,
     summary:
       'An end-to-end data platform that collects scattered scholarship data, cleans it with Spark and LLMs, and serves search, CV matching and analytics.',
@@ -376,7 +376,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'data-mining-when-machines-talk',
-    title: 'Railway Incident Prediction: 1st Place, SNCB Challenge',
+    title: 'Predicting Railway Incidents from Train Event Logs: 1st Place, SNCB Challenge',
     priority: 87,
     summary:
       'Predicting the type of a train incident from the event codes the vehicle sends around it. Winning project of a data mining challenge with SNCB, the Belgian national railway company.',
@@ -432,7 +432,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'nftm-maze-bdrp',
-    title: 'Neural Path Planning with Memory on 2D Maps',
+    title: 'Learned Energy Fields with Memory for Goal-Agnostic Path Planning',
     priority: 86,
     summary:
       'A neural network that learns a map’s “landscape” and guides an agent downhill to any goal, with a memory that stops it going in circles. It reached the goal in all 90 test scenarios.',
@@ -489,7 +489,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'massive-graph-embeddings',
-    title: 'Graph Learning on Citation and Social Networks',
+    title: 'Graph Neural Networks vs Graph Embeddings on Citation and Social Networks',
     priority: 79,
     summary:
       'When do connections tell you more than content? A comparison of classical, shallow and neural graph methods on a citation network and a social network of 32,000 Twitch streamers.',
@@ -548,7 +548,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'academic-publications-knowledge-graph',
-    title: 'RDF Knowledge Graph of Academic Publications',
+    title: 'Ontology Design and RDF Knowledge Graph for Academic Publishing',
     priority: 78,
     summary:
       'An ontology and RDF knowledge graph linking papers, authors, reviewers and venues, so that questions like “who reviewed a co-author’s paper?” become a single query.',
@@ -588,7 +588,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'nutri-score-classification',
-    title: 'Adding Environmental Impact to the Nutri-Score',
+    title: 'Extending the Nutri-Score with Environmental Impact Using MCDA and ML',
     priority: 77,
     summary:
       'What happens to a food’s A to E grade when environmental impact counts too? Three decision models compared with the official Nutri-Score on 287 real products.',
@@ -637,7 +637,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'root-node-prediction',
-    title: 'Predicting Sentence Roots from Syntax Tree Shape',
+    title: 'Predicting Syntactic Roots from Graph Features in Multilingual Dependency Trees',
     summary:
       'Finding the main word of a sentence from the shape of its syntax tree alone, without seeing any words, across 21 languages.',
     meta: ['Universitat Politècnica de Catalunya, Kaggle challenge', '2025', 'Team of 2'],
@@ -698,7 +698,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'citus-database-benchmarks',
-    title: 'Query Tuning and ETL on Distributed PostgreSQL',
+    title: 'Query Optimisation and Airflow ETL on Distributed PostgreSQL (Citus)',
     summary:
       'Two industry-standard benchmarks on Citus, the distributed version of PostgreSQL. We rewrote the slowest analytical queries to run 77% to 99.9% faster and built a full ETL pipeline in Airflow.',
     meta: ['Université Libre de Bruxelles', '2024', 'Team of 4'],
@@ -757,7 +757,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'ycsb-document-database-benchmarks',
-    title: 'Benchmarking Document Databases: CouchDB vs Couchbase',
+    title: 'YCSB Benchmarking of CouchDB and Couchbase for a Booking Platform',
     summary:
       'Which document database suits a booking platform? We tested CouchDB and Couchbase under six workloads, after updating an outdated CouchDB connector to work with the current benchmark.',
     meta: ['Université Libre de Bruxelles', '2024', 'Team of 4'],
@@ -813,7 +813,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'visualizations-diary',
-    title: 'Visualisation Diary: Reviewing Everyday Charts',
+    title: 'Visualisation Diary: Design Critiques of Real-World Charts and Dashboards',
     priority: 1,
     summary:
       'Thirteen charts, maps and dashboards met in daily life, each analysed for what works, what misleads and how to improve it.',
