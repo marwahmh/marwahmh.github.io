@@ -9,10 +9,10 @@ export default {
       },
       colors: {
         paper: {
-          50: '#FBF9F4',
-          100: '#F5F1E9',
-          200: '#E5DED2',
-          300: '#D4C8B8',
+          50: '#FCF7F5',
+          100: '#F7EFEC',
+          200: '#EADDD8',
+          300: '#DCC8C1',
         },
         rosewash: '#FAF3F1',
         ink: {

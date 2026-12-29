@@ -74,11 +74,11 @@ export function TextToGraphPreview() {
           <text x="331" y="43" textAnchor="middle" fill="#54463A" fontSize="14" fontWeight="700">Ebola outbreak</text>
           <text x="331" y="62" textAnchor="middle" fill="#54463A" fontSize="10">DiseaseOutbreak</text>
 
-          <rect x="255" y="107" width="165" height="58" rx="12" fill="#F5F1E9" stroke="#376966" />
+          <rect x="255" y="107" width="165" height="58" rx="12" fill="#F7EFEC" stroke="#376966" />
           <text x="337" y="132" textAnchor="middle" fill="#54463A" fontSize="13" fontWeight="700">DR Congo</text>
           <text x="337" y="151" textAnchor="middle" fill="#54463A" fontSize="10">Country</text>
 
-          <rect x="10" y="188" width="138" height="56" rx="12" fill="#F5F1E9" stroke="#376966" />
+          <rect x="10" y="188" width="138" height="56" rx="12" fill="#F7EFEC" stroke="#376966" />
           <text x="79" y="212" textAnchor="middle" fill="#54463A" fontSize="13" fontWeight="700">WHO</text>
           <text x="79" y="231" textAnchor="middle" fill="#54463A" fontSize="10">Organization</text>
 
@@ -178,7 +178,7 @@ function ProjectCard({ item, eager }: { item: PortfolioProject; eager: boolean }
       <div className="relative aspect-[1.65] w-full overflow-hidden bg-white" aria-hidden="true">
         <ProjectVisual project={item} eager={eager} decorative padding="p-3" />
       </div>
-      <div className="flex flex-1 flex-col bg-[linear-gradient(135deg,rgba(245,241,233,0.96),rgba(240,184,184,0.10)_58%,rgba(162,174,157,0.16))] p-5">
+      <div className="flex flex-1 flex-col bg-[linear-gradient(135deg,rgba(247,239,236,0.96),rgba(240,184,184,0.10)_58%,rgba(162,174,157,0.16))] p-5">
         <div className="flex items-start justify-between gap-3">
           <h3 id={titleId} className="font-display text-xl font-semibold leading-snug text-ink-900">
             {item.title}

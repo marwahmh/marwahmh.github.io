@@ -40,7 +40,7 @@ export default function RailwayApproachesDiagram() {
       </defs>
 
       {/* Input */}
-      <rect x="16" y="148" width="140" height="140" rx="14" fill="#F5F1E9" stroke="#54463A" strokeWidth="1.5" />
+      <rect x="16" y="148" width="140" height="140" rx="14" fill="#F7EFEC" stroke="#54463A" strokeWidth="1.5" />
       <text x="86" y="196" textAnchor="middle" fill="#30261f" fontSize="19" fontWeight="700">Train event</text>
       <text x="86" y="220" textAnchor="middle" fill="#30261f" fontSize="19" fontWeight="700">sequences</text>
       <text x="86" y="248" textAnchor="middle" fill="#54463A" fontSize="13">codes logged around</text>
@@ -76,7 +76,7 @@ export default function RailwayApproachesDiagram() {
               strokeWidth="1.5"
             />
             <circle cx="236" cy={top + 30} r="13" fill={style.badge} />
-            <text x="236" y={top + 35} textAnchor="middle" fill="#FBF9F4" fontSize="14" fontWeight="700">
+            <text x="236" y={top + 35} textAnchor="middle" fill="#FCF7F5" fontSize="14" fontWeight="700">
               {index + 1}
             </text>
             <text x="258" y={top + 37} fill="#30261f" fontSize="20" fontWeight="700">{lane.title}</text>
@@ -91,10 +91,10 @@ export default function RailwayApproachesDiagram() {
 
       {/* Output */}
       <rect x="564" y="148" width="140" height="140" rx="14" fill="#30261f" />
-      <text x="634" y="196" textAnchor="middle" fill="#FBF9F4" fontSize="18" fontWeight="700">Predicted</text>
-      <text x="634" y="219" textAnchor="middle" fill="#FBF9F4" fontSize="18" fontWeight="700">incident type</text>
-      <text x="634" y="248" textAnchor="middle" fill="#E5DED2" fontSize="13">approaches compared</text>
-      <text x="634" y="266" textAnchor="middle" fill="#E5DED2" fontSize="13">on F1-score</text>
+      <text x="634" y="196" textAnchor="middle" fill="#FCF7F5" fontSize="18" fontWeight="700">Predicted</text>
+      <text x="634" y="219" textAnchor="middle" fill="#FCF7F5" fontSize="18" fontWeight="700">incident type</text>
+      <text x="634" y="248" textAnchor="middle" fill="#EADDD8" fontSize="13">approaches compared</text>
+      <text x="634" y="266" textAnchor="middle" fill="#EADDD8" fontSize="13">on F1-score</text>
     </svg>
   );
 }
