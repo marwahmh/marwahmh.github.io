@@ -1,9 +1,9 @@
 import { useEffect } from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
-import { ArrowLeft, ArrowUpRight, FileText, Github, Globe } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight, Expand, FileText, Github, Globe } from 'lucide-react';
 import { projects } from '@/data/projects';
 import type { Project, ProjectLink, ProjectSection } from '@/data/projects';
-import { BirdClassificationPreview, PlaceholderArt, TextToGraphPreview } from '@/components/Projects';
+import { ProjectVisual } from '@/components/Projects';
 import { TechnologyStack } from '@/components/TechnologyStack';
 import { profile } from '@/data/profile';
 
@@ -20,12 +20,23 @@ const linkIcons: Record<ProjectLink['kind'], typeof Github> = {
 function SectionTable({ heading, table }: { heading: string; table: NonNullable<ProjectSection['table']> }) {
   return (
     <div className="mt-4">
-      <div className="overflow-x-auto rounded-xl border border-paper-200 bg-white">
-        <table className="w-full border-collapse text-left text-sm" aria-label={heading}>
+      {/* Tables are sized to fit a 390 px screen; scrolling is only a fallback for very narrow ones. */}
+      <div
+        className="overflow-x-auto rounded-xl border border-paper-200 bg-white"
+        tabIndex={0}
+        role="region"
+        aria-label={`${heading} table`}
+      >
+        <table className="w-full border-collapse text-left text-[13px] sm:text-sm">
+          <caption className="sr-only">{heading}</caption>
           <thead>
-            <tr className="border-b border-paper-200 bg-paper-100/80 text-ink-700">
+            <tr className="border-b border-paper-200 bg-paper-100/80 align-bottom text-ink-700">
               {table.columns.map((column, index) => (
-                <th key={column} scope="col" className={`px-3 py-2.5 font-semibold sm:px-4 ${index > 0 ? 'text-right' : ''}`}>
+                <th
+                  key={column}
+                  scope="col"
+                  className={`px-2.5 py-2 font-semibold leading-snug sm:px-4 sm:py-2.5 ${index > 0 ? 'text-right' : 'text-left'}`}
+                >
                   {column}
                 </th>
               ))}
@@ -39,18 +50,46 @@ function SectionTable({ heading, table }: { heading: string; table: NonNullable<
                   rowIndex === table.highlightRow ? 'bg-sage/20 font-semibold text-ink-900' : 'text-ink-600'
                 }`}
               >
-                {row.map((cell, index) => (
-                  <td key={table.columns[index]} className={`px-3 py-2.5 sm:px-4 ${index > 0 ? 'text-right tabular-nums' : ''}`}>
-                    {cell}
-                  </td>
-                ))}
+                {row.map((cell, index) =>
+                  index === 0 ? (
+                    <th
+                      key={table.columns[index]}
+                      scope="row"
+                      style={{ fontWeight: 'inherit' }}
+                      className="px-2.5 py-2 text-left leading-snug sm:px-4 sm:py-2.5"
+                    >
+                      {cell}
+                    </th>
+                  ) : (
+                    <td
+                      key={table.columns[index]}
+                      className="whitespace-nowrap px-2.5 py-2 text-right tabular-nums sm:px-4 sm:py-2.5"
+                    >
+                      {cell}
+                    </td>
+                  ),
+                )}
               </tr>
             ))}
           </tbody>
         </table>
       </div>
-      {table.note && <p className="mt-2 text-sm leading-relaxed text-ink-500">{table.note}</p>}
+      {table.note && <p className="mt-2 text-sm leading-relaxed text-ink-600">{table.note}</p>}
     </div>
+  );
+}
+
+function FullSizeLink({ href }: { href: string }) {
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noreferrer"
+      className="inline-flex items-center gap-1.5 rounded text-xs font-semibold text-accent-600 underline-offset-2 hover:text-accent-700 hover:underline"
+    >
+      <Expand aria-hidden="true" className="h-3.5 w-3.5" />
+      Open full size<span className="sr-only"> image (opens in a new tab)</span>
+    </a>
   );
 }
 
@@ -75,11 +114,10 @@ export default function ProjectPage() {
 
   const projectIndex = allProjects.findIndex((item) => item.slug === project.slug);
   const next = allProjects[(projectIndex + 1) % allProjects.length];
-  const isTextToGraph = 'visualization' in project && project.visualization === 'text-to-graph';
-  const isBirdClassification = 'visualization' in project && project.visualization === 'bird-classification';
+  const showsImageFile = !project.visualization && Boolean(project.image);
 
   return (
-    <article className="pb-20 pt-36 sm:pt-32">
+    <article className="pb-20 pt-24 sm:pt-32">
       <div className="container-site animate-fade-in">
         <Link
           to="/"
@@ -90,74 +128,88 @@ export default function ProjectPage() {
           Back to projects
         </Link>
 
-        <div className="mt-8 flex items-start justify-between gap-5">
-          <h1 className="max-w-3xl font-display text-4xl font-medium tracking-tight text-ink-900 sm:text-5xl">
+        <div className="mt-6 flex items-start justify-between gap-5 sm:mt-8">
+          <h1 className="max-w-3xl font-display text-[2rem] font-medium leading-tight tracking-tight text-ink-900 sm:text-5xl">
             {project.title}
           </h1>
-          {'mark' in project && project.mark && (
-            <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-xl border border-paper-200 bg-white p-2 shadow-sm">
+          {project.mark && (
+            <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl border border-paper-200 bg-white p-2 shadow-sm sm:h-16 sm:w-16">
               <img src={project.mark.src} alt={project.mark.alt} className="h-full w-full object-contain" />
             </span>
           )}
         </div>
 
-        <p className="mt-5 max-w-3xl text-lg leading-relaxed text-ink-700">{project.summary}</p>
-        <p className="mt-3 text-sm text-ink-500">{project.meta.join(' · ')}</p>
+        <p className="mt-4 max-w-3xl text-lg leading-relaxed text-ink-700 sm:mt-5">{project.summary}</p>
+        <p className="mt-3 text-sm text-ink-600">{project.meta.join(' · ')}</p>
+
+        {project.links && (
+          <ul className="mt-5 flex flex-wrap gap-2" aria-label="Project links">
+            {project.links.map((link) => {
+              const Icon = linkIcons[link.kind];
+              return (
+                <li key={link.href}>
+                  <a
+                    href={link.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex min-h-[2.5rem] items-center gap-2 rounded-full border border-paper-300 bg-paper-100/75 px-4 py-2 text-sm font-semibold text-ink-700 transition hover:border-contrast-600 hover:text-contrast-700"
+                  >
+                    <Icon aria-hidden="true" className="h-4 w-4 shrink-0" />
+                    {link.label}
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        )}
 
         <dl
-          className={`mt-8 grid gap-x-8 gap-y-6 border-y border-paper-300 py-6 sm:grid-cols-2 ${
+          className={`mt-7 grid grid-cols-2 gap-x-6 gap-y-5 border-y border-paper-300 py-5 sm:gap-x-8 sm:py-6 ${
             project.highlights.length === 4 ? 'lg:grid-cols-4' : project.highlights.length === 3 ? 'lg:grid-cols-3' : ''
           }`}
         >
           {project.highlights.map((highlight) => (
             <div key={highlight.label} className="flex flex-col-reverse justify-end">
               <dt className="mt-1 text-sm leading-snug text-ink-600">{highlight.label}</dt>
-              <dd className="font-display text-3xl font-medium tracking-tight text-contrast-700">{highlight.value}</dd>
+              <dd className="font-display text-2xl font-medium tracking-tight text-contrast-700 sm:text-3xl">
+                {highlight.value}
+              </dd>
             </div>
           ))}
         </dl>
 
-        {/* Hero visual */}
-        <div className="relative mt-8 aspect-video w-full overflow-hidden rounded-3xl border border-paper-200 bg-white shadow-md">
-          {isTextToGraph ? (
-            <TextToGraphPreview />
-          ) : isBirdClassification && project.image ? (
-            <BirdClassificationPreview image={project.image} />
-          ) : project.image ? (
-            <img
-              src={project.image}
-              alt={project.imageAlt ?? project.title}
-              className={`h-full w-full ${
-                project.imageFit === 'contain' ? 'object-contain p-4' : 'object-cover'
-              }`}
-            />
-          ) : (
-            <PlaceholderArt title={project.title} />
-          )}
+        {/* Main figure */}
+        <div className="relative mt-7 aspect-video w-full overflow-hidden rounded-2xl border border-paper-200 bg-white shadow-md sm:mt-8 sm:rounded-3xl">
+          <ProjectVisual project={project} eager decorative={false} padding="p-2 sm:p-4" />
         </div>
 
-        {project.imageCredits && (
-          <div className="mt-3 flex flex-wrap justify-end gap-x-2 gap-y-1 text-xs text-ink-500">
-            {project.imageCredits.map((credit) => (
-              <span key={credit.href}>
-                <a href={credit.href} target="_blank" rel="noreferrer" className="underline underline-offset-2">
-                  {credit.label}
-                </a>
-                {credit.license && credit.licenseHref && (
-                  <>
-                    {' · '}
-                    <a href={credit.licenseHref} target="_blank" rel="noreferrer" className="underline underline-offset-2">
-                      {credit.license}
+        {(showsImageFile || project.imageCredits) && (
+          <div className="mt-2.5 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-xs text-ink-600">
+            {showsImageFile ? <FullSizeLink href={project.image} /> : <span />}
+            {project.imageCredits && (
+              <div className="flex flex-wrap justify-end gap-x-2 gap-y-1">
+                {project.imageCredits.map((credit) => (
+                  <span key={credit.href}>
+                    <a href={credit.href} target="_blank" rel="noreferrer" className="underline underline-offset-2">
+                      {credit.label}
                     </a>
-                  </>
-                )}
-              </span>
-            ))}
+                    {credit.license && credit.licenseHref && (
+                      <>
+                        {' · '}
+                        <a href={credit.licenseHref} target="_blank" rel="noreferrer" className="underline underline-offset-2">
+                          {credit.license}
+                        </a>
+                      </>
+                    )}
+                  </span>
+                ))}
+              </div>
+            )}
           </div>
         )}
 
-        <div className="mt-10 grid gap-10 md:grid-cols-[minmax(0,1fr)_220px]">
-          <div className="min-w-0 space-y-10">
+        <div className="mt-8 grid gap-10 sm:mt-10 md:grid-cols-[minmax(0,1fr)_220px]">
+          <div className="min-w-0 max-w-3xl space-y-9">
             {project.sections.map((section) => (
               <section key={section.heading}>
                 <h2 className="font-display text-xl font-semibold text-ink-900">{section.heading}</h2>
@@ -173,59 +225,40 @@ export default function ProjectPage() {
               </section>
             ))}
             {project.detailImage && (
-              <figure className="overflow-hidden rounded-3xl border border-paper-200 bg-paper-100 shadow-sm">
+              <figure className="overflow-hidden rounded-2xl border border-paper-200 bg-paper-100 shadow-sm sm:rounded-3xl">
                 <img
                   src={project.detailImage.src}
                   alt={project.detailImage.alt}
-                  className="block h-auto w-full"
+                  loading="lazy"
+                  decoding="async"
+                  className="block h-auto w-full bg-white"
                 />
-                <figcaption className="border-t border-paper-200 px-5 py-3 text-sm text-ink-600">
-                  {project.detailImage.caption}
+                <figcaption className="flex flex-col gap-2 border-t border-paper-200 px-5 py-3 text-sm text-ink-600 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
+                  <span>{project.detailImage.caption}</span>
+                  <span className="shrink-0">
+                    <FullSizeLink href={project.detailImage.src} />
+                  </span>
                 </figcaption>
               </figure>
             )}
           </div>
 
-          <aside className="space-y-6 md:border-l md:border-paper-200 md:pl-6">
-            <div>
-              <h2 className="font-sans text-xs font-bold uppercase tracking-widest text-accent-700">Stack</h2>
-              <div className="mt-3">
-                <TechnologyStack items={project.stack} />
-              </div>
+          <aside className="md:border-l md:border-paper-200 md:pl-6">
+            <h2 className="font-sans text-xs font-bold uppercase tracking-widest text-accent-700">Stack</h2>
+            <div className="mt-3">
+              <TechnologyStack items={project.stack} />
             </div>
-
-            {project.links && (
-              <div>
-                <h2 className="font-sans text-xs font-bold uppercase tracking-widest text-accent-700">Links</h2>
-                <div className="mt-3 flex flex-col items-start gap-2">
-                  {project.links.map((link) => {
-                    const Icon = linkIcons[link.kind];
-                    return (
-                      <a
-                        key={link.href}
-                        href={link.href}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="inline-flex items-start gap-2 text-sm font-medium text-accent-600 transition hover:text-accent-700"
-                      >
-                        <Icon aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0" /> {link.label}
-                      </a>
-                    );
-                  })}
-                </div>
-              </div>
-            )}
           </aside>
         </div>
 
-        <div className="mt-16 flex flex-col gap-3 rounded-3xl border border-paper-200 bg-paper-100/70 p-6 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-14 flex flex-col gap-3 rounded-3xl border border-paper-200 bg-paper-100/70 p-6 sm:mt-16 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <p className="font-sans text-[11px] font-bold uppercase tracking-widest text-accent-700">Next project</p>
             <p className="mt-1 font-display font-semibold text-ink-900">{next.title}</p>
           </div>
           <Link to={`/projects/${next.slug}`} className="btn-primary shrink-0">
             View project
-            <ArrowUpRight className="h-4 w-4" />
+            <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
           </Link>
         </div>
       </div>
