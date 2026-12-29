@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { projects, type Project } from '@/data/projects';
 import RailwayApproachesDiagram from '@/components/RailwayApproachesDiagram';
 import RailwayPhotoCover from '@/components/RailwayPhotoCover';
+import KnowledgeGraphCover from '@/components/KnowledgeGraphCover';
 import Reveal from '@/components/Reveal';
 
 type PortfolioProject = Project;
@@ -142,7 +143,7 @@ export function ProjectVisual({
 }) {
   switch (project.visualization) {
     case 'text-to-graph':
-      return <TextToGraphPreview />;
+      return <KnowledgeGraphCover />;
     case 'bird-classification':
       return <BirdClassificationPreview image={project.image} eager={eager} />;
     case 'railway-approaches':
