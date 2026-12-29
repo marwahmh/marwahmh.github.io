@@ -2,7 +2,7 @@ import { useId } from 'react';
 
 /**
  * Cover for the knowledge graph thesis project: a news article flows through the four
- * pipeline stages into a typed knowledge graph whose facts are checked against the text.
+ * pipeline stages into a typed knowledge graph.
  * Generic and illustrative: no specific article or entities.
  */
 const INK = '#0E0E14';
@@ -23,12 +23,12 @@ const nodes: Node[] = [
 ];
 
 const edges = [
-  { from: 'trial', to: 'outbreak', label: 'about', checked: true },
-  { from: 'trial', to: 'drc', label: 'location', checked: true },
-  { from: 'outbreak', to: 'drc', label: 'in', checked: false },
-  { from: 'who', to: 'trial', label: 'announced', checked: true },
-  { from: 'kamba', to: 'trial', label: 'said', checked: false },
-  { from: 'claim', to: 'trial', label: 'about', checked: true },
+  { from: 'trial', to: 'outbreak', label: 'about' },
+  { from: 'trial', to: 'drc', label: 'location' },
+  { from: 'outbreak', to: 'drc', label: 'in' },
+  { from: 'who', to: 'trial', label: 'announced' },
+  { from: 'kamba', to: 'trial', label: 'said' },
+  { from: 'claim', to: 'trial', label: 'about' },
 ];
 
 const stages = ['Extract', 'Align', 'Consolidate', 'Ground'];
@@ -44,7 +44,7 @@ export default function KnowledgeGraphCover() {
     <svg
       viewBox="0 0 720 436"
       role="img"
-      aria-label="A news article passes through four stages (extract, align, consolidate, ground) and becomes a knowledge graph of events, a claim, an organisation, a person and a place, typed with schema.org or new terms, with facts checked against the text"
+      aria-label="A news article passes through four stages (extract, align, consolidate, ground) and becomes a knowledge graph of events, a claim, an organisation, a person and a place, typed with schema.org or new terms"
       className="h-full w-full bg-white"
       preserveAspectRatio="xMidYMid meet"
     >
@@ -127,23 +127,20 @@ export default function KnowledgeGraphCover() {
           return (
             <g key={`${e.from}-${e.to}`}>
               <line x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke="#B9B9C6" strokeWidth="1.6" />
-              {(() => {
-                const textW = e.label.length * 5.4;
-                const pillW = textW + (e.checked ? 30 : 16);
-                const left = mx - pillW / 2;
-                return (
-                  <>
-                    <rect x={left} y={my - 9} width={pillW} height="18" rx="9" fill="#FFFFFF" stroke="#E1E1E8" />
-                    <text x={left + 8} y={my + 3.5} fill={MUTED} fontSize="9.5" fontWeight="600">{e.label}</text>
-                    {e.checked && (
-                      <g>
-                        <circle cx={left + pillW - 11} cy={my} r="6" fill={TEAL} />
-                        <path d={`M${left + pillW - 14} ${my} l2 2.2 l4 -4.4`} fill="none" stroke="#FFFFFF" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-                      </g>
-                    )}
-                  </>
-                );
-              })()}
+              <text
+                x={mx}
+                y={my + 3.5}
+                textAnchor="middle"
+                fill={MUTED}
+                fontSize="10"
+                fontWeight="600"
+                stroke="#FFFFFF"
+                strokeWidth="4"
+                strokeLinejoin="round"
+                paintOrder="stroke"
+              >
+                {e.label}
+              </text>
             </g>
           );
         })}
@@ -162,11 +159,8 @@ export default function KnowledgeGraphCover() {
 
       {/* Legend */}
       <g className="font-sans" fontSize="9.5" fill={MUTED}>
-        <circle cx="384" cy="398" r="6" fill={TEAL} />
-        <path d="M381 398 l2 2.2 l4 -4.4" fill="none" stroke="#FFFFFF" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-        <text x="396" y="401">fact grounded in the article</text>
-        <text x="560" y="401" className="font-mono" fill={INK}>schema.org</text>
-        <text x="624" y="401">aligned types</text>
+        <text x="384" y="401" className="font-mono" fill={INK}>schema.org</text>
+        <text x="448" y="401">aligned types</text>
       </g>
     </svg>
   );
