@@ -8,18 +8,18 @@ export default function Footer() {
       <div className="panel-dark mx-auto max-w-[88rem]">
         <div aria-hidden className="glow -bottom-24 left-1/4 h-80 w-[36rem] bg-accent-400/[0.08]" />
         <div aria-hidden className="glow -right-16 top-0 h-64 w-64 bg-accent-400/[0.08] [animation-delay:-4s]" />
-        <div className="container-site relative py-16 sm:py-24">
+        <div className="container-site relative py-12 sm:py-14">
           <Reveal>
-            <h2 className="font-poster text-4xl font-medium leading-tight tracking-[-0.04em] text-white sm:text-6xl">
+            <h2 className="font-poster text-3xl font-medium leading-tight tracking-[-0.04em] text-white sm:text-5xl">
               Let’s build
               <span className="block">something together</span>
             </h2>
-            <p className="mt-6 max-w-lg text-base leading-relaxed text-paper-300">
+            <p className="mt-4 max-w-lg text-[15px] leading-relaxed text-paper-300">
               I’m open to roles in data science, Applied AI, machine learning, analytics and data engineering, and to research
               collaborations.
             </p>
 
-            <div className="mt-9 flex flex-wrap items-center gap-3">
+            <div className="mt-6 flex flex-wrap items-center gap-3">
               <a
                 href={profile.email}
                 className="group inline-flex items-center gap-2 rounded-full bg-white px-6 py-3.5 font-sans text-sm font-bold text-ink-900 transition duration-300 hover:-translate-y-0.5 hover:bg-accent-400"
@@ -49,7 +49,7 @@ export default function Footer() {
             </div>
           </Reveal>
 
-          <div className="mt-16 flex flex-col gap-2 border-t border-white/10 pt-6 text-xs text-ink-400 sm:flex-row sm:items-center sm:justify-between">
+          <div className="mt-10 flex flex-col gap-2 border-t border-white/10 pt-5 text-xs text-ink-400 sm:flex-row sm:items-center sm:justify-between">
             <p>
               © {new Date().getFullYear()} {profile.name}
             </p>
