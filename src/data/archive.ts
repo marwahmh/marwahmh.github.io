@@ -28,7 +28,7 @@ export const archive: ArchiveEntry[] = [
   {
     slug: 'visualizations-diary',
     title: 'Visualizations Diary',
-    priority: 85,
+    priority: 1,
     summary:
       'A semester-long visual analytics portfolio exploring how interactive and static visualizations communicate data, uncertainty, patterns, and relationships.',
     sections: [
@@ -59,7 +59,7 @@ export const archive: ArchiveEntry[] = [
   {
     slug: 'massive-graph-embeddings',
     title: 'Graph Embeddings and GNNs',
-    priority: 83,
+    priority: 79,
     summary:
       'Compared shallow embeddings and graph neural networks for node classification and link prediction on Twitch and Cora graph datasets.',
     problem:
@@ -78,6 +78,7 @@ export const archive: ArchiveEntry[] = [
   {
     slug: 'data-mining-when-machines-talk',
     title: 'Railway Incident Analysis and Prediction – Winning Team, Belgian Railways Challenge',
+    priority: 87,
     summary:
       'A winning SNCB railway challenge project predicting incident severity and prioritizing maintenance needs with sequence mining and machine-learning models.',
     problem:
@@ -94,6 +95,7 @@ export const archive: ArchiveEntry[] = [
   {
     slug: 'nftm-maze-bdrp',
     title: 'Memory-Guided Neural Navigation in 2D Grids',
+    priority: 86,
     summary:
       'A two-stage research project comparing learned maze imagination and neural potential fields with metadynamic memory for efficient grid navigation.',
     problem:
@@ -112,7 +114,7 @@ export const archive: ArchiveEntry[] = [
   {
     slug: 'scholamigo',
     title: 'ScholAmigo: ELT Pipeline & Scholarship Platform',
-    priority: 84,
+    priority: 88,
     summary:
       'An ELT platform that ingests scholarship and profile data, processes it across Landing, Trusted, and Exploitation zones, and serves search and matching applications.',
     sections: [
@@ -147,7 +149,7 @@ export const archive: ArchiveEntry[] = [
   {
     slug: 'academic-publications-knowledge-graph',
     title: 'Academic Publications Knowledge Graph',
-    priority: 82,
+    priority: 78,
     summary:
       'An RDF knowledge graph modeling academic papers, authors, reviewers, venues, keywords, citations, and review assignments with an ontology and publication data.',
     problem:
@@ -163,7 +165,7 @@ export const archive: ArchiveEntry[] = [
   {
     slug: 'nutri-score-classification',
     title: 'Nutri-Score Classification with MCDA',
-    priority: 81,
+    priority: 77,
     summary:
       'A comparison of ELECTRE TRI multi-criteria decision analysis and machine-learning models for food classification against Nutri-Score labels.',
     problem:
@@ -226,7 +228,7 @@ export const archive: ArchiveEntry[] = [
   {
     slug: 'postgresql-dna-extension',
     title: 'PostgreSQL Extension for DNA Analysis',
-    priority: 80,
+    priority: 89,
     summary:
       'A PostgreSQL extension project for efficient storage and analysis of DNA, k-mer, and q-kmer sequences.',
     problem:
