@@ -2,12 +2,11 @@ import { useEffect } from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
 import { ArrowLeft, ArrowUpRight, FileText, Github, Globe } from 'lucide-react';
 import { projects } from '@/data/projects';
-import { archive, type ArchiveEntry } from '@/data/archive';
 import type { Project } from '@/data/projects';
 import { BirdClassificationPreview, PlaceholderArt, TextToGraphPreview } from '@/components/Projects';
 import { TechnologyStack } from '@/components/TechnologyStack';
 
-const allProjects: (Project | ArchiveEntry)[] = [...projects, ...archive].sort(
+const allProjects: Project[] = [...projects].sort(
   (a, b) => (b.priority ?? 0) - (a.priority ?? 0),
 );
 

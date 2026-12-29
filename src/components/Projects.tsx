@@ -1,10 +1,9 @@
 import { ArrowRight, ArrowUpRight, Eye } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { projects, type Project } from '@/data/projects';
-import { archive, type ArchiveEntry } from '@/data/archive';
 import { TechnologyStack } from '@/components/TechnologyStack';
 
-type PortfolioProject = Project | ArchiveEntry;
+type PortfolioProject = Project;
 
 export function PlaceholderArt({ title }: { title: string }) {
   return (
@@ -193,7 +192,7 @@ function ProjectCard({ item }: { item: PortfolioProject }) {
 }
 
 export default function Projects() {
-  const portfolioProjects: PortfolioProject[] = [...projects, ...archive].sort(
+  const portfolioProjects: PortfolioProject[] = [...projects].sort(
     (a, b) => (b.priority ?? 0) - (a.priority ?? 0),
   );
 
